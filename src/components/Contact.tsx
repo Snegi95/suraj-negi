@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Send, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import { profile } from '@/lib/data';
@@ -6,7 +6,24 @@ import { profile } from '@/lib/data';
 const WEB3FORMS_ACCESS_KEY = '906fb223-b53c-4836-93da-c66b56cc0f00';
 const EMAILJS_SERVICE_ID = 'service_aia7dug';
 const EMAILJS_TEMPLATE_ID = 'template_a4gn2vo';
-const EMAILJS_PUBLIC_KEY = 'JBmiZS5FCEZKVhKYX'; // EmailJS -> Account -> Public Key yahan paste karein
+const EMAILJS_PUBLIC_KEY = 'JBmiZS5FCEZKVhKYX'; // Apni EmailJS Public Key yahan rakhein
+const RECAPTCHA_SITE_KEY = '6LfuOkAuAAAAAL4j5qh931x2uVkPDYWvtAe10PTl'; // Google reCAPTCHA v2 Site Key yahan paste karein
+
+declare global {
+  interface Window {
+    grecaptcha?: {
+      render: (
+        container: HTMLElement,
+        options: {
+          sitekey: string;
+          callback: (token: string) => void;
+          'expired-callback': () => void;
+        }
+      ) => number;
+      reset: (widgetId?: number) => void;
+    };
+  }
+}
 
 const serviceOptions = [
   'SEO & Content',
@@ -21,6 +38,13 @@ type Status = 'idle' | 'sending' | 'success' | 'error';
 
 export default function Contact() {
   const [status, setStatus] = useState<Status>('idle');
+  const [errorMsg, setErrorMsg] = useState(
+    'Something went wrong. Please try again or reach me directly on WhatsApp.'
+  );
+  const [captchaToken, setCaptchaToken] = useState<string | null>(null);
+  const captchaContainerRef = useRef<HTMLDivElement | null>(null);
+  const widgetIdRef = useRef<number | null>(null);
+
   const [form, setForm] = useState({
     name: '',
     email: '',
@@ -32,8 +56,66 @@ export default function Contact() {
   const update = (key: keyof typeof form, value: string) =>
     setForm((f) => ({ ...f, [key]: value }));
 
+  useEffect(() => {
+    if (status === 'success') return;
+
+    const renderWidget = () => {
+      if (
+        !captchaContainerRef.current ||
+        !window.grecaptcha?.render ||
+        widgetIdRef.current !== null
+      ) {
+        return;
+      }
+
+      widgetIdRef.current = window.grecaptcha.render(captchaContainerRef.current, {
+        sitekey: RECAPTCHA_SITE_KEY,
+        callback: (token: string) => setCaptchaToken(token),
+        'expired-callback': () => setCaptchaToken(null),
+      });
+    };
+
+    const existingScript = document.querySelector(
+      'script[src="https://www.google.com/recaptcha/api.js?render=explicit"]'
+    );
+
+    if (window.grecaptcha?.render) {
+      renderWidget();
+    } else if (!existingScript) {
+      const script = document.createElement('script');
+      script.src = 'https://www.google.com/recaptcha/api.js?render=explicit';
+      script.async = true;
+      script.defer = true;
+      script.onload = () => {
+        const timer = window.setInterval(() => {
+          if (window.grecaptcha?.render) {
+            window.clearInterval(timer);
+            renderWidget();
+          }
+        }, 100);
+      };
+      document.body.appendChild(script);
+    } else {
+      const timer = window.setInterval(() => {
+        if (window.grecaptcha?.render) {
+          window.clearInterval(timer);
+          renderWidget();
+        }
+      }, 100);
+      return () => window.clearInterval(timer);
+    }
+  }, [status]);
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    if (!captchaToken) {
+      setErrorMsg('Please complete the reCAPTCHA verification before sending.');
+      setStatus('error');
+      return;
+    }
+
+    setErrorMsg('Something went wrong. Please try again or reach me directly on WhatsApp.');
     setStatus('sending');
 
     const payload = {
@@ -72,6 +154,7 @@ export default function Contact() {
           phone: payload.phone ?? 'Not provided',
           service: payload.service,
           message: payload.message,
+          'g-recaptcha-response': captchaToken,
         }),
       });
 
@@ -82,34 +165,40 @@ export default function Contact() {
       }
 
       // 3. Send Auto-Reply Confirmation to User via EmailJS
-      const emailJsRes = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          service_id: EMAILJS_SERVICE_ID,
-          template_id: EMAILJS_TEMPLATE_ID,
-          user_id: EMAILJS_PUBLIC_KEY,
-          template_params: {
-            name: payload.name,
-            email: payload.email,
-            phone: payload.phone ?? 'Not provided',
-            service: payload.service,
-            message: payload.message,
+      try {
+        const emailJsRes = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
           },
-        }),
-      });
+          body: JSON.stringify({
+            service_id: EMAILJS_SERVICE_ID,
+            template_id: EMAILJS_TEMPLATE_ID,
+            user_id: EMAILJS_PUBLIC_KEY,
+            template_params: {
+              name: payload.name,
+              email: payload.email,
+              phone: payload.phone ?? 'Not provided',
+              service: payload.service,
+              message: payload.message,
+            },
+          }),
+        });
 
-      if (!emailJsRes.ok) {
-        setStatus('error');
-        return;
+        if (!emailJsRes.ok) {
+          const errText = await emailJsRes.text();
+          console.error('EmailJS auto-reply failed:', emailJsRes.status, errText);
+        }
+      } catch (emailErr) {
+        console.error('EmailJS request error:', emailErr);
       }
     } catch {
       setStatus('error');
       return;
     }
 
+    widgetIdRef.current = null;
+    setCaptchaToken(null);
     setStatus('success');
     setForm({ name: '', email: '', phone: '', service: serviceOptions[0], message: '' });
   };
@@ -264,10 +353,14 @@ export default function Contact() {
                   />
                 </div>
 
+                <div className="pt-1">
+                  <div ref={captchaContainerRef} />
+                </div>
+
                 {status === 'error' && (
                   <p className="flex items-center gap-2 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-600">
-                    <AlertCircle className="h-4 w-4" />
-                    Something went wrong. Please try again or reach me directly on WhatsApp.
+                    <AlertCircle className="h-4 w-4 shrink-0" />
+                    {errorMsg}
                   </p>
                 )}
 
