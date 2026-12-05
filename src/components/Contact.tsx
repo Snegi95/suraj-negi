@@ -6,7 +6,7 @@ import { profile } from '@/lib/data';
 const WEB3FORMS_ACCESS_KEY = '906fb223-b53c-4836-93da-c66b56cc0f00';
 const EMAILJS_SERVICE_ID = 'service_aia7dug';
 const EMAILJS_TEMPLATE_ID = 'template_a4gn2vo';
-const EMAILJS_PUBLIC_KEY = 'YOUR_PUBLIC_KEY'; // EmailJS -> Account -> Public Key yahan paste karein
+const EMAILJS_PUBLIC_KEY = 'JBmiZS5FCEZKVhKYX'; // EmailJS -> Account -> Public Key yahan paste karein
 
 const serviceOptions = [
   'SEO & Content',
