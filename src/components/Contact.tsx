@@ -3,6 +3,8 @@ import { Send, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import { profile } from '@/lib/data';
 
+const WEB3FORMS_ACCESS_KEY = '906fb223-b53c-4836-93da-c66b56cc0f00';
+
 const serviceOptions = [
   'SEO & Content',
   'Social Marketing',
@@ -31,15 +33,49 @@ export default function Contact() {
     e.preventDefault();
     setStatus('sending');
 
-    const { error } = await supabase.from('project_inquiries').insert({
+    const payload = {
       name: form.name.trim().slice(0, 120),
       email: form.email.trim().slice(0, 200),
       phone: form.phone.trim().slice(0, 30) || null,
       service: form.service,
       message: form.message.trim().slice(0, 2000),
-    });
+    };
 
-    if (error) {
+    const { error: dbError } = await supabase
+      .from('project_inquiries')
+      .insert(payload);
+
+    if (dbError) {
+      setStatus('error');
+      return;
+    }
+
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_ACCESS_KEY,
+          subject: `New Project Inquiry: ${payload.service} - ${payload.name}`,
+          from_name: 'Suraj Negi Portfolio',
+          replyto: payload.email,
+          name: payload.name,
+          email: payload.email,
+          phone: payload.phone ?? 'Not provided',
+          service: payload.service,
+          message: payload.message,
+        }),
+      });
+
+      const data = await res.json();
+      if (!data.success) {
+        setStatus('error');
+        return;
+      }
+    } catch {
       setStatus('error');
       return;
     }
