@@ -4,6 +4,9 @@ import { supabase } from '@/lib/supabase';
 import { profile } from '@/lib/data';
 
 const WEB3FORMS_ACCESS_KEY = '906fb223-b53c-4836-93da-c66b56cc0f00';
+const EMAILJS_SERVICE_ID = 'service_aia7dug';
+const EMAILJS_TEMPLATE_ID = 'template_a4gn2vo';
+const EMAILJS_PUBLIC_KEY = 'YOUR_PUBLIC_KEY'; // EmailJS -> Account -> Public Key yahan paste karein
 
 const serviceOptions = [
   'SEO & Content',
@@ -41,6 +44,7 @@ export default function Contact() {
       message: form.message.trim().slice(0, 2000),
     };
 
+    // 1. Save to Supabase
     const { error: dbError } = await supabase
       .from('project_inquiries')
       .insert(payload);
@@ -51,7 +55,8 @@ export default function Contact() {
     }
 
     try {
-      const res = await fetch('https://api.web3forms.com/submit', {
+      // 2. Send Admin Notification via Web3Forms
+      const web3Res = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -70,8 +75,33 @@ export default function Contact() {
         }),
       });
 
-      const data = await res.json();
-      if (!data.success) {
+      const web3Data = await web3Res.json();
+      if (!web3Data.success) {
+        setStatus('error');
+        return;
+      }
+
+      // 3. Send Auto-Reply Confirmation to User via EmailJS
+      const emailJsRes = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          service_id: EMAILJS_SERVICE_ID,
+          template_id: EMAILJS_TEMPLATE_ID,
+          user_id: EMAILJS_PUBLIC_KEY,
+          template_params: {
+            name: payload.name,
+            email: payload.email,
+            phone: payload.phone ?? 'Not provided',
+            service: payload.service,
+            message: payload.message,
+          },
+        }),
+      });
+
+      if (!emailJsRes.ok) {
         setStatus('error');
         return;
       }
