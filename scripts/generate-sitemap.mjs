@@ -1,0 +1,126 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import * as prismic from '@prismicio/client';
+
+const SITE_URL = (process.env.VITE_SITE_URL || 'https://suraj-negi.vercel.app').replace(/\/+$/, '');
+const REPO_NAME = process.env.VITE_PRISMIC_REPO || 'suraj-negi-blog';
+
+function escapeXml(value) {
+  return String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+
+function buildUrlSetXml(urls) {
+  const entries = urls
+    .map((item) => {
+      const lastmod = item.lastmod
+        ? `\n    <lastmod>${escapeXml(item.lastmod)}</lastmod>`
+        : '';
+      const changefreq = item.changefreq
+        ? `\n    <changefreq>${escapeXml(item.changefreq)}</changefreq>`
+        : '';
+      const priority = item.priority
+        ? `\n    <priority>${escapeXml(item.priority)}</priority>`
+        : '';
+
+      return `  <url>
+    <loc>${escapeXml(item.loc)}</loc>${lastmod}${changefreq}${priority}
+  </url>`;
+    })
+    .join('\n');
+
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${entries}
+</urlset>
+`;
+}
+
+function buildSitemapIndexXml(sitemaps) {
+  const entries = sitemaps
+    .map((item) => {
+      const lastmod = item.lastmod
+        ? `\n    <lastmod>${escapeXml(item.lastmod)}</lastmod>`
+        : '';
+      return `  <sitemap>
+    <loc>${escapeXml(item.loc)}</loc>${lastmod}
+  </sitemap>`;
+    })
+    .join('\n');
+
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${entries}
+</sitemapindex>
+`;
+}
+
+async function generateSitemaps() {
+  const client = prismic.createClient(REPO_NAME, { fetch });
+
+  const posts = await client.getAllByType('blog_post', {
+    orderings: [
+      { field: 'my.blog_post.published_date', direction: 'desc' },
+      { field: 'document.first_publication_date', direction: 'desc' },
+    ],
+  });
+
+  const nowIso = new Date().toISOString();
+
+  const mainUrls = [
+    { loc: `${SITE_URL}/`, lastmod: nowIso, changefreq: 'weekly', priority: '1.0' },
+    { loc: `${SITE_URL}/blog`, lastmod: nowIso, changefreq: 'daily', priority: '0.9' },
+  ];
+
+  const blogUrls = posts
+    .filter((post) => Boolean(post.uid))
+    .map((post) => ({
+      loc: `${SITE_URL}/blog/${post.uid}`,
+      lastmod: post.last_publication_date
+        ? new Date(post.last_publication_date).toISOString()
+        : nowIso,
+      changefreq: 'weekly',
+      priority: '0.8',
+    }));
+
+  const latestBlogMod = blogUrls.length > 0 ? blogUrls[0].lastmod : nowIso;
+
+  const distDir = path.resolve(process.cwd(), 'dist');
+  await fs.mkdir(distDir, { recursive: true });
+
+  await fs.writeFile(
+    path.join(distDir, 'sitemap-pages.xml'),
+    buildUrlSetXml(mainUrls),
+    'utf8'
+  );
+
+  await fs.writeFile(
+    path.join(distDir, 'sitemap-blog.xml'),
+    buildUrlSetXml(blogUrls),
+    'utf8'
+  );
+
+  const indexXml = buildSitemapIndexXml([
+    { loc: `${SITE_URL}/sitemap-pages.xml`, lastmod: nowIso },
+    { loc: `${SITE_URL}/sitemap-blog.xml`, lastmod: latestBlogMod },
+  ]);
+
+  await fs.writeFile(
+    path.join(distDir, 'sitemap_index.xml'),
+    indexXml,
+    'utf8'
+  );
+
+  console.log(
+    `Updated dist/sitemap_index.xml & dist/sitemap-blog.xml (${blogUrls.length} blog posts).`
+  );
+}
+
+generateSitemaps().catch((err) => {
+  console.error('Sitemap generation failed:', err);
+  process.exit(1);
+});
