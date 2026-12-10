@@ -3,14 +3,12 @@ import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, MessageCircle } from 'lucide-react';
 import { profile } from '@/lib/data';
 
-const links = [
-  { label: 'Services', href: '/#services' },
-  { label: 'About', href: '/#about' },
-  { label: 'Work', href: '/#work' },
-  { label: 'Process', href: '/#process' },
-  { label: 'Pricing', href: '/#pricing' },
-  { label: 'FAQ', href: '/#faq' },
-  { label: 'Blog', href: '/blog' },
+const navLinks = [
+  { label: 'Home', to: '/' },
+  { label: 'About Me', to: '/about' },
+  { label: 'Services', to: '/services' },
+  { label: 'Blog', to: '/blog' },
+  { label: 'Contact Us', to: '/contact' },
 ];
 
 export default function Navbar() {
@@ -18,7 +16,6 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
 
-  // Blog ya kisi sub-page par top background light rakhein taaki text saaf dikhe
   const isSolidTop = scrolled || pathname !== '/';
 
   useEffect(() => {
@@ -26,6 +23,11 @@ export default function Navbar() {
     window.addEventListener('scroll', onScroll);
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
+
+  const isActive = (to: string) => {
+    if (to === '/') return pathname === '/';
+    return pathname === to || pathname.startsWith(`${to}/`);
+  };
 
   return (
     <header
@@ -43,20 +45,29 @@ export default function Navbar() {
           </span>
         </Link>
 
-        <div className="hidden items-center gap-8 lg:flex">
-          {links.map((l) => (
-            <Link
-              key={l.href}
-              to={l.href}
-              className={`text-sm font-medium transition-colors ${
-                isSolidTop ? 'text-slate-600 hover:text-brand-600' : 'text-white/90 hover:text-white'
-              }`}
-            >
-              {l.label}
-            </Link>
-          ))}
+        <div className="hidden items-center gap-7 lg:flex">
+          {navLinks.map((item) => {
+            const active = isActive(item.to);
+            return (
+              <Link
+                key={item.to}
+                to={item.to}
+                className={`text-sm font-medium transition-colors ${
+                  active
+                    ? isSolidTop
+                      ? 'font-semibold text-brand-600'
+                      : 'font-semibold text-white underline underline-offset-8'
+                    : isSolidTop
+                      ? 'text-slate-600 hover:text-brand-600'
+                      : 'text-white/90 hover:text-white'
+                }`}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
           <Link
-            to="/#contact"
+            to="/contact"
             className="rounded-full bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-brand-600/30 transition hover:bg-brand-700 hover:shadow-xl"
           >
             Get Free Consultation
@@ -74,20 +85,27 @@ export default function Navbar() {
 
       {open && (
         <div className="border-t bg-white px-4 pb-6 pt-2 lg:hidden">
-          {links.map((l) => (
-            <Link
-              key={l.href}
-              to={l.href}
-              onClick={() => setOpen(false)}
-              className="block rounded-lg px-3 py-3 text-slate-700 hover:bg-brand-50 hover:text-brand-700"
-            >
-              {l.label}
-            </Link>
-          ))}
+          {navLinks.map((item) => {
+            const active = isActive(item.to);
+            return (
+              <Link
+                key={item.to}
+                to={item.to}
+                onClick={() => setOpen(false)}
+                className={`block rounded-lg px-3 py-3 text-sm font-medium ${
+                  active
+                    ? 'bg-brand-50 font-semibold text-brand-700'
+                    : 'text-slate-700 hover:bg-brand-50 hover:text-brand-700'
+                }`}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
           <Link
-            to="/#contact"
+            to="/contact"
             onClick={() => setOpen(false)}
-            className="mt-3 flex items-center justify-center gap-2 rounded-full bg-brand-600 px-5 py-3 font-semibold text-white"
+            className="mt-3 flex items-center justify-center gap-2 rounded-full bg-brand-600 px-5 py-3 text-sm font-semibold text-white"
           >
             <MessageCircle className="h-4 w-4" />
             Get Free Consultation

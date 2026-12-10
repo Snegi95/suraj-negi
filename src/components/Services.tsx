@@ -19,9 +19,6 @@ export default function Services() {
           <h2 className="mt-3 text-3xl font-bold sm:text-4xl">
             Clear digital services for every stage of your growth.
           </h2>
-          <p className="mt-4 text-lg text-slate-500">
-            Build a stronger online presence, bring in the right traffic, and make it easier for people to contact you.
-          </p>
         </div>
 
         <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

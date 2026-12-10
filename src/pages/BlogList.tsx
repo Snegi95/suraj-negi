@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import * as prismic from '@prismicio/client';
 import { Calendar, ArrowRight, Search, BookOpen } from 'lucide-react';
 import { client } from '@/lib/prismic';
+import { usePageMeta } from '@/lib/usePageMeta';
 
 function getPlainText(field: unknown): string {
   if (typeof field === 'string') return field;
@@ -27,6 +28,12 @@ export default function BlogList() {
   const [posts, setPosts] = useState<prismic.PrismicDocument[]>([]);
   const [loading, setLoading] = useState(true);
   const [query, setQuery] = useState('');
+
+  usePageMeta(
+    'Blog | Web Development, SEO & Digital Marketing Insights - Suraj Negi',
+    'Practical tips, website strategies, and digital marketing guides by Suraj Negi to help businesses grow online.',
+    '/blog'
+  );
 
   useEffect(() => {
     async function fetchPosts() {
@@ -60,7 +67,7 @@ export default function BlogList() {
           <div className="max-w-3xl">
             <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-brand-100 backdrop-blur">
               <BookOpen className="h-3.5 w-3.5" />
-              Insights & Growth Guides
+              Insights &amp; Growth Guides
             </span>
             <h1 className="mt-5 text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
               Web Development, SEO &amp; Digital Marketing Blog

@@ -1,5 +1,16 @@
 {
   "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
+    {
+      "source": "/blog/:uid",
+      "destination": "/api/blog-meta?uid=:uid"
+    },
+    {
+      "source": "/blog",
+      "destination": "/api/blog-meta"
+    },
+    {
+      "source": "/((?!api/).*)",
+      "destination": "/index.html"
+    }
   ]
 }
