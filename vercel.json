@@ -5,6 +5,10 @@
       "destination": "/api/blog-meta?uid=:uid"
     },
     {
+      "source": "/blog",
+      "destination": "/api/blog-meta"
+    },
+    {
       "source": "/((?!api/).*)",
       "destination": "/index.html"
     }
