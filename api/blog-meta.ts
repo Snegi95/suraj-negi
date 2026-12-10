@@ -1,5 +1,3 @@
-import fs from 'node:fs';
-import path from 'node:path';
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 
 function escapeHtml(value: string): string {
@@ -29,28 +27,13 @@ function extractPlainText(field: unknown): string {
   return '';
 }
 
-function getBaseHtml(): string {
-  const distIndexPath = path.join(process.cwd(), 'dist', 'index.html');
-  if (fs.existsSync(distIndexPath)) {
-    return fs.readFileSync(distIndexPath, 'utf8');
-  }
-  return `<!doctype html><html lang="en"><head><meta charset="UTF-8" /><title>Suraj Negi</title></head><body><div id="root"></div></body></html>`;
-}
-
-function upsertTag(html: string, pattern: RegExp, replacement: string): string {
-  if (pattern.test(html)) {
-    return html.replace(pattern, replacement);
-  }
-  return html.replace('</head>', `  ${replacement}\n</head>`);
-}
-
 async function fetchPrismicBlogPost(uid: string, repoName: string) {
   const apiBase = `https://${repoName}.cdn.prismic.io/api/v2`;
   const repoRes = await fetch(apiBase);
   if (!repoRes.ok) return null;
 
   const repoJson = (await repoRes.json()) as {
-    refs?: Array<{ id?: string; ref?: string; isMasterRef?: boolean }>;
+    refs?: Array<{ ref?: string; isMasterRef?: boolean }>;
   };
   const masterRef =
     repoJson.refs?.find((r) => r.isMasterRef)?.ref || repoJson.refs?.[0]?.ref;
@@ -78,15 +61,19 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
   const repoName = process.env.VITE_PRISMIC_REPO;
   const proto = String(req.headers['x-forwarded-proto'] || 'https');
-  const host = String(req.headers['x-forwarded-host'] || req.headers.host || 'suraj-negi.vercel.app');
+  const host = String(
+    req.headers['x-forwarded-host'] || req.headers.host || 'suraj-negi.vercel.app'
+  );
   const siteOrigin = `${proto}://${host}`;
-  const canonicalUrl = uid ? `${siteOrigin}/blog/${encodeURIComponent(uid)}` : `${siteOrigin}/blog`;
+  const canonicalUrl = uid
+    ? `${siteOrigin}/blog/${encodeURIComponent(uid)}`
+    : `${siteOrigin}/blog`;
 
   let title = uid
     ? `${uid.replace(/-/g, ' ')} | Suraj Negi`
-    : 'Blog | Suraj Negi';
+    : 'Blog | Web Development, SEO & Digital Marketing - Suraj Negi';
   let description =
-    'Read web development, SEO, and digital marketing insights by Suraj Negi.';
+    'Practical tips, website strategies, and digital marketing guides by Suraj Negi to help your business grow online.';
   let imageUrl = '';
 
   if (uid && repoName) {
@@ -112,7 +99,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         }
       }
     } catch {
-      // Fallback values remain active if Prismic fetch fails
+      // Fallback values remain active
     }
   }
 
@@ -121,62 +108,30 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const safeCanonical = escapeHtml(canonicalUrl);
   const safeImage = escapeHtml(imageUrl);
 
-  let html = getBaseHtml();
-
-  html = upsertTag(html, /<title>[\s\S]*?<\/title>/i, `<title>${safeTitle}</title>`);
-  html = upsertTag(
-    html,
-    /<meta\s+name=["']title["'][^>]*>/i,
-    `<meta name="title" content="${safeTitle}" />`
-  );
-  html = upsertTag(
-    html,
-    /<meta\s+name=["']description["'][^>]*>/i,
-    `<meta name="description" content="${safeDesc}" />`
-  );
-  html = upsertTag(
-    html,
-    /<link\s+rel=["']canonical["'][^>]*>/i,
-    `<link rel="canonical" href="${safeCanonical}" />`
-  );
-  html = upsertTag(
-    html,
-    /<meta\s+property=["']og:title["'][^>]*>/i,
-    `<meta property="og:title" content="${safeTitle}" />`
-  );
-  html = upsertTag(
-    html,
-    /<meta\s+property=["']og:description["'][^>]*>/i,
-    `<meta property="og:description" content="${safeDesc}" />`
-  );
-  html = upsertTag(
-    html,
-    /<meta\s+property=["']og:url["'][^>]*>/i,
-    `<meta property="og:url" content="${safeCanonical}" />`
-  );
-  html = upsertTag(
-    html,
-    /<meta\s+name=["']twitter:title["'][^>]*>/i,
-    `<meta name="twitter:title" content="${safeTitle}" />`
-  );
-  html = upsertTag(
-    html,
-    /<meta\s+name=["']twitter:description["'][^>]*>/i,
-    `<meta name="twitter:description" content="${safeDesc}" />`
-  );
-
-  if (safeImage) {
-    html = upsertTag(
-      html,
-      /<meta\s+property=["']og:image["'][^>]*>/i,
-      `<meta property="og:image" content="${safeImage}" />`
-    );
-    html = upsertTag(
-      html,
-      /<meta\s+name=["']twitter:image["'][^>]*>/i,
-      `<meta name="twitter:image" content="${safeImage}" />`
-    );
-  }
+  const html = `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>${safeTitle}</title>
+    <meta name="title" content="${safeTitle}" />
+    <meta name="description" content="${safeDesc}" />
+    <link rel="canonical" href="${safeCanonical}" />
+    <meta property="og:type" content="${uid ? 'article' : 'website'}" />
+    <meta property="og:title" content="${safeTitle}" />
+    <meta property="og:description" content="${safeDesc}" />
+    <meta property="og:url" content="${safeCanonical}" />
+    ${safeImage ? `<meta property="og:image" content="${safeImage}" />` : ''}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="${safeTitle}" />
+    <meta name="twitter:description" content="${safeDesc}" />
+    ${safeImage ? `<meta name="twitter:image" content="${safeImage}" />` : ''}
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>`;
 
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
   res.setHeader('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=600');
