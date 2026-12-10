@@ -1,0 +1,438 @@
+import { Link } from 'react-router-dom';
+import {
+  Globe,
+  Code2,
+  LayoutTemplate,
+  ShoppingCart,
+  AppWindow,
+  BarChart3,
+  Search,
+  MapPin,
+  Wrench,
+  FileText,
+  Share2,
+  ArrowRight,
+  CheckCircle2,
+} from 'lucide-react';
+import PageHero from '@/components/PageHero';
+import FaqList from '@/components/FaqList';
+import { usePageMeta } from '@/lib/usePageMeta';
+
+const webDevServices = [
+  {
+    icon: Globe,
+    title: 'Website Development',
+    description:
+      'Business and corporate websites planned to communicate your services, build credibility and make it easy for visitors to contact you or take the next step.',
+  },
+  {
+    icon: Code2,
+    title: 'Custom Website Development',
+    description:
+      'Custom-built website solutions for businesses that need tailored layouts, specific functionality or a structure beyond a standard template.',
+  },
+  {
+    icon: LayoutTemplate,
+    title: 'WordPress Development',
+    description:
+      'WordPress websites and customization for businesses that need a manageable content platform, flexible page layouts and functionality suited to their requirements.',
+  },
+  {
+    icon: ShoppingCart,
+    title: 'E-commerce Website Development',
+    description:
+      'Online store development focused on product presentation, category structure, customer navigation and a straightforward shopping experience.',
+  },
+  {
+    icon: AppWindow,
+    title: 'Web Application Development',
+    description:
+      'Web-based tools and platforms designed around specific business processes, user roles and functional requirements.',
+  },
+  {
+    icon: BarChart3,
+    title: 'Portal & Dashboard Development',
+    description:
+      'Structured portals and dashboards that organize information, workflows and data into accessible interfaces for their intended users.',
+  },
+];
+
+const marketingServices = [
+  {
+    icon: Search,
+    title: 'Search Engine Optimization (SEO)',
+    description:
+      'Improve the structure, content and search visibility of your website so that search engines and visitors can better understand your business and its offerings.',
+  },
+  {
+    icon: MapPin,
+    title: 'Local SEO',
+    description:
+      'Strengthen your visibility for relevant location-based searches through local presence optimization, business information consistency and Google Business Profile support where applicable.',
+  },
+  {
+    icon: Wrench,
+    title: 'Technical SEO',
+    description:
+      'Review technical factors that can affect search engine crawling, indexing and website experience, including site structure, performance, mobile usability and technical issues.',
+  },
+  {
+    icon: FileText,
+    title: 'Content Marketing',
+    description:
+      'Plan and create useful, audience-focused content that answers relevant questions, explains your services and supports your broader search and marketing goals.',
+  },
+  {
+    icon: Share2,
+    title: 'Social Media Marketing',
+    description:
+      'Use relevant social platforms to communicate with your audience, share useful content and support brand awareness and engagement.',
+  },
+];
+
+const processSteps = [
+  {
+    step: '01',
+    title: 'Discovery',
+    description: 'Understand your business, audience, goals and project requirements.',
+  },
+  {
+    step: '02',
+    title: 'Scope & Planning',
+    description: 'Identify the required services, priorities, deliverables and suitable approach.',
+  },
+  {
+    step: '03',
+    title: 'Execution',
+    description: 'Develop the website or carry out the agreed digital marketing activities.',
+  },
+  {
+    step: '04',
+    title: 'Review',
+    description: 'Review the work against the agreed scope, usability and quality requirements.',
+  },
+  {
+    step: '05',
+    title: 'Next Steps',
+    description: 'Discuss launch, handover, maintenance or further improvement needs where relevant.',
+  },
+];
+
+const whoFor = [
+  'Startups building their first professional website.',
+  'Small and medium-sized businesses improving their online presence.',
+  'Established businesses planning a website redesign or new functionality.',
+  'Retailers and businesses planning to sell products online.',
+  'Organizations that need portals, dashboards or web-based tools.',
+  'Businesses looking to improve organic search visibility and digital communication.',
+];
+
+const techStack = ['PHP', 'Laravel', 'React', 'Next.js', 'WordPress', 'Node.js', 'MySQL'];
+
+const whyPoints = [
+  { title: 'Requirements-first planning', description: 'Understand the problem before recommending a service.' },
+  { title: 'Connected thinking', description: 'Consider the website experience and online visibility together.' },
+  { title: 'Clear scope', description: 'Agree on deliverables and priorities before execution.' },
+  { title: 'User-focused work', description: 'Keep navigation, content and functionality easy to understand.' },
+  { title: 'Relevant technology', description: 'Choose tools based on actual project requirements.' },
+];
+
+const faqs = [
+  {
+    question: 'What services does Suraj Negi provide?',
+    answer:
+      'The main service areas are web development and digital marketing. Web development includes business websites, custom websites, WordPress, e-commerce, web applications, portals and dashboards. Digital marketing includes SEO, local SEO, technical SEO, content marketing and social media marketing.',
+  },
+  {
+    question: 'Do you provide both website development and digital marketing?',
+    answer:
+      'Yes. Both service areas are offered. They can be discussed together or separately depending on the business requirements and project scope.',
+  },
+  {
+    question: 'Can you build a custom website for my business?',
+    answer:
+      'Custom website requirements can be discussed based on your goals, design needs, features, integrations and expected user experience. The appropriate development approach depends on the scope.',
+  },
+  {
+    question: 'Do you develop WordPress and e-commerce websites?',
+    answer:
+      'WordPress and e-commerce website development are included in the service offering. The platform, features and structure are planned according to the business and its requirements.',
+  },
+  {
+    question: 'What is included in SEO services?',
+    answer:
+      'SEO work may include technical SEO, on-page content and structure recommendations, local SEO and content planning. The exact scope depends on the website, competition and business objectives.',
+  },
+  {
+    question: 'Can I request web development and SEO as one project?',
+    answer:
+      'Yes. A project can include both website development and SEO planning. Bringing these requirements together early can help align the website structure and content with search visibility goals.',
+  },
+  {
+    question: 'Do you work with clients outside India?',
+    answer:
+      'The services are intended for businesses in India and international markets. Project scope, communication, time zones and delivery arrangements can be discussed before starting.',
+  },
+  {
+    question: 'How do I get a quote for a project?',
+    answer:
+      'Share your business details, the service you need, key requirements and any timeline considerations through the contact page. A suitable scope can then be discussed.',
+  },
+];
+
+export default function ServicesPage() {
+  usePageMeta(
+    'Web Development & Digital Marketing Services | Suraj Negi',
+    'Explore web development and digital marketing services by Suraj Negi, including custom websites, WordPress, e-commerce, web applications, SEO and online growth solutions.',
+    '/services'
+  );
+
+  return (
+    <>
+      <PageHero
+        eyebrow="Services"
+        title="Web Development & Digital Marketing Services"
+        subtitle="Build a stronger online presence with websites designed around your business and digital marketing strategies focused on reaching the right audience."
+      >
+        <Link
+          to="/contact"
+          className="inline-flex items-center gap-2 rounded-full bg-brand-600 px-6 py-3 font-semibold text-white shadow-lg shadow-brand-600/30 transition hover:bg-brand-700"
+        >
+          Discuss Your Project <ArrowRight className="h-4 w-4" />
+        </Link>
+        <a
+          href="#web-development"
+          className="inline-flex items-center gap-2 rounded-full border border-white/25 px-6 py-3 font-semibold text-white transition hover:bg-white/10"
+        >
+          Explore Services
+        </a>
+      </PageHero>
+
+      <section className="bg-white py-20 sm:py-28">
+        <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
+          <span className="text-sm font-bold uppercase tracking-widest text-brand-600">Introduction</span>
+          <h2 className="mt-3 text-3xl font-bold text-slate-900 sm:text-4xl">
+            Digital Solutions Built Around Your Business Goals
+          </h2>
+          <div className="mt-6 space-y-5 text-lg leading-relaxed text-slate-600">
+            <p>
+              Every business needs a digital presence that is clear, reliable and useful to its audience. That may
+              start with a professional website, a custom web platform or a better way to attract relevant visitors
+              online.
+            </p>
+            <p>
+              My services focus on two connected areas: web development and digital marketing. Web development creates
+              the platform your audience interacts with. Digital marketing helps people discover your business and
+              understand what it offers.
+            </p>
+            <p>
+              Whether you are starting from scratch or improving an existing digital presence, the first step is to
+              understand your requirements and identify the right solution.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="web-development" className="bg-slate-50 py-20 sm:py-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl">
+            <span className="text-sm font-bold uppercase tracking-widest text-brand-600">Primary Services</span>
+            <h2 className="mt-3 text-3xl font-bold text-slate-900 sm:text-4xl">Web Development Services</h2>
+            <p className="mt-5 text-lg leading-relaxed text-slate-600">
+              Create a professional, responsive and functional website that reflects your business and supports the
+              way you work. From business websites to custom web solutions, development is planned around your goals,
+              users and required features. The focus is on clear structure, intuitive navigation, responsive layouts
+              and functionality that serves a real purpose.
+            </p>
+          </div>
+          <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {webDevServices.map((s) => (
+              <div
+                key={s.title}
+                className="group rounded-2xl bg-white p-8 shadow-sm ring-1 ring-slate-100 transition hover:-translate-y-1 hover:shadow-xl"
+              >
+                <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-50 text-brand-600 transition group-hover:bg-brand-600 group-hover:text-white">
+                  <s.icon className="h-6 w-6" />
+                </span>
+                <h3 className="mt-5 text-xl font-bold text-slate-900">{s.title}</h3>
+                <p className="mt-3 leading-relaxed text-slate-600">{s.description}</p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-10 text-center">
+            <Link
+              to="/contact"
+              className="inline-flex items-center gap-2 rounded-full bg-brand-600 px-6 py-3 font-semibold text-white shadow-lg shadow-brand-600/30 transition hover:bg-brand-700"
+            >
+              Discuss Your Web Development Project <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section id="digital-marketing" className="bg-white py-20 sm:py-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl">
+            <span className="text-sm font-bold uppercase tracking-widest text-brand-600">Secondary Services</span>
+            <h2 className="mt-3 text-3xl font-bold text-slate-900 sm:text-4xl">Digital Marketing Services</h2>
+            <p className="mt-5 text-lg leading-relaxed text-slate-600">
+              Having a website is an important starting point, but your audience also needs ways to find and engage
+              with your business. Digital marketing helps improve discoverability, communicate your value and attract
+              relevant visitors through suitable online channels. The right mix of activities depends on your goals,
+              audience, industry and current online presence.
+            </p>
+          </div>
+          <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {marketingServices.map((s) => (
+              <div
+                key={s.title}
+                className="group rounded-2xl bg-slate-50 p-8 transition hover:-translate-y-1 hover:bg-white hover:shadow-xl hover:ring-1 hover:ring-slate-100"
+              >
+                <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-50 text-brand-600 transition group-hover:bg-brand-600 group-hover:text-white">
+                  <s.icon className="h-6 w-6" />
+                </span>
+                <h3 className="mt-5 text-xl font-bold text-slate-900">{s.title}</h3>
+                <p className="mt-3 leading-relaxed text-slate-600">{s.description}</p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-10 text-center">
+            <Link
+              to="/contact"
+              className="inline-flex items-center gap-2 rounded-full bg-brand-600 px-6 py-3 font-semibold text-white shadow-lg shadow-brand-600/30 transition hover:bg-brand-700"
+            >
+              Discuss Your Digital Marketing Goals <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-slate-950 py-20 sm:py-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="text-center">
+            <span className="text-sm font-bold uppercase tracking-widest text-brand-400">Integrated Approach</span>
+            <h2 className="mt-3 text-3xl font-bold text-white sm:text-4xl">
+              Development and Marketing That Work Together
+            </h2>
+            <p className="mx-auto mt-5 max-w-3xl text-lg leading-relaxed text-slate-400">
+              A website should be built with its users and business goals in mind. Its structure, content, mobile
+              experience and performance can all influence how visitors interact with it. Digital marketing helps
+              bring relevant audiences to that website. By considering development and marketing together, the digital
+              platform and the strategy used to promote it can work towards the same objectives.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-slate-50 py-20 sm:py-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="text-center">
+            <span className="text-sm font-bold uppercase tracking-widest text-brand-600">Process</span>
+            <h2 className="mt-3 text-3xl font-bold text-slate-900 sm:text-4xl">
+              A Straightforward Process From Brief to Delivery
+            </h2>
+          </div>
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
+            {processSteps.map((step) => (
+              <div key={step.step} className="rounded-2xl bg-white p-6 shadow-sm">
+                <span className="text-3xl font-bold text-brand-200">{step.step}</span>
+                <h3 className="mt-3 font-bold text-slate-900">{step.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">{step.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-white py-20 sm:py-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
+            <div>
+              <span className="text-sm font-bold uppercase tracking-widest text-brand-600">Who It’s For</span>
+              <h2 className="mt-3 text-3xl font-bold text-slate-900 sm:text-4xl">
+                Solutions for Different Business Needs
+              </h2>
+              <ul className="mt-6 space-y-3">
+                {whoFor.map((item) => (
+                  <li key={item} className="flex items-start gap-3 text-slate-700">
+                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-brand-600" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-6 text-sm text-slate-500">
+                Projects can be discussed with businesses in India and international markets. Requirements, scope,
+                communication and delivery expectations are agreed before work begins.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-2xl font-bold text-slate-900">Technologies Used for the Right Project</h3>
+              <p className="mt-4 leading-relaxed text-slate-600">
+                Technology choices depend on the project’s purpose, functionality, scalability and maintenance needs.
+                The development toolkit includes:
+              </p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                {techStack.map((tech) => (
+                  <span
+                    key={tech}
+                    className="rounded-full bg-brand-50 px-5 py-2.5 text-sm font-semibold text-brand-700"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+              <h3 className="mt-12 text-2xl font-bold text-slate-900">A Practical, Business-Focused Approach</h3>
+              <ul className="mt-6 space-y-4">
+                {whyPoints.map((p) => (
+                  <li key={p.title}>
+                    <div className="font-semibold text-slate-900">{p.title}</div>
+                    <div className="mt-1 text-slate-600">{p.description}</div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-slate-50 py-20 sm:py-28">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+          <div className="text-center">
+            <span className="text-sm font-bold uppercase tracking-widest text-brand-600">FAQ</span>
+            <h2 className="mt-3 text-3xl font-bold text-slate-900 sm:text-4xl">Frequently Asked Questions</h2>
+          </div>
+          <div className="mt-12">
+            <FaqList items={faqs} />
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-slate-950 py-20 sm:py-28">
+        <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
+          <h2 className="text-3xl font-bold text-white sm:text-4xl">
+            Have a Website or Digital Growth Project in Mind?
+          </h2>
+          <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-slate-400">
+            Tell me what you are planning, what your business needs and what you want to achieve. Whether it is a new
+            website, a custom web solution or support with digital marketing, we can discuss a practical approach for
+            your project.
+          </p>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+            <Link
+              to="/contact"
+              className="inline-flex items-center gap-2 rounded-full bg-brand-600 px-6 py-3 font-semibold text-white shadow-lg shadow-brand-600/30 transition hover:bg-brand-700"
+            >
+              Start a Project <ArrowRight className="h-4 w-4" />
+            </Link>
+            <Link
+              to="/about"
+              className="inline-flex items-center gap-2 rounded-full border border-white/25 px-6 py-3 font-semibold text-white transition hover:bg-white/10"
+            >
+              About Me
+            </Link>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

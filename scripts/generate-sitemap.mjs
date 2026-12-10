@@ -73,7 +73,10 @@ async function generateSitemaps() {
 
   const mainUrls = [
     { loc: `${SITE_URL}/`, lastmod: nowIso, changefreq: 'weekly', priority: '1.0' },
+    { loc: `${SITE_URL}/about`, lastmod: nowIso, changefreq: 'monthly', priority: '0.8' },
+    { loc: `${SITE_URL}/services`, lastmod: nowIso, changefreq: 'monthly', priority: '0.9' },
     { loc: `${SITE_URL}/blog`, lastmod: nowIso, changefreq: 'daily', priority: '0.9' },
+    { loc: `${SITE_URL}/contact`, lastmod: nowIso, changefreq: 'monthly', priority: '0.8' },
   ];
 
   const blogUrls = posts
@@ -116,7 +119,7 @@ async function generateSitemaps() {
   );
 
   console.log(
-    `Updated dist/sitemap_index.xml & dist/sitemap-blog.xml (${blogUrls.length} blog posts).`
+    `Updated dist/sitemap_index.xml, dist/sitemap-pages.xml & dist/sitemap-blog.xml (${blogUrls.length} blog posts).`
   );
 }
 

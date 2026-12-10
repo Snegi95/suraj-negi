@@ -8,9 +8,6 @@ export default function Portfolio() {
         <div className="mx-auto max-w-2xl text-center">
           <span className="text-sm font-bold uppercase tracking-widest text-brand-600">Selected Work Formats</span>
           <h2 className="mt-3 text-3xl font-bold sm:text-4xl">Work designed around business goals.</h2>
-          <p className="mt-4 text-lg text-slate-500">
-            Examples of the website, campaign and growth work I can plan, build and improve for your business.
-          </p>
         </div>
 
         <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

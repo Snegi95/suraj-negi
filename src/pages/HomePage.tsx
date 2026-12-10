@@ -8,10 +8,17 @@ import Pricing from '@/components/Pricing';
 import Testimonials from '@/components/Testimonials';
 import Faq from '@/components/Faq';
 import Contact from '@/components/Contact';
+import { usePageMeta } from '@/lib/usePageMeta';
 
 export default function HomePage() {
+  usePageMeta(
+    'Suraj Negi | Web Developer & Digital Marketing Strategist',
+    'Web development, SEO, performance marketing, and lead generation solutions for growing businesses by Suraj Negi.',
+    '/'
+  );
+
   return (
-    <main>
+    <>
       <Hero />
       <Services />
       <Expertise />
@@ -21,7 +28,7 @@ export default function HomePage() {
       <Pricing />
       <Testimonials />
       <Faq />
-      <Contact />
-    </main>
+      <Contact showLeftInfo />
+    </>
   );
 }

@@ -54,9 +54,6 @@ export default function Expertise() {
               Your website and your marketing should work as one system.
             </h2>
           </div>
-          <p className="text-lg leading-relaxed text-slate-500">
-            Get one clear partner for the experience people see and the strategy that brings them to it.
-          </p>
         </div>
 
         <div className="mt-12 grid gap-8 lg:grid-cols-2">

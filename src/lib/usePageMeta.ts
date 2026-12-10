@@ -1,25 +1,52 @@
 import { useEffect } from 'react';
 
+const DEFAULT_SITE_URL = (import.meta.env?.VITE_SITE_URL || 'https://suraj-negi.vercel.app').replace(
+  /\/+$/,
+  ''
+);
+
+function setMetaByName(name: string, content: string) {
+  let tag = document.querySelector(`meta[name="${name}"]`);
+  if (!tag) {
+    tag = document.createElement('meta');
+    tag.setAttribute('name', name);
+    document.head.appendChild(tag);
+  }
+  tag.setAttribute('content', content);
+}
+
+function setMetaByProperty(property: string, content: string) {
+  let tag = document.querySelector(`meta[property="${property}"]`);
+  if (!tag) {
+    tag = document.createElement('meta');
+    tag.setAttribute('property', property);
+    document.head.appendChild(tag);
+  }
+  tag.setAttribute('content', content);
+}
+
 export function usePageMeta(title: string, description: string, path?: string) {
   useEffect(() => {
     if (title) {
       document.title = title;
+      setMetaByProperty('og:title', title);
+      setMetaByName('twitter:title', title);
     }
 
     if (description) {
-      let descTag = document.querySelector('meta[name="description"]');
-      if (!descTag) {
-        descTag = document.createElement('meta');
-        descTag.setAttribute('name', 'description');
-        document.head.appendChild(descTag);
-      }
-      descTag.setAttribute('content', description);
+      setMetaByName('description', description);
+      setMetaByProperty('og:description', description);
+      setMetaByName('twitter:description', description);
     }
 
     if (path && typeof window !== 'undefined') {
+      const origin =
+        window.location.origin && !window.location.origin.includes('localhost')
+          ? window.location.origin
+          : DEFAULT_SITE_URL;
       const canonicalHref = path.startsWith('http')
         ? path
-        : `${window.location.origin}${path.startsWith('/') ? path : `/${path}`}`;
+        : `${origin}${path.startsWith('/') ? path : `/${path}`}`;
 
       let canonicalTag = document.querySelector('link[rel="canonical"]');
       if (!canonicalTag) {
@@ -28,6 +55,8 @@ export function usePageMeta(title: string, description: string, path?: string) {
         document.head.appendChild(canonicalTag);
       }
       canonicalTag.setAttribute('href', canonicalHref);
+      setMetaByProperty('og:url', canonicalHref);
+      setMetaByName('twitter:url', canonicalHref);
     }
   }, [title, description, path]);
 }
