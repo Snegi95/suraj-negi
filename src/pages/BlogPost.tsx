@@ -5,6 +5,7 @@ import { PrismicRichText, JSXMapSerializer } from '@prismicio/react';
 import { ArrowLeft, Calendar, User, MessageCircle } from 'lucide-react';
 import { client } from '@/lib/prismic';
 import { profile } from '@/lib/data';
+import { usePageMeta } from '@/lib/usePageMeta';
 
 function getPlainText(field: unknown): string {
   if (typeof field === 'string') return field;
@@ -113,6 +114,27 @@ export default function BlogPost() {
   const [post, setPost] = useState<prismic.PrismicDocument | null>(null);
   const [loading, setLoading] = useState(true);
 
+  const metaTitle = post
+    ? `${
+        getPlainText(post.data.meta_title) ||
+        getPlainText(post.data.title) ||
+        post.uid?.replace(/-/g, ' ') ||
+        'Blog Post'
+      } | Suraj Negi`
+    : uid
+      ? `${uid.replace(/-/g, ' ')} | Suraj Negi`
+      : 'Blog Post | Suraj Negi';
+
+  const metaDescription = post
+    ? getPlainText(post.data.meta_description) ||
+      getPlainText(post.data.excerpt) ||
+      'Read web development, SEO, and digital marketing insights by Suraj Negi.'
+    : 'Read web development, SEO, and digital marketing insights by Suraj Negi.';
+
+  const canonicalPath = post?.uid ? `/blog/${post.uid}` : uid ? `/blog/${uid}` : '/blog';
+
+  usePageMeta(metaTitle, metaDescription, canonicalPath);
+
   useEffect(() => {
     window.scrollTo(0, 0);
     async function fetchPost() {
@@ -191,7 +213,6 @@ export default function BlogPost() {
             </span>
           </div>
 
-          {/* Smaller, balanced heading size so long titles look clean */}
           <h1 className="mt-3 max-w-4xl text-2xl font-extrabold leading-snug capitalize text-slate-900 sm:text-3xl lg:text-4xl">
             {titleText}
           </h1>
