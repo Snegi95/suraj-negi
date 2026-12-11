@@ -5,6 +5,23 @@ import * as prismic from '@prismicio/client';
 const SITE_URL = (process.env.VITE_SITE_URL || 'https://suraj-negi.vercel.app').replace(/\/+$/, '');
 const REPO_NAME = process.env.VITE_PRISMIC_REPO || 'suraj-negi-blog';
 
+const SERVICE_PATHS = [
+  '/services/website-development',
+  '/services/custom-website-development',
+  '/services/wordpress-development',
+  '/services/ecommerce-website-development',
+  '/services/web-application-development',
+  '/services/portal-dashboard-development',
+  '/services/seo',
+  '/services/local-seo',
+  '/services/technical-seo',
+  '/services/content-marketing',
+  '/services/social-media-marketing',
+  '/services/lead-generation',
+  '/services/performance-marketing',
+  '/services/branding-strategy',
+];
+
 function escapeXml(value) {
   return String(value)
     .replace(/&/g, '&amp;')
@@ -71,10 +88,16 @@ async function generateSitemaps() {
 
   const nowIso = new Date().toISOString();
 
-  const mainUrls = [
+  const pageUrls = [
     { loc: `${SITE_URL}/`, lastmod: nowIso, changefreq: 'weekly', priority: '1.0' },
     { loc: `${SITE_URL}/about`, lastmod: nowIso, changefreq: 'monthly', priority: '0.8' },
     { loc: `${SITE_URL}/services`, lastmod: nowIso, changefreq: 'monthly', priority: '0.9' },
+    ...SERVICE_PATHS.map((routePath) => ({
+      loc: `${SITE_URL}${routePath}`,
+      lastmod: nowIso,
+      changefreq: 'monthly',
+      priority: '0.8',
+    })),
     { loc: `${SITE_URL}/blog`, lastmod: nowIso, changefreq: 'daily', priority: '0.9' },
     { loc: `${SITE_URL}/contact`, lastmod: nowIso, changefreq: 'monthly', priority: '0.8' },
   ];
@@ -97,7 +120,7 @@ async function generateSitemaps() {
 
   await fs.writeFile(
     path.join(distDir, 'sitemap-pages.xml'),
-    buildUrlSetXml(mainUrls),
+    buildUrlSetXml(pageUrls),
     'utf8'
   );
 
@@ -119,7 +142,7 @@ async function generateSitemaps() {
   );
 
   console.log(
-    `Updated dist/sitemap_index.xml, dist/sitemap-pages.xml & dist/sitemap-blog.xml (${blogUrls.length} blog posts).`
+    `Updated dist/sitemap_index.xml, dist/sitemap-pages.xml (${pageUrls.length} page URLs) & dist/sitemap-blog.xml (${blogUrls.length} blog posts).`
   );
 }
 

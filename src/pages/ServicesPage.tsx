@@ -22,36 +22,42 @@ const webDevServices = [
   {
     icon: Globe,
     title: 'Website Development',
+    href: '/services/website-development',
     description:
       'Business and corporate websites planned to communicate your services, build credibility and make it easy for visitors to contact you or take the next step.',
   },
   {
     icon: Code2,
     title: 'Custom Website Development',
+    href: '/services/custom-website-development',
     description:
       'Custom-built website solutions for businesses that need tailored layouts, specific functionality or a structure beyond a standard template.',
   },
   {
     icon: LayoutTemplate,
     title: 'WordPress Development',
+    href: '/services/wordpress-development',
     description:
       'WordPress websites and customization for businesses that need a manageable content platform, flexible page layouts and functionality suited to their requirements.',
   },
   {
     icon: ShoppingCart,
     title: 'E-commerce Website Development',
+    href: '/services/ecommerce-website-development',
     description:
       'Online store development focused on product presentation, category structure, customer navigation and a straightforward shopping experience.',
   },
   {
     icon: AppWindow,
     title: 'Web Application Development',
+    href: '/services/web-application-development',
     description:
       'Web-based tools and platforms designed around specific business processes, user roles and functional requirements.',
   },
   {
     icon: BarChart3,
     title: 'Portal & Dashboard Development',
+    href: '/services/portal-dashboard-development',
     description:
       'Structured portals and dashboards that organize information, workflows and data into accessible interfaces for their intended users.',
   },
@@ -61,30 +67,35 @@ const marketingServices = [
   {
     icon: Search,
     title: 'Search Engine Optimization (SEO)',
+    href: '/services/seo',
     description:
       'Improve the structure, content and search visibility of your website so that search engines and visitors can better understand your business and its offerings.',
   },
   {
     icon: MapPin,
     title: 'Local SEO',
+    href: '/services/local-seo',
     description:
       'Strengthen your visibility for relevant location-based searches through local presence optimization, business information consistency and Google Business Profile support where applicable.',
   },
   {
     icon: Wrench,
     title: 'Technical SEO',
+    href: '/services/technical-seo',
     description:
       'Review technical factors that can affect search engine crawling, indexing and website experience, including site structure, performance, mobile usability and technical issues.',
   },
   {
     icon: FileText,
     title: 'Content Marketing',
+    href: '/services/content-marketing',
     description:
       'Plan and create useful, audience-focused content that answers relevant questions, explains your services and supports your broader search and marketing goals.',
   },
   {
     icon: Share2,
     title: 'Social Media Marketing',
+    href: '/services/social-media-marketing',
     description:
       'Use relevant social platforms to communicate with your audience, share useful content and support brand awareness and engagement.',
   },
@@ -251,16 +262,20 @@ export default function ServicesPage() {
           </div>
           <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {webDevServices.map((s) => (
-              <div
+              <Link
                 key={s.title}
-                className="group rounded-2xl bg-white p-8 shadow-sm ring-1 ring-slate-200/80 transition hover:-translate-y-1 hover:shadow-xl hover:ring-brand-200"
+                to={s.href}
+                className="group block h-full rounded-2xl bg-white p-8 shadow-sm ring-1 ring-slate-200/80 transition hover:-translate-y-1 hover:shadow-xl hover:ring-brand-200"
               >
                 <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-50 text-brand-600 ring-1 ring-brand-200/60 transition group-hover:bg-brand-600 group-hover:text-white">
                   <s.icon className="h-6 w-6" />
                 </span>
                 <h3 className="mt-5 text-xl font-bold text-slate-900">{s.title}</h3>
                 <p className="mt-3 leading-relaxed text-slate-600">{s.description}</p>
-              </div>
+                <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 transition group-hover:text-brand-700">
+                  View Details <ArrowRight className="h-4 w-4" />
+                </span>
+              </Link>
             ))}
           </div>
           <div className="mt-12 text-center">
@@ -290,16 +305,20 @@ export default function ServicesPage() {
           </div>
           <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {marketingServices.map((s) => (
-              <div
+              <Link
                 key={s.title}
-                className="group rounded-2xl bg-slate-50/90 p-8 ring-1 ring-slate-200/70 transition hover:-translate-y-1 hover:bg-white hover:shadow-xl hover:ring-emerald-200"
+                to={s.href}
+                className="group block h-full rounded-2xl bg-slate-50/90 p-8 ring-1 ring-slate-200/70 transition hover:-translate-y-1 hover:bg-white hover:shadow-xl hover:ring-emerald-200"
               >
                 <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 ring-1 ring-emerald-200/60 transition group-hover:bg-emerald-600 group-hover:text-white">
                   <s.icon className="h-6 w-6" />
                 </span>
                 <h3 className="mt-5 text-xl font-bold text-slate-900">{s.title}</h3>
                 <p className="mt-3 leading-relaxed text-slate-600">{s.description}</p>
-              </div>
+                <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-700 transition group-hover:text-emerald-800">
+                  View Details <ArrowRight className="h-4 w-4" />
+                </span>
+              </Link>
             ))}
           </div>
           <div className="mt-12 text-center">
@@ -429,36 +448,36 @@ export default function ServicesPage() {
 
       {/* Vibrant Indigo Gradient Bottom CTA */}
       <section className="border-t border-slate-200/80 bg-slate-100/80 py-20 sm:py-24">
-      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-        <div className="rounded-3xl border border-slate-200/90 bg-white px-6 py-12 text-center shadow-xs sm:px-12 sm:py-14">
-          <span className="inline-flex items-center rounded-full border border-slate-200 bg-slate-50 px-3.5 py-1 text-xs font-semibold uppercase tracking-widest text-emerald-700">
-            Get Started
-          </span>
-          <h2 className="mt-4 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
-            Have a Website or Digital Growth Project in Mind?
-          </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
-            Tell me what you are planning, what your business needs and what you want to achieve. Whether it is a new
-            website, a custom web solution or support with digital marketing, we can discuss a practical approach for
-            your project.
-          </p>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-            <Link
-              to="/contact"
-              className="inline-flex items-center gap-2 rounded-full bg-slate-900 px-6 py-3 text-sm font-semibold text-white transition hover:bg-slate-800"
-            >
-              Start a Project <ArrowRight className="h-4 w-4" />
-            </Link>
-            <Link
-              to="/about"
-              className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-slate-50 px-6 py-3 text-sm font-semibold text-slate-700 transition hover:border-slate-400 hover:bg-slate-100"
-            >
-              About Me
-            </Link>
+        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+          <div className="rounded-3xl border border-slate-200/90 bg-white px-6 py-12 text-center shadow-xs sm:px-12 sm:py-14">
+            <span className="inline-flex items-center rounded-full border border-slate-200 bg-slate-50 px-3.5 py-1 text-xs font-semibold uppercase tracking-widest text-emerald-700">
+              Get Started
+            </span>
+            <h2 className="mt-4 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+              Have a Website or Digital Growth Project in Mind?
+            </h2>
+            <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
+              Tell me what you are planning, what your business needs and what you want to achieve. Whether it is a new
+              website, a custom web solution or support with digital marketing, we can discuss a practical approach for
+              your project.
+            </p>
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+              <Link
+                to="/contact"
+                className="inline-flex items-center gap-2 rounded-full bg-slate-900 px-6 py-3 text-sm font-semibold text-white transition hover:bg-slate-800"
+              >
+                Start a Project <ArrowRight className="h-4 w-4" />
+              </Link>
+              <Link
+                to="/about"
+                className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-slate-50 px-6 py-3 text-sm font-semibold text-slate-700 transition hover:border-slate-400 hover:bg-slate-100"
+              >
+                About Me
+              </Link>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
     </>
   );
 }
