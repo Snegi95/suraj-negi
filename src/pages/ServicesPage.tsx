@@ -22,42 +22,42 @@ const webDevServices = [
   {
     icon: Globe,
     title: 'Website Development',
-    href: '/services/website-development',
+    href: '/services/development/website-development',
     description:
       'Business and corporate websites planned to communicate your services, build credibility and make it easy for visitors to contact you or take the next step.',
   },
   {
     icon: Code2,
     title: 'Custom Website Development',
-    href: '/services/custom-website-development',
+    href: '/services/development/custom-website-development',
     description:
       'Custom-built website solutions for businesses that need tailored layouts, specific functionality or a structure beyond a standard template.',
   },
   {
     icon: LayoutTemplate,
     title: 'WordPress Development',
-    href: '/services/wordpress-development',
+    href: '/services/development/wordpress-development',
     description:
       'WordPress websites and customization for businesses that need a manageable content platform, flexible page layouts and functionality suited to their requirements.',
   },
   {
     icon: ShoppingCart,
     title: 'E-commerce Website Development',
-    href: '/services/ecommerce-website-development',
+    href: '/services/development/ecommerce-website-development',
     description:
       'Online store development focused on product presentation, category structure, customer navigation and a straightforward shopping experience.',
   },
   {
     icon: AppWindow,
     title: 'Web Application Development',
-    href: '/services/web-application-development',
+    href: '/services/development/web-application-development',
     description:
       'Web-based tools and platforms designed around specific business processes, user roles and functional requirements.',
   },
   {
     icon: BarChart3,
     title: 'Portal & Dashboard Development',
-    href: '/services/portal-dashboard-development',
+    href: '/services/development/portal-dashboard-development',
     description:
       'Structured portals and dashboards that organize information, workflows and data into accessible interfaces for their intended users.',
   },
@@ -67,35 +67,35 @@ const marketingServices = [
   {
     icon: Search,
     title: 'Search Engine Optimization (SEO)',
-    href: '/services/seo',
+    href: '/services/digital-marketing/seo',
     description:
       'Improve the structure, content and search visibility of your website so that search engines and visitors can better understand your business and its offerings.',
   },
   {
     icon: MapPin,
     title: 'Local SEO',
-    href: '/services/local-seo',
+    href: '/services/digital-marketing/local-seo',
     description:
       'Strengthen your visibility for relevant location-based searches through local presence optimization, business information consistency and Google Business Profile support where applicable.',
   },
   {
     icon: Wrench,
     title: 'Technical SEO',
-    href: '/services/technical-seo',
+    href: '/services/digital-marketing/technical-seo',
     description:
       'Review technical factors that can affect search engine crawling, indexing and website experience, including site structure, performance, mobile usability and technical issues.',
   },
   {
     icon: FileText,
     title: 'Content Marketing',
-    href: '/services/content-marketing',
+    href: '/services/digital-marketing/content-marketing',
     description:
       'Plan and create useful, audience-focused content that answers relevant questions, explains your services and supports your broader search and marketing goals.',
   },
   {
     icon: Share2,
     title: 'Social Media Marketing',
-    href: '/services/social-media-marketing',
+    href: '/services/digital-marketing/social-media-marketing',
     description:
       'Use relevant social platforms to communicate with your audience, share useful content and support brand awareness and engagement.',
   },
@@ -211,12 +211,18 @@ export default function ServicesPage() {
         >
           Discuss Your Project <ArrowRight className="h-4 w-4" />
         </Link>
-        <a
-          href="#web-development"
+        <Link
+          to="/services/development"
           className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-6 py-3 font-semibold text-slate-800 shadow-sm transition hover:border-brand-300 hover:bg-brand-50/50 hover:text-brand-700"
         >
-          Explore Services
-        </a>
+          Development Hub
+        </Link>
+        <Link
+          to="/services/digital-marketing"
+          className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-6 py-3 font-semibold text-slate-800 shadow-sm transition hover:border-emerald-300 hover:bg-emerald-50/50 hover:text-emerald-700"
+        >
+          Digital Marketing Hub
+        </Link>
       </PageHero>
 
       <section className="bg-white py-20 sm:py-28">
@@ -278,7 +284,13 @@ export default function ServicesPage() {
               </Link>
             ))}
           </div>
-          <div className="mt-12 text-center">
+          <div className="mt-12 flex flex-wrap items-center justify-center gap-4">
+            <Link
+              to="/services/development"
+              className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-6 py-3.5 font-semibold text-slate-800 shadow-sm transition hover:border-brand-300 hover:bg-brand-50/50 hover:text-brand-700"
+            >
+              Explore All Development Services <ArrowRight className="h-4 w-4" />
+            </Link>
             <Link
               to="/contact"
               className="inline-flex items-center gap-2 rounded-full bg-brand-600 px-7 py-3.5 font-semibold text-white shadow-lg shadow-brand-600/25 transition hover:-translate-y-0.5 hover:bg-brand-700"
@@ -321,7 +333,13 @@ export default function ServicesPage() {
               </Link>
             ))}
           </div>
-          <div className="mt-12 text-center">
+          <div className="mt-12 flex flex-wrap items-center justify-center gap-4">
+            <Link
+              to="/services/digital-marketing"
+              className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-6 py-3.5 font-semibold text-slate-800 shadow-sm transition hover:border-emerald-300 hover:bg-emerald-50/50 hover:text-emerald-700"
+            >
+              Explore All Digital Marketing Services <ArrowRight className="h-4 w-4" />
+            </Link>
             <Link
               to="/contact"
               className="inline-flex items-center gap-2 rounded-full bg-brand-600 px-7 py-3.5 font-semibold text-white shadow-lg shadow-brand-600/25 transition hover:-translate-y-0.5 hover:bg-brand-700"
@@ -433,8 +451,8 @@ export default function ServicesPage() {
       </section>
 
       <section className="bg-slate-50/90 py-20 sm:py-28">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-          <div className="text-center">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl">
             <span className="inline-flex items-center rounded-full bg-brand-50 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-brand-600 ring-1 ring-brand-200/70">
               FAQ
             </span>

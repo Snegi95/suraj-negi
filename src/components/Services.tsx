@@ -12,18 +12,25 @@ const iconMap: Record<string, typeof Search> = {
 };
 
 const serviceRouteMap: Record<string, string> = {
-  'seo & content': '/services/seo',
-  'social marketing': '/services/social-media-marketing',
-  'website development': '/services/website-development',
-  'web development': '/services/website-development',
-  'lead generation': '/services/lead-generation',
-  'performance marketing': '/services/performance-marketing',
-  'branding & strategy': '/services/branding-strategy',
+  'seo & content': '/services/digital-marketing/seo',
+  'social marketing': '/services/digital-marketing/social-media-marketing',
+  'website development': '/services/development/website-development',
+  'web development': '/services/development/website-development',
+  'lead generation': '/services/digital-marketing/lead-generation',
+  'performance marketing': '/services/digital-marketing/performance-marketing',
+  'branding & strategy': '/services/digital-marketing/branding-strategy',
 };
 
 function getServiceHref(service: { title: string; slug?: string; href?: string }): string {
   if (service.href) return service.href;
-  if (service.slug) return `/services/${service.slug}`;
+
+  if (service.slug) {
+    const cleanSlug = service.slug.replace(/^\/+|\/+$/g, '');
+    if (cleanSlug.startsWith('services/')) {
+      return `/${cleanSlug}`;
+    }
+    return `/services/digital-marketing/${cleanSlug}`;
+  }
 
   const normalizedTitle = service.title.trim().toLowerCase();
   if (serviceRouteMap[normalizedTitle]) {
@@ -35,7 +42,7 @@ function getServiceHref(service: { title: string; slug?: string; href?: string }
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '');
 
-  return `/services/${slugified}`;
+  return `/services/digital-marketing/${slugified}`;
 }
 
 export default function Services() {

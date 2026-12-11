@@ -5,21 +5,26 @@ import * as prismic from '@prismicio/client';
 const SITE_URL = (process.env.VITE_SITE_URL || 'https://suraj-negi.vercel.app').replace(/\/+$/, '');
 const REPO_NAME = process.env.VITE_PRISMIC_REPO || 'suraj-negi-blog';
 
+const CATEGORY_PATHS = [
+  '/services/development',
+  '/services/digital-marketing',
+];
+
 const SERVICE_PATHS = [
-  '/services/website-development',
-  '/services/custom-website-development',
-  '/services/wordpress-development',
-  '/services/ecommerce-website-development',
-  '/services/web-application-development',
-  '/services/portal-dashboard-development',
-  '/services/seo',
-  '/services/local-seo',
-  '/services/technical-seo',
-  '/services/content-marketing',
-  '/services/social-media-marketing',
-  '/services/lead-generation',
-  '/services/performance-marketing',
-  '/services/branding-strategy',
+  '/services/development/website-development',
+  '/services/development/custom-website-development',
+  '/services/development/wordpress-development',
+  '/services/development/ecommerce-website-development',
+  '/services/development/web-application-development',
+  '/services/development/portal-dashboard-development',
+  '/services/digital-marketing/seo',
+  '/services/digital-marketing/local-seo',
+  '/services/digital-marketing/technical-seo',
+  '/services/digital-marketing/content-marketing',
+  '/services/digital-marketing/social-media-marketing',
+  '/services/digital-marketing/lead-generation',
+  '/services/digital-marketing/performance-marketing',
+  '/services/digital-marketing/branding-strategy',
 ];
 
 function escapeXml(value) {
@@ -92,6 +97,12 @@ async function generateSitemaps() {
     { loc: `${SITE_URL}/`, lastmod: nowIso, changefreq: 'weekly', priority: '1.0' },
     { loc: `${SITE_URL}/about`, lastmod: nowIso, changefreq: 'monthly', priority: '0.8' },
     { loc: `${SITE_URL}/services`, lastmod: nowIso, changefreq: 'monthly', priority: '0.9' },
+    ...CATEGORY_PATHS.map((routePath) => ({
+      loc: `${SITE_URL}${routePath}`,
+      lastmod: nowIso,
+      changefreq: 'monthly',
+      priority: '0.85',
+    })),
     ...SERVICE_PATHS.map((routePath) => ({
       loc: `${SITE_URL}${routePath}`,
       lastmod: nowIso,

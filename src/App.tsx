@@ -6,6 +6,8 @@ import WhatsAppFloat from '@/components/WhatsAppFloat';
 import HomePage from '@/pages/HomePage';
 import AboutPage from '@/pages/AboutPage';
 import ServicesPage from '@/pages/ServicesPage';
+import DevelopmentPage from '@/pages/DevelopmentPage';
+import DigitalMarketingPage from '@/pages/DigitalMarketingPage';
 import WebsiteDevelopmentPage from '@/pages/WebsiteDevelopmentPage';
 import CustomWebsiteDevelopmentPage from '@/pages/CustomWebsiteDevelopmentPage';
 import WordPressDevelopmentPage from '@/pages/WordPressDevelopmentPage';
@@ -57,44 +59,119 @@ function App() {
             <Route path="/about" element={<AboutPage />} />
             <Route path="/services" element={<ServicesPage />} />
 
-            {/* Web Development Routes */}
-            <Route path="/services/website-development" element={<WebsiteDevelopmentPage />} />
+            {/* Development Category Hub & Nested Routes */}
+            <Route path="/services/development" element={<DevelopmentPage />} />
             <Route
-              path="/services/custom-website-development"
+              path="/services/development/website-development"
+              element={<WebsiteDevelopmentPage />}
+            />
+            <Route
+              path="/services/development/custom-website-development"
               element={<CustomWebsiteDevelopmentPage />}
             />
             <Route
-              path="/services/wordpress-development"
+              path="/services/development/wordpress-development"
               element={<WordPressDevelopmentPage />}
             />
             <Route
-              path="/services/ecommerce-website-development"
+              path="/services/development/ecommerce-website-development"
               element={<EcommerceWebsiteDevelopmentPage />}
             />
             <Route
-              path="/services/web-application-development"
+              path="/services/development/web-application-development"
               element={<WebApplicationDevelopmentPage />}
             />
             <Route
-              path="/services/portal-dashboard-development"
+              path="/services/development/portal-dashboard-development"
               element={<PortalDashboardDevelopmentPage />}
             />
 
-            {/* Marketing, SEO & Growth Routes */}
-            <Route path="/services/seo" element={<SeoPage />} />
-            <Route path="/services/local-seo" element={<LocalSeoPage />} />
-            <Route path="/services/technical-seo" element={<TechnicalSeoPage />} />
-            <Route path="/services/content-marketing" element={<ContentMarketingPage />} />
+            {/* Digital Marketing Category Hub & Nested Routes */}
+            <Route path="/services/digital-marketing" element={<DigitalMarketingPage />} />
+            <Route path="/services/digital-marketing/seo" element={<SeoPage />} />
+            <Route path="/services/digital-marketing/local-seo" element={<LocalSeoPage />} />
             <Route
-              path="/services/social-media-marketing"
+              path="/services/digital-marketing/technical-seo"
+              element={<TechnicalSeoPage />}
+            />
+            <Route
+              path="/services/digital-marketing/content-marketing"
+              element={<ContentMarketingPage />}
+            />
+            <Route
+              path="/services/digital-marketing/social-media-marketing"
               element={<SocialMediaMarketingPage />}
             />
-            <Route path="/services/lead-generation" element={<LeadGenerationPage />} />
             <Route
-              path="/services/performance-marketing"
+              path="/services/digital-marketing/lead-generation"
+              element={<LeadGenerationPage />}
+            />
+            <Route
+              path="/services/digital-marketing/performance-marketing"
               element={<PerformanceMarketingPage />}
             />
-            <Route path="/services/branding-strategy" element={<BrandingStrategyPage />} />
+            <Route
+              path="/services/digital-marketing/branding-strategy"
+              element={<BrandingStrategyPage />}
+            />
+
+            {/* Legacy Flat Service URL Redirects */}
+            <Route
+              path="/services/website-development"
+              element={<Navigate to="/services/development/website-development" replace />}
+            />
+            <Route
+              path="/services/custom-website-development"
+              element={<Navigate to="/services/development/custom-website-development" replace />}
+            />
+            <Route
+              path="/services/wordpress-development"
+              element={<Navigate to="/services/development/wordpress-development" replace />}
+            />
+            <Route
+              path="/services/ecommerce-website-development"
+              element={<Navigate to="/services/development/ecommerce-website-development" replace />}
+            />
+            <Route
+              path="/services/web-application-development"
+              element={<Navigate to="/services/development/web-application-development" replace />}
+            />
+            <Route
+              path="/services/portal-dashboard-development"
+              element={<Navigate to="/services/development/portal-dashboard-development" replace />}
+            />
+            <Route
+              path="/services/seo"
+              element={<Navigate to="/services/digital-marketing/seo" replace />}
+            />
+            <Route
+              path="/services/local-seo"
+              element={<Navigate to="/services/digital-marketing/local-seo" replace />}
+            />
+            <Route
+              path="/services/technical-seo"
+              element={<Navigate to="/services/digital-marketing/technical-seo" replace />}
+            />
+            <Route
+              path="/services/content-marketing"
+              element={<Navigate to="/services/digital-marketing/content-marketing" replace />}
+            />
+            <Route
+              path="/services/social-media-marketing"
+              element={<Navigate to="/services/digital-marketing/social-media-marketing" replace />}
+            />
+            <Route
+              path="/services/lead-generation"
+              element={<Navigate to="/services/digital-marketing/lead-generation" replace />}
+            />
+            <Route
+              path="/services/performance-marketing"
+              element={<Navigate to="/services/digital-marketing/performance-marketing" replace />}
+            />
+            <Route
+              path="/services/branding-strategy"
+              element={<Navigate to="/services/digital-marketing/branding-strategy" replace />}
+            />
 
             <Route path="/blog" element={<BlogList />} />
             <Route path="/blog/:uid" element={<BlogPost />} />

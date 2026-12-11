@@ -19,99 +19,113 @@ const ROUTES = [
       'Explore web development and digital marketing services by Suraj Negi, including custom websites, WordPress, e-commerce, web applications, SEO and online growth solutions.',
   },
   {
-    routePath: '/services/website-development',
-    outFile: 'services/website-development/index.html',
+    routePath: '/services/development',
+    outFile: 'services/development/index.html',
+    title: 'Website, Web App & Portal Development Services | Suraj Negi',
+    description:
+      'Explore development services including business websites, custom builds, WordPress, e-commerce stores, web applications, and portals or dashboards.',
+  },
+  {
+    routePath: '/services/development/website-development',
+    outFile: 'services/development/website-development/index.html',
     title: 'Website Development Services | Suraj Negi',
     description:
       'Responsive, fast, and SEO-ready website development tailored to business goals, clear messaging, and reliable user experience.',
   },
   {
-    routePath: '/services/custom-website-development',
-    outFile: 'services/custom-website-development/index.html',
+    routePath: '/services/development/custom-website-development',
+    outFile: 'services/development/custom-website-development/index.html',
     title: 'Custom Website Development Services | Suraj Negi',
     description:
       'Tailored website architecture, bespoke UI components, and custom functionality built without bloated templates.',
   },
   {
-    routePath: '/services/wordpress-development',
-    outFile: 'services/wordpress-development/index.html',
+    routePath: '/services/development/wordpress-development',
+    outFile: 'services/development/wordpress-development/index.html',
     title: 'WordPress Development Services | Suraj Negi',
     description:
       'Custom WordPress themes, clean block/CMS editing workflows, performance optimization, and maintainable site architecture.',
   },
   {
-    routePath: '/services/ecommerce-website-development',
-    outFile: 'services/ecommerce-website-development/index.html',
+    routePath: '/services/development/ecommerce-website-development',
+    outFile: 'services/development/ecommerce-website-development/index.html',
     title: 'E-commerce Website Development Services | Suraj Negi',
     description:
       'E-commerce website development focused on clean product catalogs, mobile checkout, payment integration, and SEO visibility for online stores.',
   },
   {
-    routePath: '/services/web-application-development',
-    outFile: 'services/web-application-development/index.html',
+    routePath: '/services/development/web-application-development',
+    outFile: 'services/development/web-application-development/index.html',
     title: 'Web Application Development Services | Suraj Negi',
     description:
       'Custom web application development built around business workflows, user roles, clean databases, and reliable browser interfaces.',
   },
   {
-    routePath: '/services/portal-dashboard-development',
-    outFile: 'services/portal-dashboard-development/index.html',
+    routePath: '/services/development/portal-dashboard-development',
+    outFile: 'services/development/portal-dashboard-development/index.html',
     title: 'Portal & Dashboard Development Services | Suraj Negi',
     description:
       'Structured client portals and operational dashboards that organize data, user permissions, and workflows into clear browser interfaces.',
   },
   {
-    routePath: '/services/seo',
-    outFile: 'services/seo/index.html',
+    routePath: '/services/digital-marketing',
+    outFile: 'services/digital-marketing/index.html',
+    title: 'Digital Marketing, SEO & Growth Services | Suraj Negi',
+    description:
+      'Explore digital marketing services including SEO, Local SEO, Technical SEO, Content Marketing, Social Media Marketing, Lead Generation, Performance Marketing, and Branding & Strategy.',
+  },
+  {
+    routePath: '/services/digital-marketing/seo',
+    outFile: 'services/digital-marketing/seo/index.html',
     title: 'Search Engine Optimization (SEO) Services | Suraj Negi',
     description:
       'Search Engine Optimization (SEO) services focused on clear site structure, search intent, technical health, and AIO-friendly content for businesses.',
   },
   {
-    routePath: '/services/local-seo',
-    outFile: 'services/local-seo/index.html',
+    routePath: '/services/digital-marketing/local-seo',
+    outFile: 'services/digital-marketing/local-seo/index.html',
     title: 'Local SEO Services for Regional Visibility | Suraj Negi',
     description:
       'Local SEO services focused on Google Business Profile optimization, NAP consistency, service-area pages, and local search visibility.',
   },
   {
-    routePath: '/services/technical-seo',
-    outFile: 'services/technical-seo/index.html',
+    routePath: '/services/digital-marketing/technical-seo',
+    outFile: 'services/digital-marketing/technical-seo/index.html',
     title: 'Technical SEO Services for Crawlability, Speed & Indexation | Suraj Negi',
     description:
       'Technical SEO services covering crawlability, indexation, canonicals, Core Web Vitals, JavaScript rendering, and structured data for websites.',
   },
   {
-    routePath: '/services/content-marketing',
-    outFile: 'services/content-marketing/index.html',
+    routePath: '/services/digital-marketing/content-marketing',
+    outFile: 'services/digital-marketing/content-marketing/index.html',
     title: 'Content Marketing Services for Search & Audience Growth | Suraj Negi',
     description:
       'Content marketing focused on helpful topic structure, search intent, clear answer-first writing, and internal link alignment for businesses.',
   },
   {
-    routePath: '/services/social-media-marketing',
-    outFile: 'services/social-media-marketing/index.html',
+    routePath: '/services/digital-marketing/social-media-marketing',
+    outFile: 'services/digital-marketing/social-media-marketing/index.html',
     title: 'Social Media Marketing Services for Brand & Engagement | Suraj Negi',
     description:
       'Social media marketing focused on relevant channels, structured content pillars, brand consistency, and clear paths to your website.',
   },
   {
-    routePath: '/services/lead-generation',
-    outFile: 'services/lead-generation/index.html',
+    routePath: '/services/digital-marketing/lead-generation',
+    outFile: 'services/digital-marketing/lead-generation/index.html',
     title: 'Lead Generation Services for Qualified Inquiries | Suraj Negi',
     description:
       'Lead generation focused on buyer intent, high-clarity landing pages, lead qualification, timely follow-up, and measurable pipeline quality.',
   },
   {
-    routePath: '/services/performance-marketing',
-    outFile: 'services/performance-marketing/index.html',
+    routePath: '/services/digital-marketing/performance-marketing',
+    outFile: 'services/digital-marketing/performance-marketing/index.html',
     title: 'Performance Marketing Services for Measurable ROI & Leads | Suraj Negi',
     description:
       'Performance marketing focused on measurable outcomes, ROAS and CPA discipline, landing page conversion, systematic testing, and tracking clarity.',
   },
   {
-    routePath: '/services/branding-strategy',
-    outFile: 'services/branding-strategy/index.html',
+    routePath: '/services/digital-marketing/branding-strategy',
+    outFile: 'services/digital-marketing/branding-strategy/index.html',
     title: 'Branding & Strategy Services for Positioning & Identity | Suraj Negi',
     description:
       'Branding and strategy focused on clear positioning, messaging hierarchy, cohesive visual systems, and digital growth alignment.',
