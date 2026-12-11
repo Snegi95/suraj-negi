@@ -98,7 +98,7 @@ const faqs = [
 export default function AboutPage() {
   usePageMeta(
     'About Suraj Negi | Web Developer & Digital Marketing Professional',
-    'Get to know Suraj Negi, a web development and digital marketing professional focused on building practical digital solutions, responsive websites and stronger online visibility.',
+    'Meet Suraj Negi, a web development and digital marketing professional building responsive websites, practical web solutions, and stronger SEO visibility.',
     '/about'
   );
 
@@ -111,13 +111,13 @@ export default function AboutPage() {
       >
         <Link
           to="/services"
-          className="inline-flex items-center gap-2 rounded-full bg-brand-600 px-6 py-3 font-semibold text-white shadow-lg shadow-brand-600/30 transition hover:bg-brand-700"
+          className="inline-flex items-center gap-2 rounded-full bg-brand-600 px-6 py-3 font-semibold text-white shadow-lg shadow-brand-600/25 transition hover:-translate-y-0.5 hover:bg-brand-700"
         >
           Explore My Services <ArrowRight className="h-4 w-4" />
         </Link>
         <Link
           to="/contact"
-          className="inline-flex items-center gap-2 rounded-full border border-white/25 px-6 py-3 font-semibold text-white transition hover:bg-white/10"
+          className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-6 py-3 font-semibold text-slate-800 shadow-sm transition hover:border-brand-300 hover:bg-brand-50/50 hover:text-brand-700"
         >
           Discuss a Project
         </Link>
@@ -127,10 +127,10 @@ export default function AboutPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
             <div className="order-2 lg:order-1">
-              <span className="text-sm font-bold uppercase tracking-widest text-brand-600">
+              <span className="inline-flex items-center rounded-full bg-brand-50 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-brand-600 ring-1 ring-brand-200/70">
                 Professional Introduction
               </span>
-              <h2 className="mt-3 text-3xl font-bold text-slate-900 sm:text-4xl">
+              <h2 className="mt-4 text-3xl font-bold text-slate-900 sm:text-4xl">
                 Turning Business Requirements into Practical Digital Solutions
               </h2>
               <div className="mt-6 space-y-5 text-lg leading-relaxed text-slate-600">
@@ -156,25 +156,32 @@ export default function AboutPage() {
               </div>
             </div>
             <div className="order-1 lg:order-2">
-              <img
-                src={aboutImage}
-                alt="Suraj Negi, Web Development and Digital Marketing Professional"
-                className="mx-auto w-full max-w-md rounded-3xl object-cover shadow-2xl"
-              />
+              <div className="mx-auto max-w-md rounded-3xl bg-gradient-to-br from-brand-50 to-emerald-50/60 p-2.5 shadow-2xl shadow-slate-900/10 ring-1 ring-slate-200/80">
+                <img
+                  src={aboutImage}
+                  alt="Suraj Negi, Web Development and Digital Marketing Professional"
+                  className="w-full rounded-2xl object-cover"
+                />
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="bg-slate-50 py-20 sm:py-28">
+      <section className="bg-slate-50/90 py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="text-center">
-            <span className="text-sm font-bold uppercase tracking-widest text-brand-600">What I Do</span>
-            <h2 className="mt-3 text-3xl font-bold text-slate-900 sm:text-4xl">My Core Areas of Work</h2>
+            <span className="inline-flex items-center rounded-full bg-brand-50 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-brand-600 ring-1 ring-brand-200/70">
+              What I Do
+            </span>
+            <h2 className="mt-4 text-3xl font-bold text-slate-900 sm:text-4xl">My Core Areas of Work</h2>
           </div>
           <div className="mt-12 grid gap-8 lg:grid-cols-2">
-            <div className="rounded-3xl bg-white p-8 shadow-sm ring-1 ring-slate-100 sm:p-10">
-              <h3 className="text-2xl font-bold text-slate-900">Web Development</h3>
+            <div className="rounded-3xl bg-white p-8 shadow-sm ring-1 ring-slate-200/80 transition hover:shadow-md sm:p-10">
+              <span className="inline-block rounded-lg bg-brand-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-brand-600">
+                Engineering & Build
+              </span>
+              <h3 className="mt-3 text-2xl font-bold text-slate-900">Web Development</h3>
               <p className="mt-4 leading-relaxed text-slate-600">
                 I plan and develop websites and web-based solutions around a business’s goals, audience and functional
                 requirements. The work can range from business websites and WordPress builds to custom web
@@ -189,8 +196,12 @@ export default function AboutPage() {
                 ))}
               </ul>
             </div>
-            <div className="rounded-3xl bg-white p-8 shadow-sm ring-1 ring-slate-100 sm:p-10">
-              <h3 className="text-2xl font-bold text-slate-900">Digital Marketing</h3>
+
+            <div className="rounded-3xl bg-white p-8 shadow-sm ring-1 ring-slate-200/80 transition hover:shadow-md sm:p-10">
+              <span className="inline-block rounded-lg bg-emerald-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-emerald-700">
+                Growth & Visibility
+              </span>
+              <h3 className="mt-3 text-2xl font-bold text-slate-900">Digital Marketing</h3>
               <p className="mt-4 leading-relaxed text-slate-600">
                 I help businesses improve their online discoverability and communicate more effectively with their
                 target audience. The right activities depend on the market, competition, website condition and
@@ -199,7 +210,7 @@ export default function AboutPage() {
               <ul className="mt-6 space-y-3">
                 {marketingPoints.map((point) => (
                   <li key={point} className="flex items-start gap-3 text-slate-700">
-                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-brand-600" />
+                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />
                     {point}
                   </li>
                 ))}
@@ -209,11 +220,14 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="bg-slate-950 py-20 sm:py-28">
+      {/* Light Airy Technologies Section */}
+      <section className="border-y border-brand-100/80 bg-gradient-to-r from-brand-50/70 via-white to-emerald-50/40 py-20 sm:py-24">
         <div className="mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
-          <span className="text-sm font-bold uppercase tracking-widest text-brand-400">Technologies</span>
-          <h2 className="mt-3 text-3xl font-bold text-white sm:text-4xl">Tools and Technologies I Work With</h2>
-          <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-slate-400">
+          <span className="inline-flex items-center rounded-full bg-white px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-brand-600 shadow-sm ring-1 ring-brand-200/70">
+            Technologies
+          </span>
+          <h2 className="mt-4 text-3xl font-bold text-slate-900 sm:text-4xl">Tools and Technologies I Work With</h2>
+          <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-slate-600">
             Different projects require different tools. My technology stack includes programming languages, frameworks,
             content management systems and databases used to create and manage modern websites and web solutions.
           </p>
@@ -221,7 +235,7 @@ export default function AboutPage() {
             {techStack.map((tech) => (
               <span
                 key={tech}
-                className="rounded-full border border-white/10 bg-white/5 px-5 py-2.5 text-sm font-semibold text-slate-200"
+                className="rounded-full border border-slate-200/90 bg-white px-5 py-2.5 text-sm font-semibold text-slate-800 shadow-sm transition hover:-translate-y-0.5 hover:border-brand-300 hover:text-brand-600 hover:shadow"
               >
                 {tech}
               </span>
@@ -233,25 +247,32 @@ export default function AboutPage() {
       <section className="bg-white py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="text-center">
-            <span className="text-sm font-bold uppercase tracking-widest text-brand-600">My Approach</span>
-            <h2 className="mt-3 text-3xl font-bold text-slate-900 sm:text-4xl">How I Approach Every Project</h2>
+            <span className="inline-flex items-center rounded-full bg-brand-50 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-brand-600 ring-1 ring-brand-200/70">
+              My Approach
+            </span>
+            <h2 className="mt-4 text-3xl font-bold text-slate-900 sm:text-4xl">How I Approach Every Project</h2>
           </div>
           <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {approach.map((item, i) => (
-              <div key={item.title} className="rounded-2xl bg-slate-50 p-8 transition hover:shadow-md">
-                <span className="text-sm font-bold text-brand-600">0{i + 1}</span>
-                <h3 className="mt-3 text-xl font-bold text-slate-900">{item.title}</h3>
+              <div
+                key={item.title}
+                className="rounded-2xl bg-slate-50/90 p-8 ring-1 ring-slate-200/70 transition hover:-translate-y-0.5 hover:bg-white hover:shadow-md hover:ring-brand-200"
+              >
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-brand-100 text-xs font-bold text-brand-700">
+                  0{i + 1}
+                </span>
+                <h3 className="mt-4 text-xl font-bold text-slate-900">{item.title}</h3>
                 <p className="mt-3 leading-relaxed text-slate-600">{item.description}</p>
               </div>
             ))}
-            <div className="rounded-2xl bg-brand-600 p-8 text-white transition hover:shadow-lg">
-              <h3 className="text-xl font-bold">Let’s work together</h3>
+            <div className="rounded-2xl bg-gradient-to-br from-brand-600 via-indigo-600 to-blue-700 p-8 text-white shadow-lg shadow-brand-600/20 transition hover:-translate-y-0.5 hover:shadow-xl">
+              <h3 className="text-xl font-bold text-white">Let’s work together</h3>
               <p className="mt-3 text-brand-100">
                 Share your goals and requirements, and let’s discuss the right next step for your project.
               </p>
               <Link
                 to="/contact"
-                className="mt-6 inline-flex items-center gap-2 font-semibold text-white hover:text-brand-100"
+                className="mt-6 inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-2 text-sm font-semibold text-white backdrop-blur transition hover:bg-white hover:text-brand-700"
               >
                 Contact Me <ArrowRight className="h-4 w-4" />
               </Link>
@@ -260,12 +281,14 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="bg-slate-50 py-20 sm:py-28">
+      <section className="bg-slate-50/90 py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
             <div>
-              <span className="text-sm font-bold uppercase tracking-widest text-brand-600">Working Together</span>
-              <h2 className="mt-3 text-3xl font-bold text-slate-900 sm:text-4xl">
+              <span className="inline-flex items-center rounded-full bg-brand-50 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-brand-600 ring-1 ring-brand-200/70">
+                Working Together
+              </span>
+              <h2 className="mt-4 text-3xl font-bold text-slate-900 sm:text-4xl">
                 Building the Platform and Supporting Its Visibility
               </h2>
               <div className="mt-6 space-y-5 text-lg leading-relaxed text-slate-600">
@@ -285,7 +308,7 @@ export default function AboutPage() {
                 </p>
               </div>
             </div>
-            <div>
+            <div className="rounded-3xl bg-white p-8 shadow-sm ring-1 ring-slate-200/80 sm:p-10">
               <h3 className="text-2xl font-bold text-slate-900">Supporting Businesses at Different Stages</h3>
               <p className="mt-4 leading-relaxed text-slate-600">
                 I aim to work with businesses and teams that need a practical approach to their digital presence.
@@ -294,12 +317,12 @@ export default function AboutPage() {
               <ul className="mt-6 space-y-3">
                 {audience.map((item) => (
                   <li key={item} className="flex items-start gap-3 text-slate-700">
-                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-brand-600" />
+                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />
                     {item}
                   </li>
                 ))}
               </ul>
-              <p className="mt-6 text-sm text-slate-500">
+              <p className="mt-6 border-t border-slate-100 pt-5 text-sm text-slate-500">
                 Projects can be discussed with businesses in India and international markets. Scope, communication,
                 timelines and delivery expectations are agreed before work begins.
               </p>
@@ -311,13 +334,18 @@ export default function AboutPage() {
       <section className="bg-white py-20 sm:py-28">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <div className="text-center">
-            <span className="text-sm font-bold uppercase tracking-widest text-brand-600">My Principles</span>
-            <h2 className="mt-3 text-3xl font-bold text-slate-900 sm:text-4xl">What Guides My Work</h2>
+            <span className="inline-flex items-center rounded-full bg-brand-50 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-brand-600 ring-1 ring-brand-200/70">
+              My Principles
+            </span>
+            <h2 className="mt-4 text-3xl font-bold text-slate-900 sm:text-4xl">What Guides My Work</h2>
           </div>
-          <div className="mt-12 space-y-6">
+          <div className="mt-12 space-y-5">
             {principles.map((p, i) => (
-              <div key={p.title} className="flex gap-5 rounded-2xl bg-slate-50 p-6">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-600 font-bold text-white">
+              <div
+                key={p.title}
+                className="flex gap-5 rounded-2xl bg-slate-50/90 p-6 ring-1 ring-slate-200/70 transition hover:bg-white hover:shadow-sm"
+              >
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-600 font-bold text-white shadow-sm shadow-brand-600/20">
                   {i + 1}
                 </span>
                 <div>
@@ -330,11 +358,13 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="bg-slate-50 py-20 sm:py-28">
+      <section className="bg-slate-50/90 py-20 sm:py-28">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <div className="text-center">
-            <span className="text-sm font-bold uppercase tracking-widest text-brand-600">FAQ</span>
-            <h2 className="mt-3 text-3xl font-bold text-slate-900 sm:text-4xl">About Page FAQs</h2>
+            <span className="inline-flex items-center rounded-full bg-brand-50 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-brand-600 ring-1 ring-brand-200/70">
+              FAQ
+            </span>
+            <h2 className="mt-4 text-3xl font-bold text-slate-900 sm:text-4xl">About Page FAQs</h2>
           </div>
           <div className="mt-12">
             <FaqList items={faqs} />
@@ -342,10 +372,17 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="bg-slate-950 py-20 sm:py-28">
-        <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-bold text-white sm:text-4xl">Let’s Build Something Useful</h2>
-          <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-slate-400">
+      {/* Vibrant Indigo Gradient Bottom CTA instead of Dark Black */}
+      <section className="border-t border-slate-200/80 bg-slate-100/80 py-20 sm:py-24">
+      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+        <div className="rounded-3xl border border-slate-200/90 bg-white px-6 py-12 text-center shadow-xs sm:px-12 sm:py-14">
+          <span className="inline-flex items-center rounded-full border border-slate-200 bg-slate-50 px-3.5 py-1 text-xs font-semibold uppercase tracking-widest text-emerald-700">
+            Start a Project
+          </span>
+          <h2 className="mt-4 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+            Let’s Build Something Useful
+          </h2>
+          <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
             If you are planning a new website, improving an existing platform or looking for a clearer digital
             marketing direction, share your goals and requirements. We can discuss the right next step for your
             project.
@@ -353,7 +390,7 @@ export default function AboutPage() {
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
             <Link
               to="/contact"
-              className="inline-flex items-center gap-2 rounded-full bg-brand-600 px-6 py-3 font-semibold text-white shadow-lg shadow-brand-600/30 transition hover:bg-brand-700"
+              className="inline-flex items-center gap-2 rounded-full bg-slate-900 px-6 py-3 text-sm font-semibold text-white transition hover:bg-slate-800"
             >
               Discuss Your Project <ArrowRight className="h-4 w-4" />
             </Link>
@@ -361,13 +398,14 @@ export default function AboutPage() {
               href={profile.whatsapp}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-white/25 px-6 py-3 font-semibold text-white transition hover:bg-white/10"
+              className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-slate-50 px-6 py-3 text-sm font-semibold text-slate-700 transition hover:border-slate-400 hover:bg-slate-100"
             >
               Contact Me
             </a>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
     </>
   );
 }

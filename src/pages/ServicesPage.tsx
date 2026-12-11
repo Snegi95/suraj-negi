@@ -183,7 +183,7 @@ const faqs = [
 export default function ServicesPage() {
   usePageMeta(
     'Web Development & Digital Marketing Services | Suraj Negi',
-    'Explore web development and digital marketing services by Suraj Negi, including custom websites, WordPress, e-commerce, web applications, SEO and online growth solutions.',
+    'Explore web development, WordPress, custom web apps, technical SEO, and digital marketing services by Suraj Negi for growing businesses.',
     '/services'
   );
 
@@ -196,13 +196,13 @@ export default function ServicesPage() {
       >
         <Link
           to="/contact"
-          className="inline-flex items-center gap-2 rounded-full bg-brand-600 px-6 py-3 font-semibold text-white shadow-lg shadow-brand-600/30 transition hover:bg-brand-700"
+          className="inline-flex items-center gap-2 rounded-full bg-brand-600 px-6 py-3 font-semibold text-white shadow-lg shadow-brand-600/25 transition hover:-translate-y-0.5 hover:bg-brand-700"
         >
           Discuss Your Project <ArrowRight className="h-4 w-4" />
         </Link>
         <a
           href="#web-development"
-          className="inline-flex items-center gap-2 rounded-full border border-white/25 px-6 py-3 font-semibold text-white transition hover:bg-white/10"
+          className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-6 py-3 font-semibold text-slate-800 shadow-sm transition hover:border-brand-300 hover:bg-brand-50/50 hover:text-brand-700"
         >
           Explore Services
         </a>
@@ -210,8 +210,10 @@ export default function ServicesPage() {
 
       <section className="bg-white py-20 sm:py-28">
         <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
-          <span className="text-sm font-bold uppercase tracking-widest text-brand-600">Introduction</span>
-          <h2 className="mt-3 text-3xl font-bold text-slate-900 sm:text-4xl">
+          <span className="inline-flex items-center rounded-full bg-brand-50 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-brand-600 ring-1 ring-brand-200/70">
+            Introduction
+          </span>
+          <h2 className="mt-4 text-3xl font-bold text-slate-900 sm:text-4xl">
             Digital Solutions Built Around Your Business Goals
           </h2>
           <div className="mt-6 space-y-5 text-lg leading-relaxed text-slate-600">
@@ -233,11 +235,13 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section id="web-development" className="bg-slate-50 py-20 sm:py-28">
+      <section id="web-development" className="bg-slate-50/90 py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
-            <span className="text-sm font-bold uppercase tracking-widest text-brand-600">Primary Services</span>
-            <h2 className="mt-3 text-3xl font-bold text-slate-900 sm:text-4xl">Web Development Services</h2>
+            <span className="inline-flex items-center rounded-full bg-brand-50 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-brand-600 ring-1 ring-brand-200/70">
+              Primary Services
+            </span>
+            <h2 className="mt-4 text-3xl font-bold text-slate-900 sm:text-4xl">Web Development Services</h2>
             <p className="mt-5 text-lg leading-relaxed text-slate-600">
               Create a professional, responsive and functional website that reflects your business and supports the
               way you work. From business websites to custom web solutions, development is planned around your goals,
@@ -249,9 +253,9 @@ export default function ServicesPage() {
             {webDevServices.map((s) => (
               <div
                 key={s.title}
-                className="group rounded-2xl bg-white p-8 shadow-sm ring-1 ring-slate-100 transition hover:-translate-y-1 hover:shadow-xl"
+                className="group rounded-2xl bg-white p-8 shadow-sm ring-1 ring-slate-200/80 transition hover:-translate-y-1 hover:shadow-xl hover:ring-brand-200"
               >
-                <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-50 text-brand-600 transition group-hover:bg-brand-600 group-hover:text-white">
+                <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-50 text-brand-600 ring-1 ring-brand-200/60 transition group-hover:bg-brand-600 group-hover:text-white">
                   <s.icon className="h-6 w-6" />
                 </span>
                 <h3 className="mt-5 text-xl font-bold text-slate-900">{s.title}</h3>
@@ -259,10 +263,10 @@ export default function ServicesPage() {
               </div>
             ))}
           </div>
-          <div className="mt-10 text-center">
+          <div className="mt-12 text-center">
             <Link
               to="/contact"
-              className="inline-flex items-center gap-2 rounded-full bg-brand-600 px-6 py-3 font-semibold text-white shadow-lg shadow-brand-600/30 transition hover:bg-brand-700"
+              className="inline-flex items-center gap-2 rounded-full bg-brand-600 px-7 py-3.5 font-semibold text-white shadow-lg shadow-brand-600/25 transition hover:-translate-y-0.5 hover:bg-brand-700"
             >
               Discuss Your Web Development Project <ArrowRight className="h-4 w-4" />
             </Link>
@@ -273,8 +277,10 @@ export default function ServicesPage() {
       <section id="digital-marketing" className="bg-white py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
-            <span className="text-sm font-bold uppercase tracking-widest text-brand-600">Secondary Services</span>
-            <h2 className="mt-3 text-3xl font-bold text-slate-900 sm:text-4xl">Digital Marketing Services</h2>
+            <span className="inline-flex items-center rounded-full bg-emerald-50 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-emerald-700 ring-1 ring-emerald-200/70">
+              Growth & Visibility
+            </span>
+            <h2 className="mt-4 text-3xl font-bold text-slate-900 sm:text-4xl">Digital Marketing Services</h2>
             <p className="mt-5 text-lg leading-relaxed text-slate-600">
               Having a website is an important starting point, but your audience also needs ways to find and engage
               with your business. Digital marketing helps improve discoverability, communicate your value and attract
@@ -286,9 +292,9 @@ export default function ServicesPage() {
             {marketingServices.map((s) => (
               <div
                 key={s.title}
-                className="group rounded-2xl bg-slate-50 p-8 transition hover:-translate-y-1 hover:bg-white hover:shadow-xl hover:ring-1 hover:ring-slate-100"
+                className="group rounded-2xl bg-slate-50/90 p-8 ring-1 ring-slate-200/70 transition hover:-translate-y-1 hover:bg-white hover:shadow-xl hover:ring-emerald-200"
               >
-                <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-50 text-brand-600 transition group-hover:bg-brand-600 group-hover:text-white">
+                <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 ring-1 ring-emerald-200/60 transition group-hover:bg-emerald-600 group-hover:text-white">
                   <s.icon className="h-6 w-6" />
                 </span>
                 <h3 className="mt-5 text-xl font-bold text-slate-900">{s.title}</h3>
@@ -296,10 +302,10 @@ export default function ServicesPage() {
               </div>
             ))}
           </div>
-          <div className="mt-10 text-center">
+          <div className="mt-12 text-center">
             <Link
               to="/contact"
-              className="inline-flex items-center gap-2 rounded-full bg-brand-600 px-6 py-3 font-semibold text-white shadow-lg shadow-brand-600/30 transition hover:bg-brand-700"
+              className="inline-flex items-center gap-2 rounded-full bg-brand-600 px-7 py-3.5 font-semibold text-white shadow-lg shadow-brand-600/25 transition hover:-translate-y-0.5 hover:bg-brand-700"
             >
               Discuss Your Digital Marketing Goals <ArrowRight className="h-4 w-4" />
             </Link>
@@ -307,36 +313,44 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="bg-slate-950 py-20 sm:py-28">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="text-center">
-            <span className="text-sm font-bold uppercase tracking-widest text-brand-400">Integrated Approach</span>
-            <h2 className="mt-3 text-3xl font-bold text-white sm:text-4xl">
-              Development and Marketing That Work Together
-            </h2>
-            <p className="mx-auto mt-5 max-w-3xl text-lg leading-relaxed text-slate-400">
-              A website should be built with its users and business goals in mind. Its structure, content, mobile
-              experience and performance can all influence how visitors interact with it. Digital marketing helps
-              bring relevant audiences to that website. By considering development and marketing together, the digital
-              platform and the strategy used to promote it can work towards the same objectives.
-            </p>
-          </div>
+      {/* Light Soft Gradient Integrated Approach Banner */}
+      <section className="border-y border-brand-100/80 bg-gradient-to-r from-brand-50/70 via-white to-emerald-50/50 py-20 sm:py-24">
+        <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
+          <span className="inline-flex items-center rounded-full bg-white px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-brand-600 shadow-sm ring-1 ring-brand-200/70">
+            Integrated Approach
+          </span>
+          <h2 className="mt-4 text-3xl font-bold text-slate-900 sm:text-4xl">
+            Development and Marketing That Work Together
+          </h2>
+          <p className="mx-auto mt-5 max-w-3xl text-lg leading-relaxed text-slate-600">
+            A website should be built with its users and business goals in mind. Its structure, content, mobile
+            experience and performance can all influence how visitors interact with it. Digital marketing helps
+            bring relevant audiences to that website. By considering development and marketing together, the digital
+            platform and the strategy used to promote it can work towards the same objectives.
+          </p>
         </div>
       </section>
 
-      <section className="bg-slate-50 py-20 sm:py-28">
+      <section className="bg-slate-50/90 py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="text-center">
-            <span className="text-sm font-bold uppercase tracking-widest text-brand-600">Process</span>
-            <h2 className="mt-3 text-3xl font-bold text-slate-900 sm:text-4xl">
+            <span className="inline-flex items-center rounded-full bg-brand-50 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-brand-600 ring-1 ring-brand-200/70">
+              Process
+            </span>
+            <h2 className="mt-4 text-3xl font-bold text-slate-900 sm:text-4xl">
               A Straightforward Process From Brief to Delivery
             </h2>
           </div>
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
             {processSteps.map((step) => (
-              <div key={step.step} className="rounded-2xl bg-white p-6 shadow-sm">
-                <span className="text-3xl font-bold text-brand-200">{step.step}</span>
-                <h3 className="mt-3 font-bold text-slate-900">{step.title}</h3>
+              <div
+                key={step.step}
+                className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200/80 transition hover:-translate-y-0.5 hover:shadow-md hover:ring-brand-200"
+              >
+                <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-brand-50 text-sm font-bold text-brand-600 ring-1 ring-brand-200/70">
+                  {step.step}
+                </span>
+                <h3 className="mt-4 font-bold text-slate-900">{step.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-slate-600">{step.description}</p>
               </div>
             ))}
@@ -348,14 +362,16 @@ export default function ServicesPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
             <div>
-              <span className="text-sm font-bold uppercase tracking-widest text-brand-600">Who It’s For</span>
-              <h2 className="mt-3 text-3xl font-bold text-slate-900 sm:text-4xl">
+              <span className="inline-flex items-center rounded-full bg-brand-50 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-brand-600 ring-1 ring-brand-200/70">
+                Who It’s For
+              </span>
+              <h2 className="mt-4 text-3xl font-bold text-slate-900 sm:text-4xl">
                 Solutions for Different Business Needs
               </h2>
               <ul className="mt-6 space-y-3">
                 {whoFor.map((item) => (
                   <li key={item} className="flex items-start gap-3 text-slate-700">
-                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-brand-600" />
+                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />
                     {item}
                   </li>
                 ))}
@@ -365,28 +381,30 @@ export default function ServicesPage() {
                 communication and delivery expectations are agreed before work begins.
               </p>
             </div>
-            <div>
+            <div className="rounded-3xl bg-slate-50/90 p-8 ring-1 ring-slate-200/80 sm:p-10">
               <h3 className="text-2xl font-bold text-slate-900">Technologies Used for the Right Project</h3>
               <p className="mt-4 leading-relaxed text-slate-600">
                 Technology choices depend on the project’s purpose, functionality, scalability and maintenance needs.
                 The development toolkit includes:
               </p>
-              <div className="mt-6 flex flex-wrap gap-3">
+              <div className="mt-6 flex flex-wrap gap-2.5">
                 {techStack.map((tech) => (
                   <span
                     key={tech}
-                    className="rounded-full bg-brand-50 px-5 py-2.5 text-sm font-semibold text-brand-700"
+                    className="rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-800 shadow-sm"
                   >
                     {tech}
                   </span>
                 ))}
               </div>
-              <h3 className="mt-12 text-2xl font-bold text-slate-900">A Practical, Business-Focused Approach</h3>
+              <h3 className="mt-10 border-t border-slate-200/80 pt-8 text-2xl font-bold text-slate-900">
+                A Practical, Business-Focused Approach
+              </h3>
               <ul className="mt-6 space-y-4">
                 {whyPoints.map((p) => (
                   <li key={p.title}>
                     <div className="font-semibold text-slate-900">{p.title}</div>
-                    <div className="mt-1 text-slate-600">{p.description}</div>
+                    <div className="mt-1 text-sm text-slate-600">{p.description}</div>
                   </li>
                 ))}
               </ul>
@@ -395,11 +413,13 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="bg-slate-50 py-20 sm:py-28">
+      <section className="bg-slate-50/90 py-20 sm:py-28">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <div className="text-center">
-            <span className="text-sm font-bold uppercase tracking-widest text-brand-600">FAQ</span>
-            <h2 className="mt-3 text-3xl font-bold text-slate-900 sm:text-4xl">Frequently Asked Questions</h2>
+            <span className="inline-flex items-center rounded-full bg-brand-50 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-brand-600 ring-1 ring-brand-200/70">
+              FAQ
+            </span>
+            <h2 className="mt-4 text-3xl font-bold text-slate-900 sm:text-4xl">Frequently Asked Questions</h2>
           </div>
           <div className="mt-12">
             <FaqList items={faqs} />
@@ -407,12 +427,17 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="bg-slate-950 py-20 sm:py-28">
-        <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-bold text-white sm:text-4xl">
+      {/* Vibrant Indigo Gradient Bottom CTA */}
+      <section className="border-t border-slate-200/80 bg-slate-100/80 py-20 sm:py-24">
+      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+        <div className="rounded-3xl border border-slate-200/90 bg-white px-6 py-12 text-center shadow-xs sm:px-12 sm:py-14">
+          <span className="inline-flex items-center rounded-full border border-slate-200 bg-slate-50 px-3.5 py-1 text-xs font-semibold uppercase tracking-widest text-emerald-700">
+            Get Started
+          </span>
+          <h2 className="mt-4 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
             Have a Website or Digital Growth Project in Mind?
           </h2>
-          <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-slate-400">
+          <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
             Tell me what you are planning, what your business needs and what you want to achieve. Whether it is a new
             website, a custom web solution or support with digital marketing, we can discuss a practical approach for
             your project.
@@ -420,19 +445,20 @@ export default function ServicesPage() {
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
             <Link
               to="/contact"
-              className="inline-flex items-center gap-2 rounded-full bg-brand-600 px-6 py-3 font-semibold text-white shadow-lg shadow-brand-600/30 transition hover:bg-brand-700"
+              className="inline-flex items-center gap-2 rounded-full bg-slate-900 px-6 py-3 text-sm font-semibold text-white transition hover:bg-slate-800"
             >
               Start a Project <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
               to="/about"
-              className="inline-flex items-center gap-2 rounded-full border border-white/25 px-6 py-3 font-semibold text-white transition hover:bg-white/10"
+              className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-slate-50 px-6 py-3 text-sm font-semibold text-slate-700 transition hover:border-slate-400 hover:bg-slate-100"
             >
               About Me
             </Link>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
     </>
   );
 }

@@ -60,23 +60,32 @@ export default function BlogList() {
   });
 
   return (
-    <div className="min-h-screen bg-slate-50 pt-16">
-      {/* Top Hero Banner */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-slate-900 via-brand-900 to-brand-700 py-20 text-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#f8fafc] pt-16">
+      {/* Light Gradient Top Hero Banner */}
+      <section className="relative overflow-hidden border-b border-slate-200/80 bg-gradient-to-br from-brand-50 via-white to-emerald-50/45 py-20 sm:py-24">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 left-1/2 h-80 w-[44rem] -translate-x-1/2 rounded-full bg-brand-200/40 blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-24 right-10 h-64 w-64 rounded-full bg-emerald-200/35 blur-3xl"
+        />
+
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
-            <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-brand-100 backdrop-blur">
-              <BookOpen className="h-3.5 w-3.5" />
+            <span className="inline-flex items-center gap-2 rounded-full border border-brand-200/80 bg-white/90 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-brand-700 shadow-sm">
+              <BookOpen className="h-3.5 w-3.5 text-brand-600" />
               Insights &amp; Growth Guides
             </span>
-            <h1 className="mt-5 text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
+            <h1 className="mt-5 text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">
               Web Development, SEO &amp; Digital Marketing Blog
             </h1>
-            <p className="mt-4 text-lg text-slate-200">
+            <p className="mt-4 text-lg leading-relaxed text-slate-600">
               Practical tips, website strategies, and marketing guides to help your business grow online.
             </p>
 
-            {/* Search Bar */}
+            {/* Clean Light Search Bar */}
             <div className="relative mt-8 max-w-md">
               <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" />
               <input
@@ -84,7 +93,7 @@ export default function BlogList() {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search articles..."
-                className="w-full rounded-full border border-white/15 bg-white/10 py-3 pl-12 pr-4 text-sm text-white placeholder-slate-300 backdrop-blur focus:border-white focus:bg-white/15 focus:outline-none"
+                className="w-full rounded-full border border-slate-200 bg-white py-3.5 pl-12 pr-4 text-sm text-slate-900 placeholder-slate-400 shadow-sm transition focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-200"
               />
             </div>
           </div>
@@ -96,12 +105,15 @@ export default function BlogList() {
         {loading ? (
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {[1, 2, 3].map((n) => (
-              <div key={n} className="h-80 animate-pulse rounded-2xl bg-white p-5 shadow-sm" />
+              <div
+                key={n}
+                className="h-80 animate-pulse rounded-2xl border border-slate-200/70 bg-white p-5 shadow-sm"
+              />
             ))}
           </div>
         ) : filteredPosts.length === 0 ? (
-          <div className="rounded-2xl border border-slate-200 bg-white p-12 text-center">
-            <p className="text-lg font-semibold text-slate-800">No blog posts found</p>
+          <div className="rounded-3xl border border-slate-200/80 bg-white p-12 text-center shadow-sm">
+            <p className="text-lg font-semibold text-slate-900">No blog posts found</p>
             <p className="mt-1 text-sm text-slate-500">
               Try a different search keyword or publish a new article in Prismic.
             </p>
@@ -121,9 +133,12 @@ export default function BlogList() {
               return (
                 <article
                   key={post.id}
-                  className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+                  className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand-200 hover:shadow-xl"
                 >
-                  <Link to={`/blog/${post.uid}`} className="relative block overflow-hidden bg-slate-100">
+                  <Link
+                    to={`/blog/${post.uid}`}
+                    className="relative block overflow-hidden bg-slate-100"
+                  >
                     {post.data.cover_image?.url ? (
                       <img
                         src={post.data.cover_image.url}
@@ -131,7 +146,7 @@ export default function BlogList() {
                         className="h-52 w-full object-cover transition-transform duration-500 group-hover:scale-105"
                       />
                     ) : (
-                      <div className="flex h-52 w-full items-center justify-center bg-gradient-to-br from-brand-50 to-slate-100 text-brand-600 font-semibold">
+                      <div className="flex h-52 w-full items-center justify-center bg-gradient-to-br from-brand-50 via-white to-emerald-50/60 font-semibold text-brand-700">
                         Article
                       </div>
                     )}
@@ -139,8 +154,10 @@ export default function BlogList() {
 
                   <div className="flex flex-1 flex-col p-6">
                     <div className="flex items-center gap-2 text-xs font-medium text-slate-500">
-                      <Calendar className="h-3.5 w-3.5 text-brand-600" />
-                      <span>{displayDate}</span>
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-50 px-2.5 py-1 text-brand-700">
+                        <Calendar className="h-3.5 w-3.5 text-brand-600" />
+                        <span>{displayDate}</span>
+                      </span>
                     </div>
 
                     <h2 className="mt-3 line-clamp-2 text-xl font-bold capitalize text-slate-900 transition-colors group-hover:text-brand-600">

@@ -10,13 +10,15 @@ export default function ContactPage() {
   );
 
   return (
-    <>
+    <div className="bg-gradient-to-b from-brand-50/30 via-[#f8fafc] to-white">
       <PageHero
         eyebrow="Contact Us"
         title="Start a Conversation"
         subtitle="Share your goals, timeline, and project details to discuss a practical web or digital marketing plan."
       />
-      <Contact showLeftInfo />
-    </>
+      <div className="relative">
+        <Contact showLeftInfo />
+      </div>
+    </div>
   );
 }

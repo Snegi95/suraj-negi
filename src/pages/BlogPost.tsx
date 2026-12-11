@@ -15,6 +15,17 @@ function getPlainText(field: unknown): string {
   return '';
 }
 
+function clampMetaDescription(text: string, maxLen = 152): string {
+  const clean = text.replace(/\s+/g, ' ').trim();
+  if (!clean) {
+    return 'Read web development, SEO, and digital marketing insights by Suraj Negi for growing businesses.';
+  }
+  if (clean.length <= maxLen) return clean;
+  const sliced = clean.slice(0, maxLen - 1);
+  const lastSpace = sliced.lastIndexOf(' ');
+  return `${(lastSpace > 90 ? sliced.slice(0, lastSpace) : sliced).trim()}…`;
+}
+
 function formatDate(dateStr?: string | null): string {
   if (!dateStr) return 'Recent';
   const date = new Date(dateStr);
@@ -91,7 +102,7 @@ const richTextComponents: JSXMapSerializer = {
   preformatted: ({ text }) => (
     <pre
       style={{ fontSize: '15px', lineHeight: '1.6' }}
-      className="mb-6 overflow-x-auto rounded-xl bg-slate-900 p-4 text-slate-100"
+      className="mb-6 overflow-x-auto rounded-2xl border border-slate-800 bg-slate-900 p-5 text-slate-100 shadow-sm"
     >
       <code>{text}</code>
     </pre>
@@ -102,7 +113,7 @@ const richTextComponents: JSXMapSerializer = {
       target="_blank"
       rel="noopener noreferrer"
       style={{ fontSize: '18px' }}
-      className="font-medium text-brand-600 underline hover:text-brand-700"
+      className="font-medium text-brand-600 underline decoration-brand-300 underline-offset-4 transition hover:text-brand-700 hover:decoration-brand-600"
     >
       {children}
     </a>
@@ -125,11 +136,10 @@ export default function BlogPost() {
       ? `${uid.replace(/-/g, ' ')} | Suraj Negi`
       : 'Blog Post | Suraj Negi';
 
-  const metaDescription = post
-    ? getPlainText(post.data.meta_description) ||
-      getPlainText(post.data.excerpt) ||
-      'Read web development, SEO, and digital marketing insights by Suraj Negi.'
-    : 'Read web development, SEO, and digital marketing insights by Suraj Negi.';
+  const rawDescription = post
+    ? getPlainText(post.data.meta_description) || getPlainText(post.data.excerpt)
+    : '';
+  const metaDescription = clampMetaDescription(rawDescription);
 
   const canonicalPath = post?.uid ? `/blog/${post.uid}` : uid ? `/blog/${uid}` : '/blog';
 
@@ -156,26 +166,33 @@ export default function BlogPost() {
 
   if (loading) {
     return (
-      <div className="mx-auto max-w-7xl px-6 pt-28 pb-16 lg:px-10">
-        <div className="h-8 w-40 animate-pulse rounded bg-slate-200" />
-        <div className="mt-6 h-12 w-2/3 animate-pulse rounded bg-slate-200" />
-        <div className="mt-8 h-96 w-full animate-pulse rounded-2xl bg-slate-200" />
+      <div className="min-h-screen bg-[#f8fafc] pt-28 pb-16">
+        <div className="mx-auto max-w-7xl px-6 lg:px-10">
+          <div className="h-8 w-40 animate-pulse rounded-lg bg-slate-200" />
+          <div className="mt-6 h-12 w-2/3 animate-pulse rounded-xl bg-slate-200" />
+          <div className="mt-8 h-96 w-full animate-pulse rounded-3xl bg-slate-200" />
+        </div>
       </div>
     );
   }
 
   if (!post) {
     return (
-      <div className="mx-auto max-w-5xl px-6 pt-32 pb-20 text-center lg:px-10">
-        <h1 className="text-2xl font-bold text-slate-900">Blog post not found</h1>
-        <p className="mt-2 text-slate-600">This article may have been moved or unpublished.</p>
-        <Link
-          to="/blog"
-          className="mt-6 inline-flex items-center gap-2 rounded-full bg-brand-600 px-6 py-3 text-sm font-semibold text-white hover:bg-brand-700"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          Back to All Blogs
-        </Link>
+      <div className="min-h-screen bg-gradient-to-b from-brand-50/40 via-white to-slate-50 pt-32 pb-20 text-center">
+        <div className="mx-auto max-w-5xl px-6 lg:px-10">
+          <span className="inline-flex items-center rounded-full bg-brand-50 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-brand-600 ring-1 ring-brand-200/70">
+            Article Unavailable
+          </span>
+          <h1 className="mt-4 text-2xl font-bold text-slate-900 sm:text-3xl">Blog post not found</h1>
+          <p className="mt-2 text-slate-600">This article may have been moved or unpublished.</p>
+          <Link
+            to="/blog"
+            className="mt-6 inline-flex items-center gap-2 rounded-full bg-brand-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-brand-600/25 transition hover:-translate-y-0.5 hover:bg-brand-700"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            Back to All Blogs
+          </Link>
+        </div>
       </div>
     );
   }
@@ -189,31 +206,30 @@ export default function BlogPost() {
   const articleBody = getArticleRichText(post.data as Record<string, unknown>);
 
   return (
-    <div className="min-h-screen bg-white pt-16 pb-20">
-      {/* Full-width Top Header Band with Side Spacing */}
-      <div className="w-full border-b border-slate-100 bg-slate-50/80 py-10">
+    <div className="min-h-screen bg-[#f8fafc] pt-16 pb-20">
+      {/* Light Gradient Top Header Band */}
+      <div className="w-full border-b border-slate-200/80 bg-gradient-to-br from-brand-50/80 via-white to-emerald-50/40 py-10 sm:py-12">
         <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
           <Link
             to="/blog"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-brand-600 hover:text-brand-700"
+            className="inline-flex items-center gap-2 rounded-full border border-brand-200/70 bg-white px-3.5 py-1.5 text-sm font-semibold text-brand-700 shadow-sm transition hover:border-brand-300 hover:bg-brand-50"
           >
             <ArrowLeft className="h-4 w-4" />
             Back to Blog
           </Link>
 
-          <div className="mt-5 flex flex-wrap items-center gap-4 text-sm text-slate-500">
-            <span className="inline-flex items-center gap-1.5">
+          <div className="mt-5 flex flex-wrap items-center gap-3 text-sm text-slate-600">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 font-medium text-slate-700 ring-1 ring-slate-200/80">
               <Calendar className="h-4 w-4 text-brand-600" />
               {displayDate}
             </span>
-            <span>•</span>
-            <span className="inline-flex items-center gap-1.5">
-              <User className="h-4 w-4 text-brand-600" />
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50/80 px-3 py-1 font-medium text-emerald-800 ring-1 ring-emerald-200/70">
+              <User className="h-4 w-4 text-emerald-600" />
               {profile.name}
             </span>
           </div>
 
-          <h1 className="mt-3 max-w-4xl text-2xl font-extrabold leading-snug capitalize text-slate-900 sm:text-3xl lg:text-4xl">
+          <h1 className="mt-4 max-w-4xl text-2xl font-extrabold leading-snug capitalize text-slate-900 sm:text-3xl lg:text-4xl">
             {titleText}
           </h1>
 
@@ -225,39 +241,41 @@ export default function BlogPost() {
         </div>
       </div>
 
-      {/* Wide Content Container with Side Spacing */}
+      {/* Wide Content Container */}
       <article className="mx-auto max-w-7xl px-6 pt-10 sm:px-8 lg:px-12">
         {post.data.cover_image?.url && (
-          <div className="mb-10 overflow-hidden rounded-2xl border border-slate-200 shadow-sm">
+          <div className="mb-10 overflow-hidden rounded-3xl border border-slate-200/80 bg-white p-2 shadow-lg shadow-slate-900/5">
             <img
               src={post.data.cover_image.url}
               alt={post.data.cover_image.alt || titleText}
-              className="max-h-[480px] w-full object-cover"
+              className="max-h-[480px] w-full rounded-2xl object-cover"
             />
           </div>
         )}
 
-        <div className="max-w-5xl">
-          {articleBody ? (
-            <PrismicRichText field={articleBody} components={richTextComponents} />
-          ) : (
-            <p className="text-base text-slate-600">No content added for this post yet.</p>
-          )}
+        <div className="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200/80 sm:p-10">
+          <div className="max-w-5xl">
+            {articleBody ? (
+              <PrismicRichText field={articleBody} components={richTextComponents} />
+            ) : (
+              <p className="text-base text-slate-600">No content added for this post yet.</p>
+            )}
+          </div>
         </div>
 
-        {/* Full-Width Style CTA Banner */}
-        <div className="mt-14 flex flex-col justify-between gap-6 rounded-2xl bg-slate-900 px-8 py-8 text-white shadow-lg sm:flex-row sm:items-center">
+        {/* Vibrant Indigo Gradient CTA Banner */}
+        <div className="mt-14 flex flex-col justify-between gap-6 rounded-3xl bg-gradient-to-r from-brand-600 via-indigo-600 to-blue-700 px-8 py-8 text-white shadow-xl shadow-brand-600/20 sm:flex-row sm:items-center">
           <div>
             <h3 className="text-xl font-bold text-white">
               Want help with your website or marketing?
             </h3>
-            <p className="mt-1 text-sm text-slate-300">
+            <p className="mt-1 text-sm text-brand-100">
               Book a free strategy call to discuss your business goals.
             </p>
           </div>
           <Link
-            to="/#contact"
-            className="inline-flex shrink-0 items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-slate-900 transition hover:bg-slate-100"
+            to="/contact"
+            className="inline-flex shrink-0 items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-brand-700 shadow-md transition hover:-translate-y-0.5 hover:bg-brand-50"
           >
             <MessageCircle className="h-4 w-4 text-brand-600" />
             Get Free Consultation

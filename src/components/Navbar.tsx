@@ -16,13 +16,16 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
 
-  const isSolidTop = scrolled || pathname !== '/';
-
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    window.addEventListener('scroll', onScroll);
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
+
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
 
   const isActive = (to: string) => {
     if (to === '/') return pathname === '/';
@@ -31,16 +34,18 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        isSolidTop ? 'bg-white/95 shadow-md backdrop-blur' : 'bg-transparent'
+      className={`fixed inset-x-0 top-0 z-50 border-b transition-all duration-300 ${
+        scrolled
+          ? 'border-slate-200/90 bg-white/95 shadow-md shadow-slate-900/5 backdrop-blur-md'
+          : 'border-slate-200/60 bg-white/80 backdrop-blur-md'
       }`}
     >
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
-        <Link to="/" className="flex items-center gap-2">
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-600 font-bold text-white">
+      <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+        <Link to="/" className="group flex items-center gap-2.5">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-brand-600 to-indigo-700 font-bold text-white shadow-sm shadow-brand-600/25 transition group-hover:scale-105">
             S
           </span>
-          <span className={`text-lg font-bold ${isSolidTop ? 'text-slate-900' : 'text-white'}`}>
+          <span className="text-lg font-bold tracking-tight text-slate-900 transition group-hover:text-brand-600">
             {profile.name}
           </span>
         </Link>
@@ -52,60 +57,63 @@ export default function Navbar() {
               <Link
                 key={item.to}
                 to={item.to}
-                className={`text-sm font-medium transition-colors ${
+                className={`relative py-1 text-sm font-medium transition-colors ${
                   active
-                    ? isSolidTop
-                      ? 'font-semibold text-brand-600'
-                      : 'font-semibold text-white underline underline-offset-8'
-                    : isSolidTop
-                      ? 'text-slate-600 hover:text-brand-600'
-                      : 'text-white/90 hover:text-white'
+                    ? 'font-semibold text-brand-600'
+                    : 'text-slate-600 hover:text-brand-600'
                 }`}
               >
                 {item.label}
+                {active && (
+                  <span className="absolute inset-x-0 -bottom-1 h-0.5 rounded-full bg-brand-600" />
+                )}
               </Link>
             );
           })}
           <Link
             to="/contact"
-            className="rounded-full bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-brand-600/30 transition hover:bg-brand-700 hover:shadow-xl"
+            className="rounded-full bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-brand-600/25 transition duration-200 hover:-translate-y-0.5 hover:bg-brand-700 hover:shadow-xl hover:shadow-brand-600/30"
           >
             Get Free Consultation
           </Link>
         </div>
 
         <button
-          onClick={() => setOpen(!open)}
-          className={`lg:hidden ${isSolidTop ? 'text-slate-900' : 'text-white'}`}
+          type="button"
+          onClick={() => setOpen((prev) => !prev)}
+          className="rounded-lg p-2 text-slate-800 transition hover:bg-slate-100 lg:hidden"
           aria-label="Toggle menu"
+          aria-expanded={open}
         >
           {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
         </button>
       </nav>
 
       {open && (
-        <div className="border-t bg-white px-4 pb-6 pt-2 lg:hidden">
-          {navLinks.map((item) => {
-            const active = isActive(item.to);
-            return (
-              <Link
-                key={item.to}
-                to={item.to}
-                onClick={() => setOpen(false)}
-                className={`block rounded-lg px-3 py-3 text-sm font-medium ${
-                  active
-                    ? 'bg-brand-50 font-semibold text-brand-700'
-                    : 'text-slate-700 hover:bg-brand-50 hover:text-brand-700'
-                }`}
-              >
-                {item.label}
-              </Link>
-            );
-          })}
+        <div className="border-t border-slate-200/80 bg-white/98 px-4 pb-6 pt-3 shadow-lg backdrop-blur-md lg:hidden">
+          <div className="space-y-1">
+            {navLinks.map((item) => {
+              const active = isActive(item.to);
+              return (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  onClick={() => setOpen(false)}
+                  className={`block rounded-xl px-3.5 py-2.5 text-sm font-medium transition ${
+                    active
+                      ? 'bg-brand-50 font-semibold text-brand-700'
+                      : 'text-slate-700 hover:bg-slate-50 hover:text-brand-600'
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+          </div>
           <Link
             to="/contact"
             onClick={() => setOpen(false)}
-            className="mt-3 flex items-center justify-center gap-2 rounded-full bg-brand-600 px-5 py-3 text-sm font-semibold text-white"
+            className="mt-4 flex items-center justify-center gap-2 rounded-full bg-brand-600 px-5 py-3 text-sm font-semibold text-white shadow-md shadow-brand-600/25 transition hover:bg-brand-700"
           >
             <MessageCircle className="h-4 w-4" />
             Get Free Consultation

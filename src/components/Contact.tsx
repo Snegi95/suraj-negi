@@ -228,42 +228,59 @@ export default function Contact({
   };
 
   return (
-    <section id="contact" className={showLeftInfo ? 'bg-slate-950 py-20 sm:py-28' : ''}>
+    <section
+      id="contact"
+      className={
+        showLeftInfo
+          ? 'bg-gradient-to-b from-slate-50/90 via-white to-brand-50/30 py-20 sm:py-28'
+          : ''
+      }
+    >
       <div className={showLeftInfo ? 'mx-auto max-w-7xl px-4 sm:px-6 lg:px-8' : ''}>
         <div className={showLeftInfo ? 'grid gap-12 lg:grid-cols-2 lg:gap-16' : ''}>
           {showLeftInfo && (
             <div>
-              <span className="text-sm font-bold uppercase tracking-widest text-brand-400">Contact Us</span>
-              <h2 className="mt-3 text-3xl font-bold text-white sm:text-4xl">
+              <span className="inline-flex items-center rounded-full bg-brand-50 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-brand-600 ring-1 ring-brand-200/70">
+                Contact Us
+              </span>
+              <h2 className="mt-4 text-3xl font-bold text-slate-900 sm:text-4xl">
                 Ready to grow your business online?
               </h2>
-              <p className="mt-5 text-lg leading-relaxed text-slate-400">
+              <p className="mt-5 text-lg leading-relaxed text-slate-600">
                 Call, email or send a quick project message. I will help you choose the right digital
                 marketing or website development direction.
               </p>
 
-              <div className="mt-10 space-y-5">
-                <a href={`tel:${profile.phone.replace(/\s/g, '')}`} className="group flex items-center gap-4">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-white/10 text-brand-300 transition group-hover:bg-brand-600 group-hover:text-white">
+              <div className="mt-8 space-y-4">
+                <a
+                  href={`tel:${profile.phone.replace(/\s/g, '')}`}
+                  className="group flex items-center gap-4 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200/80 transition hover:-translate-y-0.5 hover:shadow-md hover:ring-brand-200"
+                >
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600 ring-1 ring-brand-200/60 transition group-hover:bg-brand-600 group-hover:text-white">
                     <Phone className="h-5 w-5" />
                   </span>
                   <div>
-                    <div className="text-sm text-slate-400">Call me</div>
-                    <div className="font-semibold text-white">{profile.phone}</div>
+                    <div className="text-xs font-medium uppercase tracking-wider text-slate-500">
+                      Call me
+                    </div>
+                    <div className="mt-0.5 font-semibold text-slate-900">{profile.phone}</div>
                   </div>
                 </a>
-                <div className="flex items-start gap-4">
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white/10 text-brand-300">
+
+                <div className="flex items-start gap-4 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200/80">
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600 ring-1 ring-brand-200/60">
                     <Mail className="h-5 w-5" />
                   </span>
                   <div>
-                    <div className="text-sm text-slate-400">Email</div>
+                    <div className="text-xs font-medium uppercase tracking-wider text-slate-500">
+                      Email
+                    </div>
                     <div className="mt-1 space-y-1">
                       {profile.emails.map((email) => (
                         <a
                           key={email}
                           href={`mailto:${email}`}
-                          className="block font-semibold text-white transition hover:text-brand-300"
+                          className="block font-semibold text-slate-900 transition hover:text-brand-600"
                         >
                           {email}
                         </a>
@@ -271,31 +288,47 @@ export default function Contact({
                     </div>
                   </div>
                 </div>
-                <a href={profile.whatsapp} target="_blank" rel="noreferrer" className="group flex items-center gap-4">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-white/10 text-emerald-400 transition group-hover:bg-emerald-500 group-hover:text-white">
+
+                <a
+                  href={profile.whatsapp}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group flex items-center gap-4 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200/80 transition hover:-translate-y-0.5 hover:shadow-md hover:ring-emerald-200"
+                >
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 ring-1 ring-emerald-200/60 transition group-hover:bg-emerald-600 group-hover:text-white">
                     <MessageCircle className="h-5 w-5" />
                   </span>
                   <div>
-                    <div className="text-sm text-slate-400">WhatsApp</div>
-                    <div className="font-semibold text-white">Chat instantly</div>
+                    <div className="text-xs font-medium uppercase tracking-wider text-slate-500">
+                      WhatsApp
+                    </div>
+                    <div className="mt-0.5 font-semibold text-slate-900">Chat instantly</div>
                   </div>
                 </a>
               </div>
             </div>
           )}
 
-          <div className={showLeftInfo ? 'rounded-3xl bg-white p-8 shadow-2xl sm:p-10' : ''}>
+          <div
+            className={
+              showLeftInfo
+                ? 'rounded-3xl bg-white p-8 shadow-xl shadow-slate-900/5 ring-1 ring-slate-200/80 sm:p-10'
+                : ''
+            }
+          >
             {status === 'success' ? (
               <div className="flex h-full flex-col items-center justify-center py-12 text-center">
-                <CheckCircle2 className="h-16 w-16 text-emerald-500" />
-                <h3 className="mt-5 text-2xl font-bold">Message sent!</h3>
-                <p className="mt-2 text-slate-500">
+                <span className="flex h-16 w-16 items-center justify-center rounded-full bg-emerald-50 text-emerald-600 ring-1 ring-emerald-200/70">
+                  <CheckCircle2 className="h-9 w-9" />
+                </span>
+                <h3 className="mt-5 text-2xl font-bold text-slate-900">Message sent!</h3>
+                <p className="mt-2 max-w-sm text-slate-600">
                   Thank you for reaching out. I will get back to you within 24 hours.
                 </p>
                 <button
                   type="button"
                   onClick={() => setStatus('idle')}
-                  className="mt-6 rounded-full bg-brand-600 px-6 py-2.5 font-semibold text-white hover:bg-brand-700"
+                  className="mt-6 rounded-full bg-brand-600 px-6 py-2.5 font-semibold text-white shadow-md shadow-brand-600/25 transition hover:bg-brand-700"
                 >
                   Send another message
                 </button>
@@ -315,7 +348,7 @@ export default function Contact({
                       value={form.name}
                       onChange={(e) => update('name', e.target.value)}
                       placeholder="Your name"
-                      className="w-full rounded-xl border border-slate-200 px-4 py-3 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-200"
+                      className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-slate-900 outline-none transition focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-200"
                     />
                   </div>
                   <div>
@@ -329,7 +362,7 @@ export default function Contact({
                       value={form.phone}
                       onChange={(e) => update('phone', e.target.value)}
                       placeholder="+91 ..."
-                      className="w-full rounded-xl border border-slate-200 px-4 py-3 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-200"
+                      className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-slate-900 outline-none transition focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-200"
                     />
                   </div>
                 </div>
@@ -346,7 +379,7 @@ export default function Contact({
                     value={form.email}
                     onChange={(e) => update('email', e.target.value)}
                     placeholder="you@company.com"
-                    className="w-full rounded-xl border border-slate-200 px-4 py-3 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-200"
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-slate-900 outline-none transition focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-200"
                   />
                 </div>
 
@@ -358,7 +391,7 @@ export default function Contact({
                     id="service"
                     value={form.service}
                     onChange={(e) => update('service', e.target.value)}
-                    className="w-full rounded-xl border border-slate-200 px-4 py-3 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-200"
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-slate-900 outline-none transition focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-200"
                   >
                     {options.map((s) => (
                       <option key={s} value={s}>
@@ -380,7 +413,7 @@ export default function Contact({
                     value={form.message}
                     onChange={(e) => update('message', e.target.value)}
                     placeholder="Tell me about your business and goals..."
-                    className="w-full resize-none rounded-xl border border-slate-200 px-4 py-3 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-200"
+                    className="w-full resize-none rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-slate-900 outline-none transition focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-200"
                   />
                 </div>
 
@@ -389,7 +422,7 @@ export default function Contact({
                 </div>
 
                 {status === 'error' && (
-                  <p className="flex items-center gap-2 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-600">
+                  <p className="flex items-center gap-2 rounded-xl border border-red-200/80 bg-red-50 px-4 py-3 text-sm text-red-600">
                     <AlertCircle className="h-4 w-4 shrink-0" />
                     {errorMsg}
                   </p>
@@ -402,7 +435,7 @@ export default function Contact({
                 <button
                   type="submit"
                   disabled={status === 'sending'}
-                  className="flex w-full items-center justify-center gap-2 rounded-full bg-brand-600 py-3.5 font-semibold text-white shadow-lg shadow-brand-600/30 transition hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="flex w-full items-center justify-center gap-2 rounded-full bg-brand-600 py-3.5 font-semibold text-white shadow-lg shadow-brand-600/25 transition duration-200 hover:-translate-y-0.5 hover:bg-brand-700 hover:shadow-xl hover:shadow-brand-600/30 disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {status === 'sending' ? (
                     <>
