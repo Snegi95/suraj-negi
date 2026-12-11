@@ -49,61 +49,40 @@ function getArticleRichText(data: Record<string, unknown>): prismic.RichTextFiel
 
 const richTextComponents: JSXMapSerializer = {
   heading1: ({ children }) => (
-    <h1
-      style={{ fontSize: '28px', lineHeight: '1.3' }}
-      className="mt-8 mb-3 font-bold text-slate-900"
-    >
+    <h1 className="mt-8 mb-3 text-2xl font-bold tracking-tight text-slate-900">
       {children}
     </h1>
   ),
   heading2: ({ children }) => (
-    <h2
-      style={{ fontSize: '24px', lineHeight: '1.35' }}
-      className="mt-8 mb-3 font-bold text-slate-900"
-    >
+    <h2 className="mt-7 mb-2.5 text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
       {children}
     </h2>
   ),
   heading3: ({ children }) => (
-    <h3
-      style={{ fontSize: '20px', lineHeight: '1.4' }}
-      className="mt-6 mb-2.5 font-semibold text-slate-900"
-    >
+    <h3 className="mt-6 mb-2 text-lg font-semibold text-slate-900">
       {children}
     </h3>
   ),
   paragraph: ({ children }) => (
-    <p
-      style={{ fontSize: '18px', lineHeight: '1.75' }}
-      className="mb-5 text-slate-700"
-    >
+    <p className="mb-4 text-base leading-7 text-slate-700">
       {children}
     </p>
   ),
   list: ({ children }) => (
-    <ul
-      style={{ fontSize: '18px', lineHeight: '1.75' }}
-      className="mb-6 list-disc space-y-2 pl-6 text-slate-700"
-    >
+    <ul className="mb-5 list-disc space-y-1.5 pl-6 text-base leading-7 text-slate-700">
       {children}
     </ul>
   ),
   oList: ({ children }) => (
-    <ol
-      style={{ fontSize: '18px', lineHeight: '1.75' }}
-      className="mb-6 list-decimal space-y-2 pl-6 text-slate-700"
-    >
+    <ol className="mb-5 list-decimal space-y-1.5 pl-6 text-base leading-7 text-slate-700">
       {children}
     </ol>
   ),
   listItem: ({ children }) => (
-    <li style={{ fontSize: '18px', lineHeight: '1.75' }}>{children}</li>
+    <li className="text-base leading-7">{children}</li>
   ),
   preformatted: ({ text }) => (
-    <pre
-      style={{ fontSize: '15px', lineHeight: '1.6' }}
-      className="mb-6 overflow-x-auto rounded-2xl border border-slate-800 bg-slate-900 p-5 text-slate-100 shadow-sm"
-    >
+    <pre className="mb-6 overflow-x-auto rounded-2xl border border-slate-800 bg-slate-900 p-4 text-sm leading-6 text-slate-100 shadow-xs">
       <code>{text}</code>
     </pre>
   ),
@@ -112,8 +91,7 @@ const richTextComponents: JSXMapSerializer = {
       href={node.data.url}
       target="_blank"
       rel="noopener noreferrer"
-      style={{ fontSize: '18px' }}
-      className="font-medium text-brand-600 underline decoration-brand-300 underline-offset-4 transition hover:text-brand-700 hover:decoration-brand-600"
+      className="text-base font-medium text-brand-600 underline decoration-brand-300 underline-offset-4 transition hover:text-brand-700 hover:decoration-brand-600"
     >
       {children}
     </a>
@@ -187,7 +165,7 @@ export default function BlogPost() {
           <p className="mt-2 text-slate-600">This article may have been moved or unpublished.</p>
           <Link
             to="/blog"
-            className="mt-6 inline-flex items-center gap-2 rounded-full bg-brand-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-brand-600/25 transition hover:-translate-y-0.5 hover:bg-brand-700"
+            className="mt-6 inline-flex items-center gap-2 rounded-full bg-brand-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-700"
           >
             <ArrowLeft className="h-4 w-4" />
             Back to All Blogs
@@ -212,7 +190,7 @@ export default function BlogPost() {
         <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
           <Link
             to="/blog"
-            className="inline-flex items-center gap-2 rounded-full border border-brand-200/70 bg-white px-3.5 py-1.5 text-sm font-semibold text-brand-700 shadow-sm transition hover:border-brand-300 hover:bg-brand-50"
+            className="inline-flex items-center gap-2 rounded-full border border-brand-200/70 bg-white px-3.5 py-1.5 text-sm font-semibold text-brand-700 shadow-2xs transition hover:border-brand-300 hover:bg-brand-50"
           >
             <ArrowLeft className="h-4 w-4" />
             Back to Blog
@@ -244,7 +222,7 @@ export default function BlogPost() {
       {/* Wide Content Container */}
       <article className="mx-auto max-w-7xl px-6 pt-10 sm:px-8 lg:px-12">
         {post.data.cover_image?.url && (
-          <div className="mb-10 overflow-hidden rounded-3xl border border-slate-200/80 bg-white p-2 shadow-lg shadow-slate-900/5">
+          <div className="mb-10 overflow-hidden rounded-3xl border border-slate-200/80 bg-white p-2 shadow-sm">
             <img
               src={post.data.cover_image.url}
               alt={post.data.cover_image.alt || titleText}
@@ -253,7 +231,7 @@ export default function BlogPost() {
           </div>
         )}
 
-        <div className="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200/80 sm:p-10">
+        <div className="rounded-3xl bg-white p-6 shadow-xs ring-1 ring-slate-200/80 sm:p-10">
           <div className="max-w-5xl">
             {articleBody ? (
               <PrismicRichText field={articleBody} components={richTextComponents} />
@@ -263,21 +241,21 @@ export default function BlogPost() {
           </div>
         </div>
 
-        {/* Vibrant Indigo Gradient CTA Banner */}
-        <div className="mt-14 flex flex-col justify-between gap-6 rounded-3xl bg-gradient-to-r from-brand-600 via-indigo-600 to-blue-700 px-8 py-8 text-white shadow-xl shadow-brand-600/20 sm:flex-row sm:items-center">
+        {/* Soft Eye-Friendly CTA Card */}
+        <div className="mt-14 flex flex-col justify-between gap-6 rounded-3xl border border-slate-200/90 bg-white px-8 py-8 shadow-xs sm:flex-row sm:items-center">
           <div>
-            <h3 className="text-xl font-bold text-white">
+            <h3 className="text-xl font-bold text-slate-900">
               Want help with your website or marketing?
             </h3>
-            <p className="mt-1 text-sm text-brand-100">
+            <p className="mt-1 text-sm text-slate-600">
               Book a free strategy call to discuss your business goals.
             </p>
           </div>
           <Link
             to="/contact"
-            className="inline-flex shrink-0 items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-brand-700 shadow-md transition hover:-translate-y-0.5 hover:bg-brand-50"
+            className="inline-flex shrink-0 items-center gap-2 rounded-full bg-slate-900 px-6 py-3 text-sm font-semibold text-white transition hover:bg-slate-800"
           >
-            <MessageCircle className="h-4 w-4 text-brand-600" />
+            <MessageCircle className="h-4 w-4 text-emerald-400" />
             Get Free Consultation
           </Link>
         </div>
