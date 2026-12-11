@@ -18,25 +18,27 @@ export default function PageHero({ eyebrow, title, subtitle, children }: PageHer
         aria-hidden="true"
         className="pointer-events-none absolute -bottom-24 right-10 h-64 w-64 rounded-full bg-emerald-200/35 blur-3xl"
       />
-      <div className="relative mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
-        {eyebrow && (
-          <span className="inline-flex items-center rounded-full border border-brand-200/80 bg-white/90 px-4 py-1 text-xs font-bold uppercase tracking-widest text-brand-700 shadow-sm sm:text-sm">
-            {eyebrow}
-          </span>
-        )}
-        <h1 className="mx-auto mt-4 max-w-4xl text-3xl font-bold tracking-tight text-slate-900 sm:text-5xl">
-          {title}
-        </h1>
-        {subtitle && (
-          <p className="mx-auto mt-5 max-w-3xl text-base leading-relaxed text-slate-600 sm:text-lg">
-            {subtitle}
-          </p>
-        )}
-        {children && (
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-            {children}
-          </div>
-        )}
+      <div className="relative mx-auto max-w-7xl px-4 text-left sm:px-6 lg:px-8">
+        <div className="max-w-3xl">
+          {eyebrow && (
+            <span className="inline-flex items-center rounded-full border border-brand-200/80 bg-white/90 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-brand-700 shadow-2xs">
+              {eyebrow}
+            </span>
+          )}
+          <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">
+            {title}
+          </h1>
+          {subtitle && (
+            <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
+              {subtitle}
+            </p>
+          )}
+          {children && (
+            <div className="mt-8 flex flex-wrap items-center justify-start gap-4">
+              {children}
+            </div>
+          )}
+        </div>
       </div>
     </section>
   );
