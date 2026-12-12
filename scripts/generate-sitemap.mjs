@@ -46,6 +46,16 @@ const MARKETING_TOOL_PATHS = [
   '/tools/google-meta-ads',
 ];
 
+const INDUSTRY_PATHS = [
+  '/industries',
+  '/industries/healthcare-clinics',
+  '/industries/real-estate',
+  '/industries/ecommerce-retail',
+  '/industries/education-edtech',
+  '/industries/saas-startups',
+  '/industries/professional-services',
+];
+
 function escapeXml(value) {
   return String(value)
     .replace(/&/g, '&amp;')
@@ -149,6 +159,13 @@ async function generateSitemaps() {
     priority: '0.75',
   }));
 
+  const industryUrls = INDUSTRY_PATHS.map((routePath) => ({
+    loc: `${SITE_URL}${routePath}`,
+    lastmod: nowIso,
+    changefreq: 'monthly',
+    priority: routePath === '/industries' ? '0.85' : '0.75',
+  }));
+
   const blogUrls = posts
     .filter((post) => Boolean(post.uid))
     .map((post) => ({
@@ -190,6 +207,12 @@ async function generateSitemaps() {
   );
 
   await fs.writeFile(
+    path.join(distDir, 'sitemap-industries.xml'),
+    buildUrlSetXml(industryUrls),
+    'utf8'
+  );
+
+  await fs.writeFile(
     path.join(distDir, 'sitemap-blog.xml'),
     buildUrlSetXml(blogUrls),
     'utf8'
@@ -200,6 +223,7 @@ async function generateSitemaps() {
     { loc: `${SITE_URL}/sitemap-services.xml`, lastmod: nowIso },
     { loc: `${SITE_URL}/sitemap-technologies.xml`, lastmod: nowIso },
     { loc: `${SITE_URL}/sitemap-tools.xml`, lastmod: nowIso },
+    { loc: `${SITE_URL}/sitemap-industries.xml`, lastmod: nowIso },
     { loc: `${SITE_URL}/sitemap-blog.xml`, lastmod: latestBlogMod },
   ]);
 
@@ -210,7 +234,7 @@ async function generateSitemaps() {
   );
 
   console.log(
-    `Updated dist/sitemap_index.xml, dist/sitemap-pages.xml (${pageUrls.length}), dist/sitemap-services.xml (${serviceUrls.length}), dist/sitemap-technologies.xml (${technologyUrls.length}), dist/sitemap-tools.xml (${toolUrls.length}) & dist/sitemap-blog.xml (${blogUrls.length} blog posts).`
+    `Updated dist/sitemap_index.xml, dist/sitemap-pages.xml (${pageUrls.length}), dist/sitemap-services.xml (${serviceUrls.length}), dist/sitemap-technologies.xml (${technologyUrls.length}), dist/sitemap-tools.xml (${toolUrls.length}), dist/sitemap-industries.xml (${industryUrls.length}) & dist/sitemap-blog.xml (${blogUrls.length} blog posts).`
   );
 }
 

@@ -101,6 +101,69 @@ const marketingServices = [
   },
 ];
 
+const industrySolutions = [
+  {
+    name: 'Healthcare & Clinics',
+    shortLabel: 'Healthcare',
+    to: '/industries/healthcare-clinics',
+    focusTag: 'Local SEO & Booking',
+    stackHint: 'WordPress / Next.js',
+    badgeClasses: 'border-sky-200 bg-sky-50 text-sky-700',
+    summary:
+      'Appointment-ready clinic websites, treatment pages, Google Business Profile setup, and local patient trust.',
+  },
+  {
+    name: 'Real Estate & Property',
+    shortLabel: 'Real Estate',
+    to: '/industries/real-estate',
+    focusTag: 'Listings & Lead Funnels',
+    stackHint: 'Next.js / Laravel',
+    badgeClasses: 'border-amber-200 bg-amber-50 text-amber-800',
+    summary:
+      'Property showcases, project pages, high-intent lead capture forms, and search or social campaign landing pages.',
+  },
+  {
+    name: 'E-Commerce & Retail Brands',
+    shortLabel: 'E-Commerce',
+    to: '/industries/ecommerce-retail',
+    focusTag: 'Storefront & Conversion',
+    stackHint: 'WordPress / Next.js',
+    badgeClasses: 'border-emerald-200 bg-emerald-50 text-emerald-700',
+    summary:
+      'Fast product catalogs, smooth checkout flows, technical SEO, and conversion tracking for growing online stores.',
+  },
+  {
+    name: 'Education & EdTech',
+    shortLabel: 'Education',
+    to: '/industries/education-edtech',
+    focusTag: 'Admissions & Portals',
+    stackHint: 'React / Laravel',
+    badgeClasses: 'border-indigo-200 bg-indigo-50 text-indigo-700',
+    summary:
+      'Course or program pages, inquiry funnels, student/admin portals, and search-focused content structure.',
+  },
+  {
+    name: 'SaaS & Tech Startups',
+    shortLabel: 'SaaS & Startups',
+    to: '/industries/saas-startups',
+    focusTag: 'Product UI & Growth',
+    stackHint: 'React / Next.js / Node.js',
+    badgeClasses: 'border-violet-200 bg-violet-50 text-violet-700',
+    summary:
+      'Clear product landing pages, interactive dashboards, technical SEO, and structured lead or demo flows.',
+  },
+  {
+    name: 'Local & Professional Services',
+    shortLabel: 'Local Services',
+    to: '/industries/professional-services',
+    focusTag: 'Authority & Inquiries',
+    stackHint: 'Custom Web / WordPress',
+    badgeClasses: 'border-slate-300 bg-slate-100 text-slate-800',
+    summary:
+      'Service-area pages, clear expertise positioning, local map visibility, and steady inquiry generation for service firms.',
+  },
+];
+
 const processSteps = [
   {
     step: '01',
@@ -373,6 +436,61 @@ export default function ServicesPage() {
             bring relevant audiences to that website. By considering development and marketing together, the digital
             platform and the strategy used to promote it can work towards the same objectives.
           </p>
+        </div>
+      </section>
+
+      {/* Industries We Serve */}
+      <section className="border-b border-slate-200/80 bg-white py-20 sm:py-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div className="max-w-3xl">
+              <span className="inline-flex items-center rounded-full bg-emerald-50 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-emerald-700 ring-1 ring-emerald-200/70">
+                Industries We Serve
+              </span>
+              <h2 className="mt-4 text-3xl font-bold text-slate-900 sm:text-4xl">
+                How Services Come Together by Industry
+              </h2>
+              <p className="mt-4 text-lg leading-relaxed text-slate-600">
+                Choose an industry to see how web development, portals, SEO, local search, and lead generation fit
+                that sector’s buyer journey.
+              </p>
+            </div>
+            <Link
+              to="/industries"
+              className="inline-flex shrink-0 items-center gap-2 rounded-full border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-slate-800 shadow-sm transition hover:border-emerald-300 hover:bg-emerald-50/50 hover:text-emerald-700"
+            >
+              All Industries <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+
+          <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {industrySolutions.map((item) => (
+              <Link
+                key={item.to}
+                to={item.to}
+                className="group flex flex-col justify-between rounded-2xl bg-slate-50/90 p-7 ring-1 ring-slate-200/80 transition hover:-translate-y-1 hover:bg-white hover:shadow-xl hover:ring-emerald-200"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-3">
+                    <span
+                      className={`rounded-full border px-3 py-1 text-xs font-semibold ${item.badgeClasses}`}
+                    >
+                      {item.focusTag}
+                    </span>
+                    <span className="text-xs font-medium text-slate-500">{item.stackHint}</span>
+                  </div>
+                  <h3 className="mt-5 text-xl font-bold text-slate-900 group-hover:text-emerald-700">
+                    {item.name}
+                  </h3>
+                  <p className="mt-3 leading-relaxed text-slate-600">{item.summary}</p>
+                </div>
+
+                <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-700 transition group-hover:text-emerald-800">
+                  Explore {item.shortLabel} <ArrowRight className="h-4 w-4" />
+                </span>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 

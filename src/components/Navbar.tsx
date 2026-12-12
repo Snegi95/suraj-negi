@@ -18,6 +18,7 @@ const primaryLinks = [
 ];
 
 const trailingLinks = [
+  { label: 'Industries', to: '/industries' },
   { label: 'Blog', to: '/blog' },
   { label: 'Contact Us', to: '/contact' },
 ];

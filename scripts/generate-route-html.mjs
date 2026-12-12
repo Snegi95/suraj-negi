@@ -222,6 +222,55 @@ const ROUTES = [
       'How Google Ads and Meta Ads support targeted search demand capture, social discovery, and landing page conversion.',
   },
   {
+    routePath: '/industries',
+    outFile: 'industries/index.html',
+    title: 'Industries We Serve | Web Development & Digital Marketing | Suraj Negi',
+    description:
+      'Explore tailored web development, portal, SEO, local search, and lead generation approaches across Healthcare, Real Estate, E-Commerce, Education, SaaS, and Local Services.',
+  },
+  {
+    routePath: '/industries/healthcare-clinics',
+    outFile: 'industries/healthcare-clinics/index.html',
+    title: 'Healthcare & Clinic Web Development & Local SEO | Suraj Negi',
+    description:
+      'Build trustworthy clinic and healthcare websites with clear treatment pages, appointment workflows, Local SEO, and Google Business Profile visibility.',
+  },
+  {
+    routePath: '/industries/real-estate',
+    outFile: 'industries/real-estate/index.html',
+    title: 'Real Estate & Property Web Development & Lead Generation | Suraj Negi',
+    description:
+      'Property showcase websites, project landing pages, lead capture workflows, and search or campaign alignment for real estate businesses.',
+  },
+  {
+    routePath: '/industries/ecommerce-retail',
+    outFile: 'industries/ecommerce-retail/index.html',
+    title: 'E-Commerce Website Development & Growth SEO | Suraj Negi',
+    description:
+      'Build fast, structured online stores with clean product categories, mobile-friendly checkout, technical SEO, and conversion tracking.',
+  },
+  {
+    routePath: '/industries/education-edtech',
+    outFile: 'industries/education-edtech/index.html',
+    title: 'Education & EdTech Websites, Portals & SEO | Suraj Negi',
+    description:
+      'Course and institute websites, admission inquiry funnels, student/admin portals, and search-focused content for education and EdTech.',
+  },
+  {
+    routePath: '/industries/saas-startups',
+    outFile: 'industries/saas-startups/index.html',
+    title: 'SaaS & Tech Startup Web Apps, UI & Technical SEO | Suraj Negi',
+    description:
+      'Product-focused web apps, dashboards, React/Next.js interfaces, APIs, and technical SEO for SaaS and technology startups.',
+  },
+  {
+    routePath: '/industries/professional-services',
+    outFile: 'industries/professional-services/index.html',
+    title: 'Websites & Local SEO for Professional & Service Businesses | Suraj Negi',
+    description:
+      'Credible websites, clear service breakdowns, local SEO, and inquiry generation for consultants, agencies, and local service providers.',
+  },
+  {
     routePath: '/contact',
     outFile: 'contact/index.html',
     title: 'Contact Suraj Negi | Web Development & Digital Marketing',

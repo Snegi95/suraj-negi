@@ -6,6 +6,8 @@ import WhatsAppFloat from '@/components/WhatsAppFloat';
 import HomePage from '@/pages/HomePage';
 import AboutPage from '@/pages/AboutPage';
 import ServicesPage from '@/pages/ServicesPage';
+import IndustriesPage from '@/pages/IndustriesPage';
+import IndustryDetailPage from '@/pages/IndustryDetailPage';
 import DevelopmentPage from '@/pages/DevelopmentPage';
 import DigitalMarketingPage from '@/pages/DigitalMarketingPage';
 import TechnologiesPage from '@/pages/TechnologiesPage';
@@ -61,6 +63,10 @@ function App() {
             <Route path="/" element={<HomePage />} />
             <Route path="/about" element={<AboutPage />} />
             <Route path="/services" element={<ServicesPage />} />
+
+            {/* Industries Hub & Detail Routes */}
+            <Route path="/industries" element={<IndustriesPage />} />
+            <Route path="/industries/:slug" element={<IndustryDetailPage />} />
 
             {/* Development Category Hub & Nested Routes */}
             <Route path="/services/development" element={<DevelopmentPage />} />

@@ -1,4 +1,6 @@
+import { Link } from 'react-router-dom';
 import {
+  ArrowRight,
   ArrowUpRight,
   BarChart3,
   CheckCircle2,
@@ -24,7 +26,10 @@ const tracks = [
       { icon: Smartphone, label: 'Mobile-first responsive experience' },
       { icon: Gauge, label: 'Fast, SEO-ready foundation' },
     ],
-    cta: 'Discuss a website project',
+    ctaLabel: 'Explore Development Hub',
+    ctaTo: '/services/development',
+    secondaryLabel: 'Discuss a website project',
+    secondaryTo: '/contact',
   },
   {
     eyebrow: 'Digital Marketing',
@@ -39,24 +44,29 @@ const tracks = [
       { icon: BarChart3, label: 'Campaign tracking and optimization' },
       { icon: CheckCircle2, label: 'Simple reporting and next steps' },
     ],
-    cta: 'Plan a marketing campaign',
+    ctaLabel: 'Explore Marketing Hub',
+    ctaTo: '/services/digital-marketing',
+    secondaryLabel: 'Plan a marketing campaign',
+    secondaryTo: '/contact',
   },
 ];
 
 export default function Expertise() {
   return (
-    <section className="bg-slate-50 py-20 sm:py-28">
+    <section className="bg-slate-50 py-10 sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-end gap-6 lg:grid-cols-[1fr_0.7fr]">
           <div>
-            <span className="text-sm font-bold uppercase tracking-widest text-brand-600">Two ways to grow</span>
+            <span className="text-sm font-bold uppercase tracking-widest text-brand-600">
+              Two ways to grow
+            </span>
             <h2 className="mt-3 max-w-3xl text-3xl font-bold sm:text-4xl">
               Your website and your marketing should work as one system.
             </h2>
           </div>
         </div>
 
-        <div className="mt-12 grid gap-8 lg:grid-cols-2">
+        <div className="mt-10 grid gap-8 lg:grid-cols-2">
           {tracks.map((track) => {
             const Icon = track.icon;
             return (
@@ -76,7 +86,9 @@ export default function Expertise() {
                     <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-600 shadow-lg">
                       <Icon className="h-5 w-5" />
                     </span>
-                    <span className="text-sm font-bold uppercase tracking-widest">{track.eyebrow}</span>
+                    <span className="text-sm font-bold uppercase tracking-widest">
+                      {track.eyebrow}
+                    </span>
                   </div>
                 </div>
 
@@ -94,13 +106,24 @@ export default function Expertise() {
                       );
                     })}
                   </ul>
-                  <a
-                    href="#contact"
-                    className="group/link mt-7 inline-flex items-center gap-2 font-semibold text-brand-700 transition hover:text-brand-500"
-                  >
-                    {track.cta}
-                    <ArrowUpRight className="h-4 w-4 transition-transform group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5" />
-                  </a>
+
+                  <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-slate-100 pt-5">
+                    <Link
+                      to={track.ctaTo}
+                      className="group/link inline-flex items-center gap-2 font-semibold text-brand-700 transition hover:text-brand-500"
+                    >
+                      <span>{track.ctaLabel}</span>
+                      <ArrowRight className="h-4 w-4 transition-transform group-hover/link:translate-x-1" />
+                    </Link>
+
+                    <Link
+                      to={track.secondaryTo}
+                      className="group/sec inline-flex items-center gap-1 text-sm font-medium text-slate-600 transition hover:text-slate-900"
+                    >
+                      <span>{track.secondaryLabel}</span>
+                      <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover/sec:-translate-y-0.5 group-hover/sec:translate-x-0.5" />
+                    </Link>
+                  </div>
                 </div>
               </article>
             );
