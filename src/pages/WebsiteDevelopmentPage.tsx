@@ -90,7 +90,15 @@ const buildProcess = [
   },
 ];
 
-const techOptions = ['React', 'Next.js', 'PHP', 'Laravel', 'WordPress', 'Node.js', 'MySQL'];
+const techOptions = [
+  { name: 'React', to: '/technologies/react' },
+  { name: 'Next.js', to: '/technologies/nextjs' },
+  { name: 'PHP', to: '/technologies/php' },
+  { name: 'Laravel', to: '/technologies/laravel' },
+  { name: 'WordPress', to: '/technologies/wordpress' },
+  { name: 'Node.js', to: '/technologies/nodejs' },
+  { name: 'MySQL', to: '/technologies/mysql' },
+];
 
 const websiteFaqs = [
   {
@@ -124,7 +132,7 @@ export default function WebsiteDevelopmentPage() {
   usePageMeta(
     'Website Development Services for Businesses | Suraj Negi',
     'Business website development focused on clear structure, mobile responsiveness, search visibility, and lead inquiries across India and global markets.',
-    '/services/website-development'
+    '/services/development/website-development'
   );
 
   return (
@@ -141,7 +149,7 @@ export default function WebsiteDevelopmentPage() {
           Discuss Your Website <ArrowRight className="h-4 w-4" />
         </Link>
         <Link
-          to="/services/custom-website-development"
+          to="/services/development/custom-website-development"
           className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-6 py-3 font-semibold text-slate-800 shadow-2xs transition hover:border-slate-400 hover:bg-slate-50"
         >
           Custom Website Development
@@ -258,18 +266,27 @@ export default function WebsiteDevelopmentPage() {
           </div>
 
           <div className="mt-12 rounded-3xl border border-slate-200/80 bg-slate-50/70 p-6 sm:p-8">
-            <h3 className="text-lg font-bold text-slate-900">Technologies Selected Per Project Need</h3>
+            <div className="flex items-center justify-between gap-3">
+              <h3 className="text-lg font-bold text-slate-900">Technologies Selected Per Project Need</h3>
+              <Link
+                to="/technologies"
+                className="inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-brand-700 hover:text-brand-800"
+              >
+                All Technologies <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
             <p className="mt-2 text-base leading-7 text-slate-600">
               Tools are chosen based on content management needs, interactivity, scalability, and maintenance:
             </p>
             <div className="mt-5 flex flex-wrap gap-2.5">
               {techOptions.map((tech) => (
-                <span
-                  key={tech}
-                  className="rounded-full border border-slate-200 bg-white px-4 py-1.5 text-sm font-semibold text-slate-800"
+                <Link
+                  key={tech.name}
+                  to={tech.to}
+                  className="rounded-full border border-slate-200 bg-white px-4 py-1.5 text-sm font-semibold text-slate-800 transition hover:border-brand-300 hover:bg-brand-50/50 hover:text-brand-700"
                 >
-                  {tech}
-                </span>
+                  {tech.name}
+                </Link>
               ))}
             </div>
           </div>

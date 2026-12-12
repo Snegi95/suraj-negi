@@ -131,6 +131,97 @@ const ROUTES = [
       'Branding and strategy focused on clear positioning, messaging hierarchy, cohesive visual systems, and digital growth alignment.',
   },
   {
+    routePath: '/technologies',
+    outFile: 'technologies/index.html',
+    title: 'Development & Digital Marketing Technologies | Suraj Negi',
+    description:
+      'Explore the development stack (React, Next.js, PHP, Laravel, WordPress, Node.js, MySQL) and digital marketing, SEO, and analytics tools used across projects.',
+  },
+  {
+    routePath: '/technologies/react',
+    outFile: 'technologies/react/index.html',
+    title: 'React Development & UI Engineering | Suraj Negi',
+    description:
+      'Explore how React is used for interactive interfaces, responsive components, dashboards, and modern web applications.',
+  },
+  {
+    routePath: '/technologies/nextjs',
+    outFile: 'technologies/nextjs/index.html',
+    title: 'Next.js Web & Application Development | Suraj Negi',
+    description:
+      'Explore Next.js for structured routing, SEO-friendly rendering, fast navigation, and scalable React web applications.',
+  },
+  {
+    routePath: '/technologies/php',
+    outFile: 'technologies/php/index.html',
+    title: 'PHP Web Development & Backend Solutions | Suraj Negi',
+    description:
+      'Explore PHP for dynamic websites, server-side forms, custom workflows, and reliable hosting compatibility.',
+  },
+  {
+    routePath: '/technologies/laravel',
+    outFile: 'technologies/laravel/index.html',
+    title: 'Laravel Application, Portal & API Development | Suraj Negi',
+    description:
+      'Explore Laravel for structured web applications, user roles, client portals, dashboards, and database-backed systems.',
+  },
+  {
+    routePath: '/technologies/wordpress',
+    outFile: 'technologies/wordpress/index.html',
+    title: 'WordPress Website & CMS Development | Suraj Negi',
+    description:
+      'Explore WordPress development for manageable business websites, blogs, content workflows, and online stores.',
+  },
+  {
+    routePath: '/technologies/nodejs',
+    outFile: 'technologies/nodejs/index.html',
+    title: 'Node.js Backend, APIs & Web Services | Suraj Negi',
+    description:
+      'Explore Node.js for backend APIs, service integrations, data workflows, and unified JavaScript/TypeScript web stacks.',
+  },
+  {
+    routePath: '/technologies/mysql',
+    outFile: 'technologies/mysql/index.html',
+    title: 'MySQL Database Design & Data Architecture | Suraj Negi',
+    description:
+      'Explore MySQL for structured relational data, users, orders, content records, and reliable application storage.',
+  },
+  {
+    routePath: '/tools/google-search-console',
+    outFile: 'tools/google-search-console/index.html',
+    title: 'Google Search Console & Bing Webmaster | Suraj Negi',
+    description:
+      'How Google Search Console and Bing Webmaster Tools support search queries, sitemaps, crawl diagnostics, and indexation tracking.',
+  },
+  {
+    routePath: '/tools/ga4-tag-manager',
+    outFile: 'tools/ga4-tag-manager/index.html',
+    title: 'GA4 & Google Tag Manager | Suraj Negi',
+    description:
+      'How GA4 and Google Tag Manager track user journeys, lead forms, key events, and marketing attribution cleanly.',
+  },
+  {
+    routePath: '/tools/pagespeed-lighthouse',
+    outFile: 'tools/pagespeed-lighthouse/index.html',
+    title: 'PageSpeed Insights & Lighthouse | Suraj Negi',
+    description:
+      'How PageSpeed Insights and Lighthouse help diagnose loading speed, layout stability, and mobile performance bottlenecks.',
+  },
+  {
+    routePath: '/tools/google-business-profile',
+    outFile: 'tools/google-business-profile/index.html',
+    title: 'Google Business Profile (GBP) | Suraj Negi',
+    description:
+      'How Google Business Profile supports local search visibility, accurate business details, service areas, and customer inquiries.',
+  },
+  {
+    routePath: '/tools/google-meta-ads',
+    outFile: 'tools/google-meta-ads/index.html',
+    title: 'Google Ads & Meta Ads | Suraj Negi',
+    description:
+      'How Google Ads and Meta Ads support targeted search demand capture, social discovery, and landing page conversion.',
+  },
+  {
     routePath: '/contact',
     outFile: 'contact/index.html',
     title: 'Contact Suraj Negi | Web Development & Digital Marketing',

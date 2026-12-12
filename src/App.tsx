@@ -8,6 +8,9 @@ import AboutPage from '@/pages/AboutPage';
 import ServicesPage from '@/pages/ServicesPage';
 import DevelopmentPage from '@/pages/DevelopmentPage';
 import DigitalMarketingPage from '@/pages/DigitalMarketingPage';
+import TechnologiesPage from '@/pages/TechnologiesPage';
+import TechnologyDetailPage from '@/pages/TechnologyDetailPage';
+import MarketingToolDetailPage from '@/pages/MarketingToolDetailPage';
 import WebsiteDevelopmentPage from '@/pages/WebsiteDevelopmentPage';
 import CustomWebsiteDevelopmentPage from '@/pages/CustomWebsiteDevelopmentPage';
 import WordPressDevelopmentPage from '@/pages/WordPressDevelopmentPage';
@@ -114,6 +117,12 @@ function App() {
               path="/services/digital-marketing/branding-strategy"
               element={<BrandingStrategyPage />}
             />
+
+            {/* Technologies Hub, Detail & Marketing Tool Routes */}
+            <Route path="/technologies" element={<TechnologiesPage />} />
+            <Route path="/technologies/:slug" element={<TechnologyDetailPage />} />
+            <Route path="/tools" element={<Navigate to="/technologies" replace />} />
+            <Route path="/tools/:slug" element={<MarketingToolDetailPage />} />
 
             {/* Legacy Flat Service URL Redirects */}
             <Route

@@ -2,7 +2,19 @@
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <sitemap>
     <loc>https://suraj-negi.vercel.app/sitemap-pages.xml</loc>
-    <lastmod>2026-12-11T18:42:46.378Z</lastmod>
+    <lastmod>2026-12-12T11:46:24.436Z</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://suraj-negi.vercel.app/sitemap-services.xml</loc>
+    <lastmod>2026-12-12T11:46:24.436Z</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://suraj-negi.vercel.app/sitemap-technologies.xml</loc>
+    <lastmod>2026-12-12T11:46:24.436Z</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://suraj-negi.vercel.app/sitemap-tools.xml</loc>
+    <lastmod>2026-12-12T11:46:24.436Z</lastmod>
   </sitemap>
   <sitemap>
     <loc>https://suraj-negi.vercel.app/sitemap-blog.xml</loc>

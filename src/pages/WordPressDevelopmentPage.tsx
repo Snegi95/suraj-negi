@@ -90,7 +90,15 @@ const wordpressProcess = [
   },
 ];
 
-const techOptions = ['WordPress', 'PHP', 'MySQL', 'React', 'Next.js', 'Laravel', 'Node.js'];
+const techOptions = [
+  { name: 'WordPress', to: '/technologies/wordpress' },
+  { name: 'PHP', to: '/technologies/php' },
+  { name: 'MySQL', to: '/technologies/mysql' },
+  { name: 'React', to: '/technologies/react' },
+  { name: 'Next.js', to: '/technologies/nextjs' },
+  { name: 'Laravel', to: '/technologies/laravel' },
+  { name: 'Node.js', to: '/technologies/nodejs' },
+];
 
 const wordpressFaqs = [
   {
@@ -124,7 +132,7 @@ export default function WordPressDevelopmentPage() {
   usePageMeta(
     'WordPress Development Services for Businesses | Suraj Negi',
     'WordPress website development and customization focused on manageable content, responsive design, and SEO clarity for growing businesses.',
-    '/services/wordpress-development'
+    '/services/development/wordpress-development'
   );
 
   return (
@@ -141,7 +149,7 @@ export default function WordPressDevelopmentPage() {
           Discuss Your WordPress Site <ArrowRight className="h-4 w-4" />
         </Link>
         <Link
-          to="/services/custom-website-development"
+          to="/services/development/custom-website-development"
           className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-6 py-3 font-semibold text-slate-800 shadow-2xs transition hover:border-slate-400 hover:bg-slate-50"
         >
           <ArrowLeft className="h-4 w-4" />
@@ -250,18 +258,27 @@ export default function WordPressDevelopmentPage() {
           </div>
 
           <div className="mt-12 rounded-3xl border border-slate-200/80 bg-slate-50/70 p-6 sm:p-8">
-            <h3 className="text-lg font-bold text-slate-900">Core Stack & Supporting Technologies</h3>
+            <div className="flex items-center justify-between gap-3">
+              <h3 className="text-lg font-bold text-slate-900">Core Stack & Supporting Technologies</h3>
+              <Link
+                to="/technologies"
+                className="inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-brand-700 hover:text-brand-800"
+              >
+                All Technologies <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
             <p className="mt-2 text-base leading-7 text-slate-600">
               Built around WordPress, PHP, and MySQL, alongside modern web technologies where projects require them:
             </p>
             <div className="mt-5 flex flex-wrap gap-2.5">
               {techOptions.map((tech) => (
-                <span
-                  key={tech}
-                  className="rounded-full border border-slate-200 bg-white px-4 py-1.5 text-sm font-semibold text-slate-800"
+                <Link
+                  key={tech.name}
+                  to={tech.to}
+                  className="rounded-full border border-slate-200 bg-white px-4 py-1.5 text-sm font-semibold text-slate-800 transition hover:border-brand-300 hover:bg-brand-50/50 hover:text-brand-700"
                 >
-                  {tech}
-                </span>
+                  {tech.name}
+                </Link>
               ))}
             </div>
           </div>

@@ -1,50 +1,76 @@
 import { Link } from 'react-router-dom';
-import { Mail, Phone, MapPin } from 'lucide-react';
+import { Mail, Phone, MapPin, ArrowUpRight } from 'lucide-react';
 import { profile } from '@/lib/data';
 
 const serviceLinks = [
-  'SEO & Content',
-  'Social Marketing',
-  'Website Development',
-  'Lead Generation',
-  'Performance Marketing',
-  'Branding & Strategy',
+  { label: 'SEO & Content', to: '/services/digital-marketing/seo' },
+  { label: 'Social Marketing', to: '/services/digital-marketing/social-media-marketing' },
+  { label: 'Website Development', to: '/services/development/website-development' },
+  { label: 'Lead Generation', to: '/services/digital-marketing/lead-generation' },
+  { label: 'Performance Marketing', to: '/services/digital-marketing/performance-marketing' },
+  { label: 'Branding & Strategy', to: '/services/digital-marketing/branding-strategy' },
 ];
 
 const quickLinks = [
   { label: 'Home', to: '/' },
   { label: 'About Me', to: '/about' },
   { label: 'Services', to: '/services' },
+  { label: 'Technologies', to: '/technologies' },
   { label: 'Blog', to: '/blog' },
   { label: 'Contact Us', to: '/contact' },
 ];
 
+const techLinks = [
+  { label: 'React', to: '/technologies/react' },
+  { label: 'Next.js', to: '/technologies/nextjs' },
+  { label: 'PHP', to: '/technologies/php' },
+  { label: 'Laravel', to: '/technologies/laravel' },
+  { label: 'WordPress', to: '/technologies/wordpress' },
+  { label: 'Node.js', to: '/technologies/nodejs' },
+  { label: 'MySQL', to: '/technologies/mysql' },
+];
+
 export default function Footer() {
   return (
-    <footer className="border-t border-white/10 bg-slate-950 pb-8 pt-16 text-slate-400">
+    <footer className="relative border-t border-slate-800 bg-slate-900 pb-8 pt-16 text-slate-400">
+      {/* Subtle Top Indigo Accent Bar */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand-400/60 to-transparent"
+      />
+
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-5">
           <div className="lg:col-span-2">
-            <Link to="/" className="inline-flex items-center gap-2">
-              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-600 font-bold text-white">
+            <Link to="/" className="group inline-flex items-center gap-2.5">
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-brand-500 to-indigo-600 font-bold text-white shadow-sm shadow-brand-600/30 transition group-hover:scale-105">
                 S
               </span>
-              <span className="text-lg font-bold text-white">{profile.name}</span>
+              <span className="text-lg font-bold text-white transition group-hover:text-brand-300">
+                {profile.name}
+              </span>
             </Link>
-            <p className="mt-4 max-w-sm leading-relaxed">
+            <p className="mt-4 max-w-sm leading-relaxed text-slate-400">
               Digital marketing, SEO, social media, lead generation and website development support.
             </p>
             <div className="mt-6 space-y-3 text-sm">
               {profile.emails.map((email) => (
-                <a key={email} href={`mailto:${email}`} className="flex items-center gap-3 hover:text-white">
+                <a
+                  key={email}
+                  href={`mailto:${email}`}
+                  className="flex items-center gap-3 text-slate-300 transition hover:text-brand-300"
+                >
                   <Mail className="h-4 w-4 text-brand-400" /> {email}
                 </a>
               ))}
-              <a href={`tel:${profile.phone.replace(/\s/g, '')}`} className="flex items-center gap-3 hover:text-white">
+              <a
+                href={`tel:${profile.phone.replace(/\s/g, '')}`}
+                className="flex items-center gap-3 text-slate-300 transition hover:text-brand-300"
+              >
                 <Phone className="h-4 w-4 text-brand-400" /> {profile.phone}
               </a>
-              <p className="flex items-center gap-3">
-                <MapPin className="h-4 w-4 text-brand-400" /> {profile.location}
+              <p className="flex items-center gap-3 text-slate-400">
+                <MapPin className="h-4 w-4 text-emerald-400" /> {profile.location}
               </p>
             </div>
           </div>
@@ -53,9 +79,30 @@ export default function Footer() {
             <h4 className="font-semibold text-white">Services</h4>
             <ul className="mt-4 space-y-2.5 text-sm">
               {serviceLinks.map((service) => (
-                <li key={service}>
-                  <Link to="/services" className="transition hover:text-brand-300">
-                    {service}
+                <li key={service.to}>
+                  <Link
+                    to={service.to}
+                    className="group inline-flex items-center gap-1 transition hover:text-brand-300"
+                  >
+                    <span>{service.label}</span>
+                    <ArrowUpRight className="h-3.5 w-3.5 opacity-0 transition group-hover:opacity-100" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="font-semibold text-white">Technologies</h4>
+            <ul className="mt-4 space-y-2.5 text-sm">
+              {techLinks.map((tech) => (
+                <li key={tech.to}>
+                  <Link
+                    to={tech.to}
+                    className="group inline-flex items-center gap-1 transition hover:text-brand-300"
+                  >
+                    <span>{tech.label}</span>
+                    <ArrowUpRight className="h-3.5 w-3.5 opacity-0 transition group-hover:opacity-100" />
                   </Link>
                 </li>
               ))}
@@ -67,8 +114,12 @@ export default function Footer() {
             <ul className="mt-4 space-y-2.5 text-sm">
               {quickLinks.map((link) => (
                 <li key={link.to}>
-                  <Link to={link.to} className="transition hover:text-brand-300">
-                    {link.label}
+                  <Link
+                    to={link.to}
+                    className="group inline-flex items-center gap-1 transition hover:text-brand-300"
+                  >
+                    <span>{link.label}</span>
+                    <ArrowUpRight className="h-3.5 w-3.5 opacity-0 transition group-hover:opacity-100" />
                   </Link>
                 </li>
               ))}
@@ -76,9 +127,11 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-sm sm:flex-row">
+        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-slate-800 pt-8 text-sm text-slate-400 sm:flex-row">
           <p>© {new Date().getFullYear()} {profile.name}. All Rights Reserved.</p>
-          <p>Built with care to grow your business.</p>
+          <p className="text-slate-400">
+            Built with care to grow your business.
+          </p>
         </div>
       </div>
     </footer>

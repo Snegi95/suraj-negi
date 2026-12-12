@@ -1,19 +1,63 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, MessageCircle } from 'lucide-react';
+import {
+  Menu,
+  X,
+  MessageCircle,
+  ChevronDown,
+  Code2,
+  TrendingUp,
+  Cpu,
+  ArrowRight,
+} from 'lucide-react';
 import { profile } from '@/lib/data';
 
-const navLinks = [
+const primaryLinks = [
   { label: 'Home', to: '/' },
   { label: 'About Me', to: '/about' },
-  { label: 'Services', to: '/services' },
+];
+
+const trailingLinks = [
   { label: 'Blog', to: '/blog' },
   { label: 'Contact Us', to: '/contact' },
 ];
 
+const developmentMenuLinks = [
+  { label: 'Website Development', to: '/services/development/website-development' },
+  { label: 'Custom Website Development', to: '/services/development/custom-website-development' },
+  { label: 'WordPress Development', to: '/services/development/wordpress-development' },
+  { label: 'E-commerce Development', to: '/services/development/ecommerce-website-development' },
+  { label: 'Web Application Development', to: '/services/development/web-application-development' },
+  { label: 'Portal & Dashboard Development', to: '/services/development/portal-dashboard-development' },
+];
+
+const digitalMarketingMenuLinks = [
+  { label: 'Search Engine Optimization (SEO)', to: '/services/digital-marketing/seo' },
+  { label: 'Local SEO', to: '/services/digital-marketing/local-seo' },
+  { label: 'Technical SEO', to: '/services/digital-marketing/technical-seo' },
+  { label: 'Content Marketing', to: '/services/digital-marketing/content-marketing' },
+  { label: 'Social Media Marketing', to: '/services/digital-marketing/social-media-marketing' },
+  { label: 'Lead Generation', to: '/services/digital-marketing/lead-generation' },
+  { label: 'Performance Marketing', to: '/services/digital-marketing/performance-marketing' },
+  { label: 'Branding & Strategy', to: '/services/digital-marketing/branding-strategy' },
+];
+
+const techMenuLinks = [
+  { label: 'React', to: '/technologies/react' },
+  { label: 'Next.js', to: '/technologies/nextjs' },
+  { label: 'PHP', to: '/technologies/php' },
+  { label: 'Laravel', to: '/technologies/laravel' },
+  { label: 'WordPress', to: '/technologies/wordpress' },
+  { label: 'Node.js', to: '/technologies/nodejs' },
+  { label: 'MySQL', to: '/technologies/mysql' },
+];
+
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
-  const [open, setOpen] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
+  const [megaOpen, setMegaOpen] = useState(false);
+  const closeTimeoutRef = useRef<number | null>(null);
   const { pathname } = useLocation();
 
   useEffect(() => {
@@ -24,13 +68,48 @@ export default function Navbar() {
   }, []);
 
   useEffect(() => {
-    setOpen(false);
+    setMobileOpen(false);
+    setMegaOpen(false);
   }, [pathname]);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setMegaOpen(false);
+        setMobileOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
+  const openMegaMenu = () => {
+    if (closeTimeoutRef.current) {
+      window.clearTimeout(closeTimeoutRef.current);
+      closeTimeoutRef.current = null;
+    }
+    setMegaOpen(true);
+  };
+
+  const scheduleCloseMegaMenu = () => {
+    if (closeTimeoutRef.current) {
+      window.clearTimeout(closeTimeoutRef.current);
+    }
+    closeTimeoutRef.current = window.setTimeout(() => {
+      setMegaOpen(false);
+    }, 150);
+  };
 
   const isActive = (to: string) => {
     if (to === '/') return pathname === '/';
     return pathname === to || pathname.startsWith(`${to}/`);
   };
+
+  const isServicesSectionActive =
+    pathname === '/services' ||
+    pathname.startsWith('/services/') ||
+    pathname === '/technologies' ||
+    pathname.startsWith('/technologies/');
 
   return (
     <header
@@ -40,7 +119,10 @@ export default function Navbar() {
           : 'border-slate-200/60 bg-white/80 backdrop-blur-md'
       }`}
     >
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+      <nav
+        aria-label="Primary"
+        className="relative mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8"
+      >
         <Link to="/" className="group flex items-center gap-2.5">
           <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-brand-600 to-indigo-700 font-bold text-white shadow-sm shadow-brand-600/25 transition group-hover:scale-105">
             S
@@ -50,17 +132,16 @@ export default function Navbar() {
           </span>
         </Link>
 
+        {/* Desktop Navigation */}
         <div className="hidden items-center gap-7 lg:flex">
-          {navLinks.map((item) => {
+          {primaryLinks.map((item) => {
             const active = isActive(item.to);
             return (
               <Link
                 key={item.to}
                 to={item.to}
                 className={`relative py-1 text-sm font-medium transition-colors ${
-                  active
-                    ? 'font-semibold text-brand-600'
-                    : 'text-slate-600 hover:text-brand-600'
+                  active ? 'font-semibold text-brand-600' : 'text-slate-600 hover:text-brand-600'
                 }`}
               >
                 {item.label}
@@ -70,6 +151,67 @@ export default function Navbar() {
               </Link>
             );
           })}
+
+          {/* Services Mega Menu Trigger */}
+          <div
+            className="relative"
+            onMouseEnter={openMegaMenu}
+            onMouseLeave={scheduleCloseMegaMenu}
+          >
+            <div className="flex items-center gap-1">
+              <Link
+                to="/services"
+                onFocus={openMegaMenu}
+                className={`relative py-1 text-sm font-medium transition-colors ${
+                  isServicesSectionActive
+                    ? 'font-semibold text-brand-600'
+                    : 'text-slate-600 hover:text-brand-600'
+                }`}
+              >
+                Services
+                {isServicesSectionActive && (
+                  <span className="absolute inset-x-0 -bottom-1 h-0.5 rounded-full bg-brand-600" />
+                )}
+              </Link>
+              <button
+                type="button"
+                aria-label="Toggle Services menu"
+                aria-expanded={megaOpen}
+                onClick={() => setMegaOpen((prev) => !prev)}
+                onFocus={openMegaMenu}
+                className={`rounded p-0.5 transition ${
+                  isServicesSectionActive || megaOpen
+                    ? 'text-brand-600'
+                    : 'text-slate-500 hover:text-brand-600'
+                }`}
+              >
+                <ChevronDown
+                  className={`h-4 w-4 transition-transform duration-200 ${
+                    megaOpen ? 'rotate-180' : ''
+                  }`}
+                />
+              </button>
+            </div>
+          </div>
+
+          {trailingLinks.map((item) => {
+            const active = isActive(item.to);
+            return (
+              <Link
+                key={item.to}
+                to={item.to}
+                className={`relative py-1 text-sm font-medium transition-colors ${
+                  active ? 'font-semibold text-brand-600' : 'text-slate-600 hover:text-brand-600'
+                }`}
+              >
+                {item.label}
+                {active && (
+                  <span className="absolute inset-x-0 -bottom-1 h-0.5 rounded-full bg-brand-600" />
+                )}
+              </Link>
+            );
+          })}
+
           <Link
             to="/contact"
             className="rounded-full bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-brand-600/25 transition duration-200 hover:-translate-y-0.5 hover:bg-brand-700 hover:shadow-xl hover:shadow-brand-600/30"
@@ -78,27 +220,307 @@ export default function Navbar() {
           </Link>
         </div>
 
+        {/* Desktop Mega Menu Panel */}
+        {megaOpen && (
+          <div
+            onMouseEnter={openMegaMenu}
+            onMouseLeave={scheduleCloseMegaMenu}
+            className="absolute inset-x-4 top-full hidden pt-2 lg:block xl:inset-x-8"
+          >
+            <div className="overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-2xl shadow-slate-900/10">
+              <div className="grid grid-cols-12 divide-x divide-slate-100">
+                {/* Column 1: Development */}
+                <div className="col-span-4 p-6">
+                  <Link
+                    to="/services/development"
+                    onClick={() => setMegaOpen(false)}
+                    className="group flex items-center justify-between rounded-xl bg-brand-50/70 px-3.5 py-2.5 transition hover:bg-brand-50"
+                  >
+                    <span className="flex items-center gap-2.5">
+                      <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-600 text-white">
+                        <Code2 className="h-4 w-4" />
+                      </span>
+                      <span>
+                        <span className="block text-sm font-bold text-slate-900 group-hover:text-brand-700">
+                          Development
+                        </span>
+                        <span className="block text-xs text-slate-500">
+                          Websites, Apps & Portals
+                        </span>
+                      </span>
+                    </span>
+                    <ArrowRight className="h-4 w-4 text-brand-600 transition group-hover:translate-x-0.5" />
+                  </Link>
+
+                  <ul className="mt-4 space-y-1">
+                    {developmentMenuLinks.map((item) => (
+                      <li key={item.to}>
+                        <Link
+                          to={item.to}
+                          onClick={() => setMegaOpen(false)}
+                          className={`block rounded-lg px-3 py-1.5 text-sm transition ${
+                            pathname === item.to
+                              ? 'bg-brand-50 font-semibold text-brand-700'
+                              : 'text-slate-600 hover:bg-slate-50 hover:text-brand-600'
+                          }`}
+                        >
+                          {item.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {/* Column 2: Digital Marketing */}
+                <div className="col-span-5 p-6">
+                  <Link
+                    to="/services/digital-marketing"
+                    onClick={() => setMegaOpen(false)}
+                    className="group flex items-center justify-between rounded-xl bg-emerald-50/70 px-3.5 py-2.5 transition hover:bg-emerald-50"
+                  >
+                    <span className="flex items-center gap-2.5">
+                      <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-600 text-white">
+                        <TrendingUp className="h-4 w-4" />
+                      </span>
+                      <span>
+                        <span className="block text-sm font-bold text-slate-900 group-hover:text-emerald-700">
+                          Digital Marketing
+                        </span>
+                        <span className="block text-xs text-slate-500">
+                          SEO, Content, Leads & Growth
+                        </span>
+                      </span>
+                    </span>
+                    <ArrowRight className="h-4 w-4 text-emerald-700 transition group-hover:translate-x-0.5" />
+                  </Link>
+
+                  <ul className="mt-4 grid grid-cols-2 gap-x-2 gap-y-1">
+                    {digitalMarketingMenuLinks.map((item) => (
+                      <li key={item.to}>
+                        <Link
+                          to={item.to}
+                          onClick={() => setMegaOpen(false)}
+                          className={`block rounded-lg px-2.5 py-1.5 text-sm transition ${
+                            pathname === item.to
+                              ? 'bg-emerald-50 font-semibold text-emerald-700'
+                              : 'text-slate-600 hover:bg-slate-50 hover:text-emerald-700'
+                          }`}
+                        >
+                          {item.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {/* Column 3: Services by Tech */}
+                <div className="col-span-3 bg-slate-50/70 p-6">
+                  <div className="flex items-center gap-2 px-1">
+                    <Cpu className="h-4 w-4 text-brand-600" />
+                    <span className="text-xs font-bold uppercase tracking-wider text-slate-900">
+                      Services by Tech
+                    </span>
+                  </div>
+                  <p className="mt-1 px-1 text-xs text-slate-500">
+                    Explore builds & capabilities by stack
+                  </p>
+
+                  <div className="mt-3.5 flex flex-wrap gap-1.5">
+                    {techMenuLinks.map((tech) => (
+                      <Link
+                        key={tech.to}
+                        to={tech.to}
+                        onClick={() => setMegaOpen(false)}
+                        className={`rounded-full border px-3 py-1 text-xs font-semibold transition ${
+                          pathname === tech.to
+                            ? 'border-brand-300 bg-brand-50 text-brand-700'
+                            : 'border-slate-200 bg-white text-slate-700 hover:border-brand-300 hover:text-brand-600'
+                        }`}
+                      >
+                        {tech.label}
+                      </Link>
+                    ))}
+                  </div>
+
+                  <div className="mt-5 border-t border-slate-200/80 pt-4">
+                    <Link
+                      to="/technologies"
+                      onClick={() => setMegaOpen(false)}
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-600 hover:text-brand-700"
+                    >
+                      All Technologies & Tools <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
+                  </div>
+                </div>
+              </div>
+
+              {/* Bottom Bar */}
+              <div className="flex items-center justify-between border-t border-slate-100 bg-slate-50/90 px-6 py-3 text-xs text-slate-600">
+                <span>Not sure which service or tech stack fits your goal?</span>
+                <div className="flex items-center gap-4">
+                  <Link
+                    to="/services"
+                    onClick={() => setMegaOpen(false)}
+                    className="font-semibold text-slate-800 hover:text-brand-600"
+                  >
+                    View All Services
+                  </Link>
+                  <Link
+                    to="/contact"
+                    onClick={() => setMegaOpen(false)}
+                    className="inline-flex items-center gap-1 font-semibold text-brand-600 hover:text-brand-700"
+                  >
+                    Discuss Your Project <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Mobile Hamburger */}
         <button
           type="button"
-          onClick={() => setOpen((prev) => !prev)}
+          onClick={() => setMobileOpen((prev) => !prev)}
           className="rounded-lg p-2 text-slate-800 transition hover:bg-slate-100 lg:hidden"
           aria-label="Toggle menu"
-          aria-expanded={open}
+          aria-expanded={mobileOpen}
         >
-          {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+          {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
         </button>
       </nav>
 
-      {open && (
-        <div className="border-t border-slate-200/80 bg-white/98 px-4 pb-6 pt-3 shadow-lg backdrop-blur-md lg:hidden">
+      {/* Mobile Drawer */}
+      {mobileOpen && (
+        <div className="max-h-[calc(100vh-4rem)] overflow-y-auto border-t border-slate-200/80 bg-white/98 px-4 pb-6 pt-3 shadow-lg backdrop-blur-md lg:hidden">
           <div className="space-y-1">
-            {navLinks.map((item) => {
+            {primaryLinks.map((item) => {
               const active = isActive(item.to);
               return (
                 <Link
                   key={item.to}
                   to={item.to}
-                  onClick={() => setOpen(false)}
+                  onClick={() => setMobileOpen(false)}
+                  className={`block rounded-xl px-3.5 py-2.5 text-sm font-medium transition ${
+                    active
+                      ? 'bg-brand-50 font-semibold text-brand-700'
+                      : 'text-slate-700 hover:bg-slate-50 hover:text-brand-600'
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+
+            {/* Mobile Services Accordion */}
+            <div className="rounded-xl border border-slate-100 bg-slate-50/60">
+              <div className="flex items-center justify-between pr-2">
+                <Link
+                  to="/services"
+                  onClick={() => setMobileOpen(false)}
+                  className={`flex-1 rounded-xl px-3.5 py-2.5 text-sm font-medium transition ${
+                    isServicesSectionActive
+                      ? 'font-semibold text-brand-700'
+                      : 'text-slate-700 hover:text-brand-600'
+                  }`}
+                >
+                  Services
+                </Link>
+                <button
+                  type="button"
+                  aria-label="Expand Services"
+                  aria-expanded={mobileServicesOpen}
+                  onClick={() => setMobileServicesOpen((prev) => !prev)}
+                  className="rounded-lg p-2 text-slate-600 hover:bg-slate-200/60"
+                >
+                  <ChevronDown
+                    className={`h-4 w-4 transition-transform ${
+                      mobileServicesOpen ? 'rotate-180' : ''
+                    }`}
+                  />
+                </button>
+              </div>
+
+              {mobileServicesOpen && (
+                <div className="space-y-4 border-t border-slate-200/70 px-3.5 py-3">
+                  <div>
+                    <Link
+                      to="/services/development"
+                      onClick={() => setMobileOpen(false)}
+                      className="text-xs font-bold uppercase tracking-wider text-brand-700"
+                    >
+                      Development →
+                    </Link>
+                    <ul className="mt-1.5 space-y-1">
+                      {developmentMenuLinks.map((item) => (
+                        <li key={item.to}>
+                          <Link
+                            to={item.to}
+                            onClick={() => setMobileOpen(false)}
+                            className="block rounded-lg py-1 text-sm text-slate-600 hover:text-brand-600"
+                          >
+                            {item.label}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div>
+                    <Link
+                      to="/services/digital-marketing"
+                      onClick={() => setMobileOpen(false)}
+                      className="text-xs font-bold uppercase tracking-wider text-emerald-700"
+                    >
+                      Digital Marketing →
+                    </Link>
+                    <ul className="mt-1.5 space-y-1">
+                      {digitalMarketingMenuLinks.map((item) => (
+                        <li key={item.to}>
+                          <Link
+                            to={item.to}
+                            onClick={() => setMobileOpen(false)}
+                            className="block rounded-lg py-1 text-sm text-slate-600 hover:text-emerald-700"
+                          >
+                            {item.label}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div>
+                    <Link
+                      to="/technologies"
+                      onClick={() => setMobileOpen(false)}
+                      className="text-xs font-bold uppercase tracking-wider text-slate-800"
+                    >
+                      Services by Tech →
+                    </Link>
+                    <div className="mt-2 flex flex-wrap gap-1.5">
+                      {techMenuLinks.map((tech) => (
+                        <Link
+                          key={tech.to}
+                          to={tech.to}
+                          onClick={() => setMobileOpen(false)}
+                          className="rounded-full border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700"
+                        >
+                          {tech.label}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {trailingLinks.map((item) => {
+              const active = isActive(item.to);
+              return (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  onClick={() => setMobileOpen(false)}
                   className={`block rounded-xl px-3.5 py-2.5 text-sm font-medium transition ${
                     active
                       ? 'bg-brand-50 font-semibold text-brand-700'
@@ -110,9 +532,10 @@ export default function Navbar() {
               );
             })}
           </div>
+
           <Link
             to="/contact"
-            onClick={() => setOpen(false)}
+            onClick={() => setMobileOpen(false)}
             className="mt-4 flex items-center justify-center gap-2 rounded-full bg-brand-600 px-5 py-3 text-sm font-semibold text-white shadow-md shadow-brand-600/25 transition hover:bg-brand-700"
           >
             <MessageCircle className="h-4 w-4" />

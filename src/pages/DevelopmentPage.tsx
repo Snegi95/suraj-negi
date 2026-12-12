@@ -59,6 +59,16 @@ const developmentServices = [
   },
 ];
 
+const techOptions = [
+  { name: 'React', to: '/technologies/react' },
+  { name: 'Next.js', to: '/technologies/nextjs' },
+  { name: 'PHP', to: '/technologies/php' },
+  { name: 'Laravel', to: '/technologies/laravel' },
+  { name: 'WordPress', to: '/technologies/wordpress' },
+  { name: 'Node.js', to: '/technologies/nodejs' },
+  { name: 'MySQL', to: '/technologies/mysql' },
+];
+
 const hubHighlights = [
   'Logical grouping of all web, CMS, e-commerce, app, and portal development services',
   'Responsive UI and clean frontend/backend engineering tailored to real business needs',
@@ -191,6 +201,32 @@ function DevelopmentPage() {
                 </span>
               </Link>
             ))}
+          </div>
+
+          <div className="mt-12 rounded-3xl border border-slate-200/80 bg-white p-6 shadow-2xs sm:p-8">
+            <div className="flex items-center justify-between gap-3">
+              <h3 className="text-lg font-bold text-slate-900">Technologies Used Across Development</h3>
+              <Link
+                to="/technologies"
+                className="inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-brand-700 hover:text-brand-800"
+              >
+                All Technologies <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+            <p className="mt-2 text-base leading-7 text-slate-600">
+              Explore dedicated technology pages for the core development stack:
+            </p>
+            <div className="mt-5 flex flex-wrap gap-2.5">
+              {techOptions.map((tech) => (
+                <Link
+                  key={tech.name}
+                  to={tech.to}
+                  className="rounded-full border border-slate-200 bg-slate-50 px-4 py-1.5 text-sm font-semibold text-slate-800 transition hover:border-brand-300 hover:bg-brand-50/50 hover:text-brand-700"
+                >
+                  {tech.name}
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
       </section>

@@ -27,6 +27,25 @@ const SERVICE_PATHS = [
   '/services/digital-marketing/branding-strategy',
 ];
 
+const TECHNOLOGY_PATHS = [
+  '/technologies',
+  '/technologies/react',
+  '/technologies/nextjs',
+  '/technologies/php',
+  '/technologies/laravel',
+  '/technologies/wordpress',
+  '/technologies/nodejs',
+  '/technologies/mysql',
+];
+
+const MARKETING_TOOL_PATHS = [
+  '/tools/google-search-console',
+  '/tools/ga4-tag-manager',
+  '/tools/pagespeed-lighthouse',
+  '/tools/google-business-profile',
+  '/tools/google-meta-ads',
+];
+
 function escapeXml(value) {
   return String(value)
     .replace(/&/g, '&amp;')
@@ -96,6 +115,11 @@ async function generateSitemaps() {
   const pageUrls = [
     { loc: `${SITE_URL}/`, lastmod: nowIso, changefreq: 'weekly', priority: '1.0' },
     { loc: `${SITE_URL}/about`, lastmod: nowIso, changefreq: 'monthly', priority: '0.8' },
+    { loc: `${SITE_URL}/blog`, lastmod: nowIso, changefreq: 'daily', priority: '0.9' },
+    { loc: `${SITE_URL}/contact`, lastmod: nowIso, changefreq: 'monthly', priority: '0.8' },
+  ];
+
+  const serviceUrls = [
     { loc: `${SITE_URL}/services`, lastmod: nowIso, changefreq: 'monthly', priority: '0.9' },
     ...CATEGORY_PATHS.map((routePath) => ({
       loc: `${SITE_URL}${routePath}`,
@@ -109,9 +133,21 @@ async function generateSitemaps() {
       changefreq: 'monthly',
       priority: '0.8',
     })),
-    { loc: `${SITE_URL}/blog`, lastmod: nowIso, changefreq: 'daily', priority: '0.9' },
-    { loc: `${SITE_URL}/contact`, lastmod: nowIso, changefreq: 'monthly', priority: '0.8' },
   ];
+
+  const technologyUrls = TECHNOLOGY_PATHS.map((routePath) => ({
+    loc: `${SITE_URL}${routePath}`,
+    lastmod: nowIso,
+    changefreq: 'monthly',
+    priority: routePath === '/technologies' ? '0.85' : '0.75',
+  }));
+
+  const toolUrls = MARKETING_TOOL_PATHS.map((routePath) => ({
+    loc: `${SITE_URL}${routePath}`,
+    lastmod: nowIso,
+    changefreq: 'monthly',
+    priority: '0.75',
+  }));
 
   const blogUrls = posts
     .filter((post) => Boolean(post.uid))
@@ -136,6 +172,24 @@ async function generateSitemaps() {
   );
 
   await fs.writeFile(
+    path.join(distDir, 'sitemap-services.xml'),
+    buildUrlSetXml(serviceUrls),
+    'utf8'
+  );
+
+  await fs.writeFile(
+    path.join(distDir, 'sitemap-technologies.xml'),
+    buildUrlSetXml(technologyUrls),
+    'utf8'
+  );
+
+  await fs.writeFile(
+    path.join(distDir, 'sitemap-tools.xml'),
+    buildUrlSetXml(toolUrls),
+    'utf8'
+  );
+
+  await fs.writeFile(
     path.join(distDir, 'sitemap-blog.xml'),
     buildUrlSetXml(blogUrls),
     'utf8'
@@ -143,6 +197,9 @@ async function generateSitemaps() {
 
   const indexXml = buildSitemapIndexXml([
     { loc: `${SITE_URL}/sitemap-pages.xml`, lastmod: nowIso },
+    { loc: `${SITE_URL}/sitemap-services.xml`, lastmod: nowIso },
+    { loc: `${SITE_URL}/sitemap-technologies.xml`, lastmod: nowIso },
+    { loc: `${SITE_URL}/sitemap-tools.xml`, lastmod: nowIso },
     { loc: `${SITE_URL}/sitemap-blog.xml`, lastmod: latestBlogMod },
   ]);
 
@@ -153,7 +210,7 @@ async function generateSitemaps() {
   );
 
   console.log(
-    `Updated dist/sitemap_index.xml, dist/sitemap-pages.xml (${pageUrls.length} page URLs) & dist/sitemap-blog.xml (${blogUrls.length} blog posts).`
+    `Updated dist/sitemap_index.xml, dist/sitemap-pages.xml (${pageUrls.length}), dist/sitemap-services.xml (${serviceUrls.length}), dist/sitemap-technologies.xml (${technologyUrls.length}), dist/sitemap-tools.xml (${toolUrls.length}) & dist/sitemap-blog.xml (${blogUrls.length} blog posts).`
   );
 }
 

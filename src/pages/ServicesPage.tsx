@@ -138,7 +138,15 @@ const whoFor = [
   'Businesses looking to improve organic search visibility and digital communication.',
 ];
 
-const techStack = ['PHP', 'Laravel', 'React', 'Next.js', 'WordPress', 'Node.js', 'MySQL'];
+const techStack = [
+  { name: 'PHP', to: '/technologies/php' },
+  { name: 'Laravel', to: '/technologies/laravel' },
+  { name: 'React', to: '/technologies/react' },
+  { name: 'Next.js', to: '/technologies/nextjs' },
+  { name: 'WordPress', to: '/technologies/wordpress' },
+  { name: 'Node.js', to: '/technologies/nodejs' },
+  { name: 'MySQL', to: '/technologies/mysql' },
+];
 
 const whyPoints = [
   { title: 'Requirements-first planning', description: 'Understand the problem before recommending a service.' },
@@ -419,19 +427,28 @@ export default function ServicesPage() {
               </p>
             </div>
             <div className="rounded-3xl bg-slate-50/90 p-8 ring-1 ring-slate-200/80 sm:p-10">
-              <h3 className="text-2xl font-bold text-slate-900">Technologies Used for the Right Project</h3>
+              <div className="flex items-center justify-between gap-3">
+                <h3 className="text-2xl font-bold text-slate-900">Technologies Used for the Right Project</h3>
+                <Link
+                  to="/technologies"
+                  className="inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-brand-600 hover:text-brand-700"
+                >
+                  All Tech <ArrowRight className="h-4 w-4" />
+                </Link>
+              </div>
               <p className="mt-4 leading-relaxed text-slate-600">
                 Technology choices depend on the project’s purpose, functionality, scalability and maintenance needs.
                 The development toolkit includes:
               </p>
               <div className="mt-6 flex flex-wrap gap-2.5">
                 {techStack.map((tech) => (
-                  <span
-                    key={tech}
-                    className="rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-800 shadow-sm"
+                  <Link
+                    key={tech.name}
+                    to={tech.to}
+                    className="rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-800 shadow-sm transition hover:border-brand-300 hover:bg-brand-50/50 hover:text-brand-700"
                   >
-                    {tech}
-                  </span>
+                    {tech.name}
+                  </Link>
                 ))}
               </div>
               <h3 className="mt-10 border-t border-slate-200/80 pt-8 text-2xl font-bold text-slate-900">
