@@ -110,7 +110,9 @@ export default function Navbar() {
     pathname === '/services' ||
     pathname.startsWith('/services/') ||
     pathname === '/technologies' ||
-    pathname.startsWith('/technologies/');
+    pathname.startsWith('/technologies/') ||
+    pathname === '/ai' ||
+    pathname.startsWith('/ai/');
 
   return (
     <header
@@ -120,6 +122,17 @@ export default function Navbar() {
           : 'border-slate-200/60 bg-white/80 backdrop-blur-md'
       }`}
     >
+      <style>{`
+        @keyframes aiEarthContinuousSpin {
+          0% {
+            transform: rotate(0deg);
+          }
+          100% {
+            transform: rotate(360deg);
+          }
+        }
+      `}</style>
+
       <nav
         aria-label="Primary"
         className="relative mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8"
@@ -314,42 +327,69 @@ export default function Navbar() {
                   </ul>
                 </div>
 
-                {/* Column 3: Services by Tech */}
-                <div className="col-span-3 bg-slate-50/70 p-6">
-                  <div className="flex items-center gap-2 px-1">
-                    <Cpu className="h-4 w-4 text-brand-600" />
-                    <span className="text-xs font-bold uppercase tracking-wider text-slate-900">
-                      Services by Tech
-                    </span>
-                  </div>
-                  <p className="mt-1 px-1 text-xs text-slate-500">
-                    Explore builds & capabilities by stack
-                  </p>
+                {/* Column 3: Services by Tech + Full-Circle Continuous Spinning AI Image + Explore */}
+                <div className="col-span-3 flex flex-col justify-between bg-slate-50/70 p-6">
+                  <div>
+                    <div className="flex items-center gap-2 px-1">
+                      <Cpu className="h-4 w-4 text-brand-600" />
+                      <span className="text-xs font-bold uppercase tracking-wider text-slate-900">
+                        Services by Tech
+                      </span>
+                    </div>
+                    <p className="mt-1 px-1 text-xs text-slate-500">
+                      Explore builds & capabilities by stack
+                    </p>
 
-                  <div className="mt-3.5 flex flex-wrap gap-1.5">
-                    {techMenuLinks.map((tech) => (
+                    <div className="mt-3.5 flex flex-wrap gap-1.5">
+                      {techMenuLinks.map((tech) => (
+                        <Link
+                          key={tech.to}
+                          to={tech.to}
+                          onClick={() => setMegaOpen(false)}
+                          className={`rounded-full border px-3 py-1 text-xs font-semibold transition ${
+                            pathname === tech.to
+                              ? 'border-brand-300 bg-brand-50 text-brand-700'
+                              : 'border-slate-200 bg-white text-slate-700 hover:border-brand-300 hover:text-brand-600'
+                          }`}
+                        >
+                          {tech.label}
+                        </Link>
+                      ))}
+                    </div>
+
+                    <div className="mt-4 border-t border-slate-200/80 pt-3">
                       <Link
-                        key={tech.to}
-                        to={tech.to}
+                        to="/technologies"
                         onClick={() => setMegaOpen(false)}
-                        className={`rounded-full border px-3 py-1 text-xs font-semibold transition ${
-                          pathname === tech.to
-                            ? 'border-brand-300 bg-brand-50 text-brand-700'
-                            : 'border-slate-200 bg-white text-slate-700 hover:border-brand-300 hover:text-brand-600'
-                        }`}
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-600 hover:text-brand-700"
                       >
-                        {tech.label}
+                        All Technologies & Tools <ArrowRight className="h-3.5 w-3.5" />
                       </Link>
-                    ))}
+                    </div>
                   </div>
 
-                  <div className="mt-5 border-t border-slate-200/80 pt-4">
+                  {/* Full-Circle Continuous 360° Spinning AI Image + Explore Button */}
+                  <div className="mt-4 flex flex-col items-center pt-2 text-center">
                     <Link
-                      to="/technologies"
+                      to="/ai"
                       onClick={() => setMegaOpen(false)}
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-600 hover:text-brand-700"
+                      aria-label="Open AI page"
+                      className="group flex h-28 w-28 items-center justify-center overflow-hidden rounded-full border border-indigo-200/80 shadow-md transition-transform duration-300 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-indigo-500"
                     >
-                      All Technologies & Tools <ArrowRight className="h-3.5 w-3.5" />
+                      <img
+                        src="/ai-logo.png"
+                        alt="AI"
+                        className="h-full w-full rounded-full object-cover [animation:aiEarthContinuousSpin_8s_linear_infinite] motion-reduce:animate-none"
+                      />
+                    </Link>
+
+                    <Link
+                      to="/ai"
+                      onClick={() => setMegaOpen(false)}
+                      className="mt-3.5 inline-flex items-center gap-1.5 rounded-full bg-slate-900 px-4 py-1.5 text-xs font-semibold text-white shadow-sm transition hover:bg-indigo-600"
+                    >
+                      <span>Explore</span>
+                      <ArrowRight className="h-3.5 w-3.5" />
                     </Link>
                   </div>
                 </div>
@@ -510,6 +550,29 @@ export default function Navbar() {
                         </Link>
                       ))}
                     </div>
+                  </div>
+
+                  <div className="flex items-center justify-between rounded-xl border border-indigo-100 bg-indigo-50/60 px-3.5 py-2.5">
+                    <Link
+                      to="/ai"
+                      onClick={() => setMobileOpen(false)}
+                      className="flex items-center gap-3"
+                    >
+                      <img
+                        src="/ai-logo.png"
+                        alt="AI"
+                        className="h-10 w-10 rounded-full border border-indigo-200/80 object-cover shadow [animation:aiEarthContinuousSpin_8s_linear_infinite] motion-reduce:animate-none"
+                      />
+                      <span className="text-sm font-bold text-slate-900">AI</span>
+                    </Link>
+                    <Link
+                      to="/ai"
+                      onClick={() => setMobileOpen(false)}
+                      className="inline-flex items-center gap-1 rounded-full bg-slate-900 px-3 py-1 text-xs font-semibold text-white hover:bg-indigo-600"
+                    >
+                      <span>Explore</span>
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
                   </div>
                 </div>
               )}

@@ -12,6 +12,55 @@ const ROUTES = [
       'Get to know Suraj Negi, a web development and digital marketing professional focused on building practical digital solutions, responsive websites and stronger online visibility.',
   },
   {
+    routePath: '/ai',
+    outFile: 'ai/index.html',
+    title: 'AI Solutions & Services Hub | Suraj Negi',
+    description:
+      'Explore AI services including AI Search & GEO optimization, workflow automation, custom AI web app integration, content & lead systems, smart knowledge assistants, and AI setup audits.',
+  },
+  {
+    routePath: '/ai/search-aio-geo',
+    outFile: 'ai/search-aio-geo/index.html',
+    title: 'AI Search & GEO Optimization Services | Suraj Negi',
+    description:
+      'Optimize website structure, FAQs, schema, and topic coverage so AI search engines and answer experiences surface and cite your business accurately.',
+  },
+  {
+    routePath: '/ai/workflow-automation',
+    outFile: 'ai/workflow-automation/index.html',
+    title: 'AI Workflows & Task Automation Services | Suraj Negi',
+    description:
+      'Automate repetitive lead triage, inquiry routing, follow-ups, and team updates with clear human approval checkpoints.',
+  },
+  {
+    routePath: '/ai/custom-ai-integration',
+    outFile: 'ai/custom-ai-integration/index.html',
+    title: 'Custom AI Website & App Integration | Suraj Negi',
+    description:
+      'Integrate smart search, guided assistants, and AI-powered features into React, Next.js, Node.js, or custom web applications.',
+  },
+  {
+    routePath: '/ai/content-growth-systems',
+    outFile: 'ai/content-growth-systems/index.html',
+    title: 'AI Content & Lead Systems | Suraj Negi',
+    description:
+      'Streamline content briefs, service page drafts, campaign angles, and lead qualification flows while keeping brand voice consistent.',
+  },
+  {
+    routePath: '/ai/knowledge-retrieval',
+    outFile: 'ai/knowledge-retrieval/index.html',
+    title: 'Smart Knowledge & Help Assistants | Suraj Negi',
+    description:
+      'Connect approved guides, FAQs, and documentation so visitors and teams get accurate answers grounded in your business sources.',
+  },
+  {
+    routePath: '/ai/readiness-guardrails',
+    outFile: 'ai/readiness-guardrails/index.html',
+    title: 'AI Setup Audit & Practical Roadmap | Suraj Negi',
+    description:
+      'Audit existing workflows and tools to build a practical, controlled AI adoption roadmap focused on real business value.',
+  },
+  {
     routePath: '/services',
     outFile: 'services/index.html',
     title: 'Web Development & Digital Marketing Services | Suraj Negi',

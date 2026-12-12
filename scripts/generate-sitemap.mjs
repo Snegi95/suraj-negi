@@ -56,6 +56,16 @@ const INDUSTRY_PATHS = [
   '/industries/professional-services',
 ];
 
+const AI_PATHS = [
+  '/ai',
+  '/ai/search-aio-geo',
+  '/ai/workflow-automation',
+  '/ai/custom-ai-integration',
+  '/ai/content-growth-systems',
+  '/ai/knowledge-retrieval',
+  '/ai/readiness-guardrails',
+];
+
 function escapeXml(value) {
   return String(value)
     .replace(/&/g, '&amp;')
@@ -166,6 +176,13 @@ async function generateSitemaps() {
     priority: routePath === '/industries' ? '0.85' : '0.75',
   }));
 
+  const aiUrls = AI_PATHS.map((routePath) => ({
+    loc: `${SITE_URL}${routePath}`,
+    lastmod: nowIso,
+    changefreq: 'weekly',
+    priority: routePath === '/ai' ? '0.9' : '0.8',
+  }));
+
   const blogUrls = posts
     .filter((post) => Boolean(post.uid))
     .map((post) => ({
@@ -213,6 +230,12 @@ async function generateSitemaps() {
   );
 
   await fs.writeFile(
+    path.join(distDir, 'sitemap-ai.xml'),
+    buildUrlSetXml(aiUrls),
+    'utf8'
+  );
+
+  await fs.writeFile(
     path.join(distDir, 'sitemap-blog.xml'),
     buildUrlSetXml(blogUrls),
     'utf8'
@@ -224,6 +247,7 @@ async function generateSitemaps() {
     { loc: `${SITE_URL}/sitemap-technologies.xml`, lastmod: nowIso },
     { loc: `${SITE_URL}/sitemap-tools.xml`, lastmod: nowIso },
     { loc: `${SITE_URL}/sitemap-industries.xml`, lastmod: nowIso },
+    { loc: `${SITE_URL}/sitemap-ai.xml`, lastmod: nowIso },
     { loc: `${SITE_URL}/sitemap-blog.xml`, lastmod: latestBlogMod },
   ]);
 
@@ -234,7 +258,7 @@ async function generateSitemaps() {
   );
 
   console.log(
-    `Updated dist/sitemap_index.xml, dist/sitemap-pages.xml (${pageUrls.length}), dist/sitemap-services.xml (${serviceUrls.length}), dist/sitemap-technologies.xml (${technologyUrls.length}), dist/sitemap-tools.xml (${toolUrls.length}), dist/sitemap-industries.xml (${industryUrls.length}) & dist/sitemap-blog.xml (${blogUrls.length} blog posts).`
+    `Updated dist/sitemap_index.xml, dist/sitemap-pages.xml (${pageUrls.length}), dist/sitemap-services.xml (${serviceUrls.length}), dist/sitemap-technologies.xml (${technologyUrls.length}), dist/sitemap-tools.xml (${toolUrls.length}), dist/sitemap-industries.xml (${industryUrls.length}), dist/sitemap-ai.xml (${aiUrls.length}) & dist/sitemap-blog.xml (${blogUrls.length} blog posts).`
   );
 }
 
