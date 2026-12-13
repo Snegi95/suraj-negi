@@ -320,6 +320,12 @@ export default function AiHub() {
                 <ArrowRight className="h-4 w-4" />
               </a>
               <Link
+                to="/compare/seo-vs-geo"
+                className="inline-flex items-center gap-2 rounded-full border border-indigo-400/35 bg-indigo-500/15 px-5 py-3 text-sm font-semibold text-indigo-200 transition hover:bg-indigo-500/25 hover:text-white"
+              >
+                <span>SEO vs. GEO</span>
+              </Link>
+              <Link
                 to="/contact"
                 className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-slate-100 transition hover:bg-white/10"
               >
@@ -542,6 +548,12 @@ export default function AiHub() {
               >
                 <span>Open AI Search &amp; GEO</span>
                 <ArrowRight className="h-4 w-4" />
+              </Link>
+              <Link
+                to="/compare/seo-vs-geo"
+                className="inline-flex items-center gap-2 rounded-full border border-indigo-400/35 bg-indigo-500/15 px-5 py-3 text-sm font-semibold text-indigo-200 transition hover:bg-indigo-500/25 hover:text-white"
+              >
+                <span>Compare SEO vs. GEO</span>
               </Link>
               <Link
                 to="/contact"

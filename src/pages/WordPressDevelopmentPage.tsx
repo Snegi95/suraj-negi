@@ -149,6 +149,12 @@ export default function WordPressDevelopmentPage() {
           Discuss Your WordPress Site <ArrowRight className="h-4 w-4" />
         </Link>
         <Link
+          to="/compare/custom-web-vs-wordpress"
+          className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-6 py-3 font-semibold text-slate-800 shadow-2xs transition hover:border-slate-400 hover:bg-slate-50"
+        >
+          Custom Web vs. WordPress <ArrowRight className="h-4 w-4" />
+        </Link>
+        <Link
           to="/services/development/custom-website-development"
           className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-6 py-3 font-semibold text-slate-800 shadow-2xs transition hover:border-slate-400 hover:bg-slate-50"
         >
@@ -323,6 +329,12 @@ export default function WordPressDevelopmentPage() {
               >
                 <MessageCircle className="h-4 w-4 text-emerald-400" />
                 Discuss WordPress Scope
+              </Link>
+              <Link
+                to="/compare/custom-web-vs-wordpress"
+                className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-slate-800 transition hover:border-slate-400 hover:bg-slate-50"
+              >
+                Custom Web vs. WordPress
               </Link>
               <Link
                 to="/services"

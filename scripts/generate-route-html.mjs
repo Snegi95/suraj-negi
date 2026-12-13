@@ -12,6 +12,27 @@ const ROUTES = [
       'Get to know Suraj Negi, a web development and digital marketing professional focused on building practical digital solutions, responsive websites and stronger online visibility.',
   },
   {
+    routePath: '/how-we-work',
+    outFile: 'how-we-work/index.html',
+    title: 'How We Work | Suraj Negi',
+    description:
+      'See how our step-by-step process works—from discovering goals and building web, SEO, AI, and marketing foundations to reviewing and optimizing what comes next.',
+  },
+  {
+    routePath: '/compare/seo-vs-geo',
+    outFile: 'compare/seo-vs-geo/index.html',
+    title: 'SEO vs. GEO (AI Search): Key Differences & How They Work Together | Suraj Negi',
+    description:
+      'Compare traditional SEO and Generative Engine Optimization (GEO / AI search)—how they differ, what they share, and how to structure pages for clear discovery.',
+  },
+  {
+    routePath: '/compare/custom-web-vs-wordpress',
+    outFile: 'compare/custom-web-vs-wordpress/index.html',
+    title: 'Custom Web Development vs. WordPress: How to Choose | Suraj Negi',
+    description:
+      'Compare custom website/app development with WordPress across content editing, flexibility, scalability, and maintenance so you can pick the right fit.',
+  },
+  {
     routePath: '/ai',
     outFile: 'ai/index.html',
     title: 'AI Solutions & Services Hub | Suraj Negi',

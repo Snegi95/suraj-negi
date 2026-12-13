@@ -132,7 +132,7 @@ export default function SeoPage() {
   usePageMeta(
     'Search Engine Optimization (SEO) Services | Suraj Negi',
     'Search Engine Optimization (SEO) services focused on clear site structure, search intent, technical health, and AIO-friendly content for businesses.',
-    '/services/seo'
+    '/services/digital-marketing/seo'
   );
 
   return (
@@ -149,11 +149,17 @@ export default function SeoPage() {
           Discuss Your SEO Goals <ArrowRight className="h-4 w-4" />
         </Link>
         <Link
+          to="/compare/seo-vs-geo"
+          className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-6 py-3 font-semibold text-slate-800 shadow-2xs transition hover:border-slate-400 hover:bg-slate-50"
+        >
+          SEO vs. GEO Guide <ArrowRight className="h-4 w-4" />
+        </Link>
+        <Link
           to="/services/portal-dashboard-development"
           className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-6 py-3 font-semibold text-slate-800 shadow-2xs transition hover:border-slate-400 hover:bg-slate-50"
         >
           <ArrowLeft className="h-4 w-4" />
-          Portals & Dashboards
+          Portals &amp; Dashboards
         </Link>
       </PageHero>
 
@@ -205,7 +211,7 @@ export default function SeoPage() {
               Core Areas
             </span>
             <h2 className="mt-4 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
-              Practical Foundations for Search & AI Visibility
+              Practical Foundations for Search &amp; AI Visibility
             </h2>
             <p className="mt-4 text-base leading-7 text-slate-600">
               Focused on clear page roles, structured information, technical reliability, and steady improvement
@@ -314,6 +320,12 @@ export default function SeoPage() {
               >
                 <MessageCircle className="h-4 w-4 text-emerald-400" />
                 Discuss SEO Scope
+              </Link>
+              <Link
+                to="/compare/seo-vs-geo"
+                className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-slate-800 transition hover:border-slate-400 hover:bg-slate-50"
+              >
+                SEO vs. GEO Comparison
               </Link>
               <Link
                 to="/services"

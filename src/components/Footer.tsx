@@ -14,11 +14,18 @@ const serviceLinks = [
 const quickLinks = [
   { label: 'Home', to: '/' },
   { label: 'About Me', to: '/about' },
+  { label: 'How We Work', to: '/how-we-work' },
   { label: 'Services', to: '/services' },
+  { label: 'AI Solutions', to: '/ai' },
   { label: 'Industries', to: '/industries' },
   { label: 'Technologies', to: '/technologies' },
   { label: 'Blog', to: '/blog' },
   { label: 'Contact Us', to: '/contact' },
+];
+
+const compareLinks = [
+  { label: 'SEO vs. GEO', to: '/compare/seo-vs-geo' },
+  { label: 'Custom Web vs. WordPress', to: '/compare/custom-web-vs-wordpress' },
 ];
 
 const techLinks = [
@@ -41,7 +48,7 @@ export default function Footer() {
       />
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-5">
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-6">
           <div className="lg:col-span-2">
             <Link to="/" className="group inline-flex items-center gap-2.5">
               <img
@@ -122,6 +129,23 @@ export default function Footer() {
                     className="group inline-flex items-center gap-1 transition hover:text-brand-300"
                   >
                     <span>{link.label}</span>
+                    <ArrowUpRight className="h-3.5 w-3.5 opacity-0 transition group-hover:opacity-100" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="font-semibold text-white">Comparisons</h4>
+            <ul className="mt-4 space-y-2.5 text-sm">
+              {compareLinks.map((item) => (
+                <li key={item.to}>
+                  <Link
+                    to={item.to}
+                    className="group inline-flex items-center gap-1 transition hover:text-brand-300"
+                  >
+                    <span>{item.label}</span>
                     <ArrowUpRight className="h-3.5 w-3.5 opacity-0 transition group-hover:opacity-100" />
                   </Link>
                 </li>

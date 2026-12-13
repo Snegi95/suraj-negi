@@ -10,6 +10,9 @@ import CustomAiIntegrationPage from '@/pages/ai/CustomAiIntegrationPage';
 import ContentGrowthSystemsPage from '@/pages/ai/ContentGrowthSystemsPage';
 import KnowledgeRetrievalPage from '@/pages/ai/KnowledgeRetrievalPage';
 import ReadinessGuardrailsPage from '@/pages/ai/ReadinessGuardrailsPage';
+import HowWeWorkPage from '@/pages/HowWeWorkPage';
+import SeoVsGeoPage from '@/pages/compare/SeoVsGeoPage';
+import CustomWebVsWordPressPage from '@/pages/compare/CustomWebVsWordPressPage';
 import HomePage from '@/pages/HomePage';
 import AboutPage from '@/pages/AboutPage';
 import ServicesPage from '@/pages/ServicesPage';
@@ -69,6 +72,9 @@ function App() {
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/about" element={<AboutPage />} />
+            <Route path="/how-we-work" element={<HowWeWorkPage />} />
+            <Route path="/compare/seo-vs-geo" element={<SeoVsGeoPage />} />
+            <Route path="/compare/custom-web-vs-wordpress" element={<CustomWebVsWordPressPage />} />
             <Route path="/services" element={<ServicesPage />} />
 
             {/* AI Solutions Hub & Sub-Pages */}

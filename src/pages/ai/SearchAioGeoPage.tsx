@@ -99,6 +99,7 @@ const config: AiServicePageConfig = {
     },
   ],
   relatedServices: [
+    { title: 'SEO vs. GEO Guide', to: '/compare/seo-vs-geo' },
     { title: 'Workflows', to: '/ai/workflow-automation' },
     { title: 'Custom AI', to: '/ai/custom-ai-integration' },
     { title: 'Content & Leads', to: '/ai/content-growth-systems' },

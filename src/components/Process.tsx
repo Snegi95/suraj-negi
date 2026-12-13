@@ -1,4 +1,5 @@
-import { Lightbulb, PenTool, TrendingUp } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Lightbulb, PenTool, TrendingUp, ArrowRight } from 'lucide-react';
 import { processSteps } from '@/lib/data';
 
 const iconMap: Record<string, typeof Lightbulb> = {
@@ -35,6 +36,16 @@ export default function Process() {
               </div>
             );
           })}
+        </div>
+
+        <div className="mt-12 flex justify-center">
+          <Link
+            to="/how-we-work"
+            className="inline-flex items-center gap-2 rounded-full bg-brand-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-brand-600/25 transition duration-200 hover:-translate-y-0.5 hover:bg-brand-500"
+          >
+            <span>See How We Work</span>
+            <ArrowRight className="h-4 w-4" />
+          </Link>
         </div>
       </div>
     </section>
