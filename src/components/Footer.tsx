@@ -48,7 +48,7 @@ export default function Footer() {
       />
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-6">
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-7">
           <div className="lg:col-span-2">
             <Link to="/" className="group inline-flex items-center gap-2.5">
               <img
@@ -119,14 +119,14 @@ export default function Footer() {
             </ul>
           </div>
 
-          <div>
+          <div className="lg:col-span-2">
             <h4 className="font-semibold text-white">Quick Links</h4>
-            <ul className="mt-4 space-y-2.5 text-sm">
+            <ul className="mt-4 grid grid-cols-2 gap-x-8 gap-y-2.5 text-sm">
               {quickLinks.map((link) => (
                 <li key={link.to}>
                   <Link
                     to={link.to}
-                    className="group inline-flex items-center gap-1 transition hover:text-brand-300"
+                    className="group inline-flex items-center gap-1 whitespace-nowrap transition hover:text-brand-300"
                   >
                     <span>{link.label}</span>
                     <ArrowUpRight className="h-3.5 w-3.5 opacity-0 transition group-hover:opacity-100" />
