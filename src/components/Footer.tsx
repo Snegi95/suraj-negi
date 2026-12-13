@@ -44,9 +44,11 @@ export default function Footer() {
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-5">
           <div className="lg:col-span-2">
             <Link to="/" className="group inline-flex items-center gap-2.5">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-brand-500 to-indigo-600 font-bold text-white shadow-sm shadow-brand-600/30 transition group-hover:scale-105">
-                S
-              </span>
+              <img
+                src="/logo.png"
+                alt={profile.name}
+                className="h-9 w-auto max-w-[140px] object-contain transition group-hover:scale-105"
+              />
               <span className="text-lg font-bold text-white transition group-hover:text-brand-300">
                 {profile.name}
               </span>

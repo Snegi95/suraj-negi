@@ -2,10 +2,10 @@ export const profile = {
   name: 'Suraj Negi',
   role: 'Web Developer & Digital Marketing Strategist',
   tagline: 'Web Development + Digital Marketing for Growing Businesses',
-  phone: '+91 7503308365',
+  phone: '+91 8851936927',
   email: 'snegi4675@gmail.com',
   emails: ['snegi4675@gmail.com', 'surajnegi375@gmail.com'],
-  whatsapp: 'https://wa.me/917503308365',
+  whatsapp: 'https://wa.me/918851936927',
   location: 'India · Working with clients worldwide',
 };
 

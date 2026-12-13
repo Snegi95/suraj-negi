@@ -12,6 +12,7 @@ import {
   Terminal,
   Layers,
 } from 'lucide-react';
+import { usePageMeta } from '@/lib/usePageMeta';
 
 interface AiServiceItem {
   id: string;
@@ -46,7 +47,8 @@ const aiServices: AiServiceItem[] = [
     ],
     to: '/ai/search-aio-geo',
     spanClass: 'lg:col-span-7',
-    accentClass: 'from-indigo-600/10 via-violet-600/5 to-transparent border-indigo-200/80',
+    accentClass:
+      'from-indigo-600/10 via-violet-600/5 to-transparent border-indigo-200/80',
     badgeClass: 'bg-indigo-50 text-indigo-700 border-indigo-200',
     pipeline: {
       input: 'Customer questions & core services you offer',
@@ -69,7 +71,8 @@ const aiServices: AiServiceItem[] = [
     ],
     to: '/ai/workflow-automation',
     spanClass: 'lg:col-span-5',
-    accentClass: 'from-cyan-600/10 via-sky-600/5 to-transparent border-cyan-200/80',
+    accentClass:
+      'from-cyan-600/10 via-sky-600/5 to-transparent border-cyan-200/80',
     badgeClass: 'bg-cyan-50 text-cyan-800 border-cyan-200',
     pipeline: {
       input: 'Website form lead, message, or daily business task',
@@ -92,7 +95,8 @@ const aiServices: AiServiceItem[] = [
     ],
     to: '/ai/custom-ai-integration',
     spanClass: 'lg:col-span-4',
-    accentClass: 'from-violet-600/10 via-fuchsia-600/5 to-transparent border-violet-200/80',
+    accentClass:
+      'from-violet-600/10 via-fuchsia-600/5 to-transparent border-violet-200/80',
     badgeClass: 'bg-violet-50 text-violet-700 border-violet-200',
     pipeline: {
       input: 'User action or search inside your website or app',
@@ -115,7 +119,8 @@ const aiServices: AiServiceItem[] = [
     ],
     to: '/ai/content-growth-systems',
     spanClass: 'lg:col-span-4',
-    accentClass: 'from-emerald-600/10 via-teal-600/5 to-transparent border-emerald-200/80',
+    accentClass:
+      'from-emerald-600/10 via-teal-600/5 to-transparent border-emerald-200/80',
     badgeClass: 'bg-emerald-50 text-emerald-800 border-emerald-200',
     pipeline: {
       input: 'Target audience, service offer & campaign goal',
@@ -138,7 +143,8 @@ const aiServices: AiServiceItem[] = [
     ],
     to: '/ai/knowledge-retrieval',
     spanClass: 'lg:col-span-4',
-    accentClass: 'from-amber-600/10 via-orange-600/5 to-transparent border-amber-200/80',
+    accentClass:
+      'from-amber-600/10 via-orange-600/5 to-transparent border-amber-200/80',
     badgeClass: 'bg-amber-50 text-amber-800 border-amber-200',
     pipeline: {
       input: 'Visitor or staff question about services or process',
@@ -161,7 +167,8 @@ const aiServices: AiServiceItem[] = [
     ],
     to: '/ai/readiness-guardrails',
     spanClass: 'lg:col-span-12',
-    accentClass: 'from-slate-900/5 via-indigo-950/5 to-transparent border-slate-300/90',
+    accentClass:
+      'from-slate-900/5 via-indigo-950/5 to-transparent border-slate-300/90',
     badgeClass: 'bg-slate-900 text-white border-slate-900',
     pipeline: {
       input: 'Current website, workflows, tools & business goals',
@@ -191,6 +198,12 @@ function ServiceIcon({ type }: { type: AiServiceItem['icon'] }) {
 }
 
 export default function AiHub() {
+  usePageMeta(
+    'AI Solutions & Services Hub | Suraj Negi',
+    'Explore AI services including AI Search & GEO optimization, workflow automation, custom AI web app integration, content & lead systems, smart knowledge assistants, and AI setup audits.',
+    '/ai'
+  );
+
   const [selectedId, setSelectedId] = useState<string>(aiServices[0].id);
   const activeService =
     aiServices.find((service) => service.id === selectedId) ?? aiServices[0];
@@ -430,46 +443,76 @@ export default function AiHub() {
                 <article
                   key={service.id}
                   onClick={() => setSelectedId(service.id)}
-                  className={`${service.spanClass} group cursor-pointer rounded-3xl border bg-white/95 p-6 text-slate-900 shadow-lg transition duration-200 hover:-translate-y-0.5 ${service.accentClass} ${
+                  className={`${service.spanClass} group flex cursor-pointer flex-col justify-between rounded-3xl border bg-white/95 p-6 text-slate-900 shadow-lg transition duration-200 hover:-translate-y-0.5 ${service.accentClass} ${
                     isSelected ? 'ring-2 ring-indigo-500' : ''
                   }`}
                 >
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    <span
-                      className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 font-mono text-[11px] font-semibold tracking-wider ${service.badgeClass}`}
+                  <div>
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <span
+                        className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 font-mono text-[11px] font-semibold tracking-wider ${service.badgeClass}`}
+                      >
+                        <ServiceIcon type={service.icon} />
+                        <span>{service.tag}</span>
+                      </span>
+
+                      <Link
+                        to={service.to}
+                        onClick={(e) => e.stopPropagation()}
+                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-600 transition hover:text-indigo-800"
+                      >
+                        <span>Explore</span>
+                        <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                      </Link>
+                    </div>
+
+                    <h3 className="mt-4 text-xl font-bold text-slate-900 sm:text-2xl">
+                      <Link
+                        to={service.to}
+                        onClick={(e) => e.stopPropagation()}
+                        className="transition hover:text-indigo-700"
+                      >
+                        {service.title}
+                      </Link>
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                      {service.summary}
+                    </p>
+
+                    <ul className="mt-4 space-y-2 border-t border-slate-200/80 pt-4">
+                      {service.deliverables.map((item) => (
+                        <li
+                          key={item}
+                          className="flex items-start gap-2 text-sm text-slate-700"
+                        >
+                          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-indigo-600" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="mt-5 flex items-center justify-between border-t border-slate-200/70 pt-3.5">
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setSelectedId(service.id);
+                      }}
+                      className="text-xs font-semibold text-slate-600 transition hover:text-slate-900"
                     >
-                      <ServiceIcon type={service.icon} />
-                      <span>{service.tag}</span>
-                    </span>
+                      {isSelected ? 'Previewing Above' : 'Preview Flow'}
+                    </button>
 
                     <Link
                       to={service.to}
                       onClick={(e) => e.stopPropagation()}
-                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-600 transition hover:text-indigo-800"
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-700 transition hover:text-indigo-900"
                     >
-                      <span>Explore</span>
-                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                      <span>Open Dedicated Page</span>
+                      <ArrowRight className="h-3.5 w-3.5" />
                     </Link>
                   </div>
-
-                  <h3 className="mt-4 text-xl font-bold text-slate-900 sm:text-2xl">
-                    {service.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                    {service.summary}
-                  </p>
-
-                  <ul className="mt-4 space-y-2 border-t border-slate-200/80 pt-4">
-                    {service.deliverables.map((item) => (
-                      <li
-                        key={item}
-                        className="flex items-start gap-2 text-sm text-slate-700"
-                      >
-                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-indigo-600" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
                 </article>
               );
             })}
@@ -481,14 +524,14 @@ export default function AiHub() {
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
             <div>
               <p className="font-mono text-xs uppercase tracking-wider text-cyan-300">
-                NEXT STEP • DEDICATED SERVICE PAGES
+                NEXT STEP • DEDICATED SERVICE PAGES READY
               </p>
               <h2 className="mt-2 text-2xl font-bold text-white sm:text-3xl">
-                Want to Dive Deeper Into a Specific AI Service?
+                Ready to Explore a Specific AI Service or Plan Your Setup?
               </h2>
               <p className="mt-2 max-w-2xl text-sm text-slate-300 sm:text-base">
-                Tell me which exact service names or details you want on `/ai` and which sub-page we
-                should build first.
+                Open any of the 6 dedicated AI service pages above or reach out directly to discuss
+                what fits your business best.
               </p>
             </div>
 

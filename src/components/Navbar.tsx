@@ -137,10 +137,13 @@ export default function Navbar() {
         aria-label="Primary"
         className="relative mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8"
       >
+        {/* Brand Logo + Name */}
         <Link to="/" className="group flex items-center gap-2.5">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-brand-600 to-indigo-700 font-bold text-white shadow-sm shadow-brand-600/25 transition group-hover:scale-105">
-            S
-          </span>
+          <img
+            src="/logo.png"
+            alt={profile.name}
+            className="h-9 w-auto max-w-[140px] object-contain transition group-hover:scale-105"
+          />
           <span className="text-lg font-bold tracking-tight text-slate-900 transition group-hover:text-brand-600">
             {profile.name}
           </span>
@@ -259,7 +262,7 @@ export default function Navbar() {
                           Development
                         </span>
                         <span className="block text-xs text-slate-500">
-                          Websites, Apps & Portals
+                          Websites, Apps &amp; Portals
                         </span>
                       </span>
                     </span>
@@ -301,7 +304,7 @@ export default function Navbar() {
                           Digital Marketing
                         </span>
                         <span className="block text-xs text-slate-500">
-                          SEO, Content, Leads & Growth
+                          SEO, Content, Leads &amp; Growth
                         </span>
                       </span>
                     </span>
@@ -337,7 +340,7 @@ export default function Navbar() {
                       </span>
                     </div>
                     <p className="mt-1 px-1 text-xs text-slate-500">
-                      Explore builds & capabilities by stack
+                      Explore builds &amp; capabilities by stack
                     </p>
 
                     <div className="mt-3.5 flex flex-wrap gap-1.5">
@@ -363,7 +366,7 @@ export default function Navbar() {
                         onClick={() => setMegaOpen(false)}
                         className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-600 hover:text-brand-700"
                       >
-                        All Technologies & Tools <ArrowRight className="h-3.5 w-3.5" />
+                        All Technologies &amp; Tools <ArrowRight className="h-3.5 w-3.5" />
                       </Link>
                     </div>
                   </div>

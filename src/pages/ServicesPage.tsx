@@ -11,6 +11,11 @@ import {
   Wrench,
   FileText,
   Share2,
+  Sparkles,
+  Workflow,
+  Cpu,
+  Database,
+  ShieldCheck,
   ArrowRight,
   CheckCircle2,
 } from 'lucide-react';
@@ -98,6 +103,57 @@ const marketingServices = [
     href: '/services/digital-marketing/social-media-marketing',
     description:
       'Use relevant social platforms to communicate with your audience, share useful content and support brand awareness and engagement.',
+  },
+];
+
+const aiServices = [
+  {
+    icon: Search,
+    tag: 'AI Search & GEO',
+    title: 'AI Search & GEO Optimization',
+    href: '/ai/search-aio-geo',
+    description:
+      'Structure your website content, FAQs, and schema markup so AI search engines and answer experiences surface and cite your business accurately.',
+  },
+  {
+    icon: Workflow,
+    tag: 'Automation',
+    title: 'AI Workflows & Task Automation',
+    href: '/ai/workflow-automation',
+    description:
+      'Automate routine lead sorting, inquiry replies, follow-ups, and team updates with clear human approval checkpoints before external actions run.',
+  },
+  {
+    icon: Cpu,
+    tag: 'Web & App AI',
+    title: 'Custom AI Website & App Integration',
+    href: '/ai/custom-ai-integration',
+    description:
+      'Add smart search, guided inquiry helpers, and AI-powered tools directly into React, Next.js, Node.js, or custom web applications.',
+  },
+  {
+    icon: Sparkles,
+    tag: 'Content & Leads',
+    title: 'AI Content & Lead Systems',
+    href: '/ai/content-growth-systems',
+    description:
+      'Create structured content briefs, service page drafts, campaign angles, and lead qualification flows while keeping brand voice consistent.',
+  },
+  {
+    icon: Database,
+    tag: 'Knowledge & Help',
+    title: 'Smart Knowledge & Help Assistants',
+    href: '/ai/knowledge-retrieval',
+    description:
+      'Connect approved guides, FAQs, and service documentation so visitors and teams get accurate answers grounded in your business sources.',
+  },
+  {
+    icon: ShieldCheck,
+    tag: 'Audit & Roadmap',
+    title: 'AI Setup Audit & Practical Roadmap',
+    href: '/ai/readiness-guardrails',
+    description:
+      'Review current workflows and tools to build a practical, controlled AI adoption plan focused on measurable business outcomes.',
   },
 ];
 
@@ -223,7 +279,7 @@ const faqs = [
   {
     question: 'What services does Suraj Negi provide?',
     answer:
-      'The main service areas are web development and digital marketing. Web development includes business websites, custom websites, WordPress, e-commerce, web applications, portals and dashboards. Digital marketing includes SEO, local SEO, technical SEO, content marketing and social media marketing.',
+      'The main service areas are web development, digital marketing, and practical AI solutions. Web development includes business websites, custom websites, WordPress, e-commerce, web applications, portals and dashboards. Digital marketing includes SEO, local SEO, technical SEO, content marketing and social media marketing. AI services cover AI Search & GEO optimization, workflow automation, and custom AI web integrations.',
   },
   {
     question: 'Do you provide both website development and digital marketing?',
@@ -264,8 +320,8 @@ const faqs = [
 
 export default function ServicesPage() {
   usePageMeta(
-    'Web Development & Digital Marketing Services | Suraj Negi',
-    'Explore web development, WordPress, custom web apps, technical SEO, and digital marketing services by Suraj Negi for growing businesses.',
+    'Web Development, Digital Marketing & AI Services | Suraj Negi',
+    'Explore web development, WordPress, custom web apps, technical SEO, digital marketing, and AI services by Suraj Negi for growing businesses.',
     '/services'
   );
 
@@ -273,8 +329,8 @@ export default function ServicesPage() {
     <>
       <PageHero
         eyebrow="Services"
-        title="Web Development & Digital Marketing Services"
-        subtitle="Build a stronger online presence with websites designed around your business and digital marketing strategies focused on reaching the right audience."
+        title="Web Development, Digital Marketing & AI Services"
+        subtitle="Build a stronger online presence with websites designed around your business, digital marketing strategies focused on reaching the right audience, and practical AI capabilities."
       >
         <Link
           to="/contact"
@@ -294,6 +350,12 @@ export default function ServicesPage() {
         >
           Digital Marketing Hub
         </Link>
+        <Link
+          to="/ai"
+          className="inline-flex items-center gap-2 rounded-full border border-indigo-300 bg-indigo-50/70 px-6 py-3 font-semibold text-indigo-700 shadow-sm transition hover:border-indigo-400 hover:bg-indigo-100/80"
+        >
+          AI Solutions Hub
+        </Link>
       </PageHero>
 
       <section className="bg-white py-20 sm:py-28">
@@ -311,9 +373,9 @@ export default function ServicesPage() {
               online.
             </p>
             <p>
-              My services focus on two connected areas: web development and digital marketing. Web development creates
-              the platform your audience interacts with. Digital marketing helps people discover your business and
-              understand what it offers.
+              My services bring together web development, digital marketing, and practical AI solutions. Web
+              development creates the platform your audience interacts with, digital marketing helps people discover
+              your business, and AI streamlines search visibility and workflows.
             </p>
             <p>
               Whether you are starting from scratch or improving an existing digital presence, the first step is to
@@ -416,6 +478,96 @@ export default function ServicesPage() {
               className="inline-flex items-center gap-2 rounded-full bg-brand-600 px-7 py-3.5 font-semibold text-white shadow-lg shadow-brand-600/25 transition hover:-translate-y-0.5 hover:bg-brand-700"
             >
               Discuss Your Digital Marketing Goals <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* AI Solutions & Services Section */}
+      <section
+        id="ai-solutions"
+        className="relative overflow-hidden bg-slate-950 py-20 text-slate-100 sm:py-28"
+      >
+        <img
+          src="/ai-logo.png"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-14 top-12 h-64 w-64 rounded-full object-cover opacity-[0.07]"
+        />
+        <img
+          src="/ai-logo.png"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute -left-14 bottom-12 h-52 w-52 rounded-full object-cover opacity-[0.06]"
+        />
+
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div className="max-w-3xl">
+              <span className="inline-flex items-center gap-2 rounded-full border border-indigo-400/30 bg-indigo-500/15 px-3.5 py-1 font-mono text-xs font-bold uppercase tracking-widest text-indigo-300">
+                <Sparkles className="h-3.5 w-3.5" />
+                AI Solutions &amp; Automation
+              </span>
+              <h2 className="mt-4 text-3xl font-bold text-white sm:text-4xl">
+                AI Services for Search Visibility, Workflows &amp; Web Apps
+              </h2>
+              <p className="mt-5 text-lg leading-relaxed text-slate-300">
+                Practical AI capabilities designed to work alongside your website and marketing—helping your
+                brand get surfaced in AI answers, streamline repetitive tasks, and deliver smarter user
+                experiences.
+              </p>
+            </div>
+
+            <Link
+              to="/ai"
+              className="inline-flex shrink-0 items-center gap-2 rounded-full bg-indigo-500 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-indigo-500/25 transition hover:-translate-y-0.5 hover:bg-indigo-400"
+            >
+              Explore AI Hub <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+
+          <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {aiServices.map((s) => (
+              <Link
+                key={s.title}
+                to={s.href}
+                className="group flex h-full flex-col justify-between rounded-2xl border border-white/10 bg-slate-900/85 p-8 backdrop-blur-sm transition hover:-translate-y-1 hover:border-indigo-400/50 hover:bg-slate-900"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="flex h-12 w-12 items-center justify-center rounded-xl border border-indigo-400/30 bg-indigo-500/15 text-indigo-300 transition group-hover:bg-indigo-500 group-hover:text-white">
+                      <s.icon className="h-6 w-6" />
+                    </span>
+                    <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-indigo-200">
+                      {s.tag}
+                    </span>
+                  </div>
+
+                  <h3 className="mt-5 text-xl font-bold text-white group-hover:text-indigo-200">
+                    {s.title}
+                  </h3>
+                  <p className="mt-3 leading-relaxed text-slate-300">{s.description}</p>
+                </div>
+
+                <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-300 transition group-hover:text-indigo-200">
+                  Explore AI Service <ArrowRight className="h-4 w-4" />
+                </span>
+              </Link>
+            ))}
+          </div>
+
+          <div className="mt-12 flex flex-wrap items-center justify-center gap-4">
+            <Link
+              to="/ai"
+              className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3.5 font-semibold text-slate-950 shadow-sm transition hover:bg-indigo-100"
+            >
+              Open Interactive AI Hub <ArrowRight className="h-4 w-4" />
+            </Link>
+            <Link
+              to="/contact"
+              className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-7 py-3.5 font-semibold text-white transition hover:bg-white/10"
+            >
+              Discuss an AI Project <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
         </div>
