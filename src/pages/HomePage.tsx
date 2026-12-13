@@ -77,7 +77,7 @@ const homeIndustryCards = [
 
 export default function HomePage() {
   usePageMeta(
-    'Suraj Negi | Web Developer & Digital Marketing Strategist',
+    'Web Developer & Digital Marketing Strategist | Suraj Negi',
     'Web development, SEO, performance marketing, and lead generation solutions for growing businesses by Suraj Negi.',
     '/'
   );
