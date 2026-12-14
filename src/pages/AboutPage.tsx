@@ -1,9 +1,11 @@
 import { Link } from 'react-router-dom';
-import { CheckCircle2, ArrowRight } from 'lucide-react';
+import { CheckCircle2, ArrowRight, ExternalLink } from 'lucide-react';
 import PageHero from '@/components/PageHero';
 import FaqList from '@/components/FaqList';
 import { usePageMeta } from '@/lib/usePageMeta';
 import { aboutImage, profile } from '@/lib/data';
+
+const LINKEDIN_URL = 'https://www.linkedin.com/in/suraj-negi-digital-marketer/';
 
 const webDevPoints = [
   'Business and corporate website development',
@@ -21,7 +23,15 @@ const marketingPoints = [
   'Social media marketing',
 ];
 
-const techStack = ['PHP', 'Laravel', 'React', 'Next.js', 'WordPress', 'Node.js', 'MySQL'];
+const techStack = [
+  { name: 'PHP', to: '/technologies/php' },
+  { name: 'Laravel', to: '/technologies/laravel' },
+  { name: 'React', to: '/technologies/react' },
+  { name: 'Next.js', to: '/technologies/nextjs' },
+  { name: 'WordPress', to: '/technologies/wordpress' },
+  { name: 'Node.js', to: '/technologies/nodejs' },
+  { name: 'MySQL', to: '/technologies/mysql' },
+];
 
 const approach = [
   {
@@ -116,6 +126,15 @@ export default function AboutPage() {
           Explore My Services <ArrowRight className="h-4 w-4" />
         </Link>
         <Link
+          to="/linkedin-suraj-negi"
+          className="inline-flex items-center gap-2 rounded-full border border-[#0A66C2]/30 bg-[#EBF4FD] px-6 py-3 font-semibold text-[#0A66C2] shadow-xs transition hover:border-[#0A66C2] hover:bg-[#dcebfb]"
+        >
+          <span className="inline-flex h-5 w-5 items-center justify-center rounded bg-[#0A66C2] text-[11px] font-bold text-white">
+            in
+          </span>
+          LinkedIn Hub
+        </Link>
+        <Link
           to="/contact"
           className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-6 py-3 font-semibold text-slate-800 shadow-sm transition hover:border-brand-300 hover:bg-brand-50/50 hover:text-brand-700"
         >
@@ -153,6 +172,39 @@ export default function AboutPage() {
                   My focus is to understand the objective first, choose a suitable approach and deliver work that is
                   useful, clear and maintainable.
                 </p>
+              </div>
+
+              {/* LinkedIn Hub & Direct Profile Strip */}
+              <div className="mt-8 rounded-2xl border border-[#CFE4FA] bg-[#F8FBFF] p-5">
+                <div className="flex items-center gap-2.5">
+                  <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded bg-[#0A66C2] text-xs font-bold text-white">
+                    in
+                  </span>
+                  <h3 className="text-sm font-bold text-slate-900">
+                    Connect & Explore Professional Updates on LinkedIn
+                  </h3>
+                </div>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                  View my experience timeline, featured SEO/GEO & web architecture insights, or connect directly on LinkedIn.
+                </p>
+                <div className="mt-4 flex flex-wrap items-center gap-3">
+                  <Link
+                    to="/linkedin-suraj-negi"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-[#0A66C2] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#004182]"
+                  >
+                    <span>Open LinkedIn Profile Hub</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                  <a
+                    href={LINKEDIN_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[#0A66C2]/40 bg-white px-4 py-2 text-xs font-semibold text-[#0A66C2] transition hover:border-[#0A66C2] hover:bg-[#EBF4FD]"
+                  >
+                    <span>Connect on LinkedIn</span>
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                </div>
               </div>
             </div>
             <div className="order-1 lg:order-2">
@@ -226,19 +278,22 @@ export default function AboutPage() {
           <span className="inline-flex items-center rounded-full bg-white px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-brand-600 shadow-sm ring-1 ring-brand-200/70">
             Technologies
           </span>
-          <h2 className="mt-4 text-3xl font-bold text-slate-900 sm:text-4xl">Tools and Technologies I Work With</h2>
+          <h2 className="mt-4 text-3xl font-bold text-slate-900 sm:text-4xl">
+            Tools and Technologies I Work With
+          </h2>
           <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-slate-600">
             Different projects require different tools. My technology stack includes programming languages, frameworks,
             content management systems and databases used to create and manage modern websites and web solutions.
           </p>
           <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
             {techStack.map((tech) => (
-              <span
-                key={tech}
-                className="rounded-full border border-slate-200/90 bg-white px-5 py-2.5 text-sm font-semibold text-slate-800 shadow-sm transition hover:-translate-y-0.5 hover:border-brand-300 hover:text-brand-600 hover:shadow"
+              <Link
+                key={tech.to}
+                to={tech.to}
+                className="rounded-full border border-slate-200/90 bg-white px-5 py-2.5 text-sm font-semibold text-slate-800 shadow-sm transition hover:-translate-y-0.5 hover:border-brand-300 hover:bg-brand-50/40 hover:text-brand-600 hover:shadow"
               >
-                {tech}
-              </span>
+                {tech.name}
+              </Link>
             ))}
           </div>
         </div>
@@ -372,40 +427,40 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Vibrant Indigo Gradient Bottom CTA instead of Dark Black */}
+      {/* Bottom CTA */}
       <section className="border-t border-slate-200/80 bg-slate-100/80 py-20 sm:py-24">
-      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-        <div className="rounded-3xl border border-slate-200/90 bg-white px-6 py-12 text-center shadow-xs sm:px-12 sm:py-14">
-          <span className="inline-flex items-center rounded-full border border-slate-200 bg-slate-50 px-3.5 py-1 text-xs font-semibold uppercase tracking-widest text-emerald-700">
-            Start a Project
-          </span>
-          <h2 className="mt-4 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
-            Let’s Build Something Useful
-          </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
-            If you are planning a new website, improving an existing platform or looking for a clearer digital
-            marketing direction, share your goals and requirements. We can discuss the right next step for your
-            project.
-          </p>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-            <Link
-              to="/contact"
-              className="inline-flex items-center gap-2 rounded-full bg-slate-900 px-6 py-3 text-sm font-semibold text-white transition hover:bg-slate-800"
-            >
-              Discuss Your Project <ArrowRight className="h-4 w-4" />
-            </Link>
-            <a
-              href={profile.whatsapp}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-slate-50 px-6 py-3 text-sm font-semibold text-slate-700 transition hover:border-slate-400 hover:bg-slate-100"
-            >
-              Contact Me
-            </a>
+        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+          <div className="rounded-3xl border border-slate-200/90 bg-white px-6 py-12 text-center shadow-xs sm:px-12 sm:py-14">
+            <span className="inline-flex items-center rounded-full border border-slate-200 bg-slate-50 px-3.5 py-1 text-xs font-semibold uppercase tracking-widest text-emerald-700">
+              Start a Project
+            </span>
+            <h2 className="mt-4 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+              Let’s Build Something Useful
+            </h2>
+            <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
+              If you are planning a new website, improving an existing platform or looking for a clearer digital
+              marketing direction, share your goals and requirements. We can discuss the right next step for your
+              project.
+            </p>
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+              <Link
+                to="/contact"
+                className="inline-flex items-center gap-2 rounded-full bg-slate-900 px-6 py-3 text-sm font-semibold text-white transition hover:bg-slate-800"
+              >
+                Discuss Your Project <ArrowRight className="h-4 w-4" />
+              </Link>
+              <a
+                href={profile.whatsapp}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-slate-50 px-6 py-3 text-sm font-semibold text-slate-700 transition hover:border-slate-400 hover:bg-slate-100"
+              >
+                Contact Me
+              </a>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
     </>
   );
 }

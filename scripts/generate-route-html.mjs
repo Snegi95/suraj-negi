@@ -12,6 +12,13 @@ const ROUTES = [
       'Get to know Suraj Negi, a web development and digital marketing professional focused on building practical digital solutions, responsive websites and stronger online visibility.',
   },
   {
+    routePath: '/linkedin-suraj-negi',
+    outFile: 'linkedin-suraj-negi/index.html',
+    title: 'Suraj Negi LinkedIn Hub | Web Development, SEO, GEO & Digital Growth',
+    description:
+      'Explore Suraj Negi’s LinkedIn profile hub—experience, services across web development, SEO, and AI/GEO optimization, decision guides, and direct connection links.',
+  },
+  {
     routePath: '/how-we-work',
     outFile: 'how-we-work/index.html',
     title: 'How We Work | Suraj Negi',

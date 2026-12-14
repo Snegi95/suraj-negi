@@ -15,6 +15,7 @@ import SeoVsGeoPage from '@/pages/compare/SeoVsGeoPage';
 import CustomWebVsWordPressPage from '@/pages/compare/CustomWebVsWordPressPage';
 import HomePage from '@/pages/HomePage';
 import AboutPage from '@/pages/AboutPage';
+import LinkedInPage from '@/pages/LinkedInPage';
 import ServicesPage from '@/pages/ServicesPage';
 import IndustriesPage from '@/pages/IndustriesPage';
 import IndustryDetailPage from '@/pages/IndustryDetailPage';
@@ -72,6 +73,8 @@ function App() {
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/about" element={<AboutPage />} />
+            <Route path="/linkedin-suraj-negi" element={<LinkedInPage />} />
+            <Route path="/linkedin" element={<Navigate to="/linkedin-suraj-negi" replace />} />
             <Route path="/how-we-work" element={<HowWeWorkPage />} />
             <Route path="/compare/seo-vs-geo" element={<SeoVsGeoPage />} />
             <Route path="/compare/custom-web-vs-wordpress" element={<CustomWebVsWordPressPage />} />

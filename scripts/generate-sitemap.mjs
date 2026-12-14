@@ -140,6 +140,7 @@ async function generateSitemaps() {
   const pageUrls = [
     { loc: `${SITE_URL}/`, lastmod: nowIso, changefreq: 'weekly', priority: '1.0' },
     { loc: `${SITE_URL}/about`, lastmod: nowIso, changefreq: 'monthly', priority: '0.8' },
+    { loc: `${SITE_URL}/linkedin-suraj-negi`, lastmod: nowIso, changefreq: 'monthly', priority: '0.8' },
     { loc: `${SITE_URL}/how-we-work`, lastmod: nowIso, changefreq: 'monthly', priority: '0.8' },
     { loc: `${SITE_URL}/blog`, lastmod: nowIso, changefreq: 'daily', priority: '0.9' },
     { loc: `${SITE_URL}/contact`, lastmod: nowIso, changefreq: 'monthly', priority: '0.8' },

@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom';
-import { Mail, Phone, MapPin, ArrowUpRight } from 'lucide-react';
+import { Mail, Phone, MapPin, ArrowUpRight, ExternalLink } from 'lucide-react';
 import { profile } from '@/lib/data';
+
+const LINKEDIN_URL = 'https://www.linkedin.com/in/suraj-negi-digital-marketer/';
 
 const serviceLinks = [
   { label: 'SEO & Content', to: '/services/digital-marketing/seo' },
@@ -14,6 +16,7 @@ const serviceLinks = [
 const quickLinks = [
   { label: 'Home', to: '/' },
   { label: 'About Me', to: '/about' },
+  { label: 'LinkedIn Hub', to: '/linkedin-suraj-negi' },
   { label: 'How We Work', to: '/how-we-work' },
   { label: 'Services', to: '/services' },
   { label: 'AI Solutions', to: '/ai' },
@@ -82,6 +85,18 @@ export default function Footer() {
               <p className="flex items-center gap-3 text-slate-400">
                 <MapPin className="h-4 w-4 text-emerald-400" /> {profile.location}
               </p>
+              <a
+                href={LINKEDIN_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 pt-1 text-sky-400 transition hover:text-sky-300"
+              >
+                <span className="inline-flex h-4 w-4 items-center justify-center rounded-xs bg-[#0A66C2] text-[10px] font-bold text-white">
+                  in
+                </span>
+                <span>LinkedIn Profile</span>
+                <ExternalLink className="h-3.5 w-3.5" />
+              </a>
             </div>
           </div>
 

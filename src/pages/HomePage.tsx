@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, ExternalLink } from 'lucide-react';
 import Hero from '@/components/Hero';
 import Services from '@/components/Services';
 import Expertise from '@/components/Expertise';
@@ -11,6 +11,8 @@ import Testimonials from '@/components/Testimonials';
 import Faq from '@/components/Faq';
 import Contact from '@/components/Contact';
 import { usePageMeta } from '@/lib/usePageMeta';
+
+const LINKEDIN_URL = 'https://www.linkedin.com/in/suraj-negi-digital-marketer/';
 
 const homeIndustryCards = [
   {
@@ -147,6 +149,49 @@ export default function HomePage() {
 
       <Expertise />
       <About />
+
+      {/* LinkedIn Profile Hub & Social Proof Strip */}
+      <section className="border-y border-[#CFE4FA] bg-[#F4F8FD] py-10 sm:py-12">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col justify-between gap-6 rounded-2xl border border-[#DCE8F8] bg-white p-6 shadow-2xs sm:p-8 lg:flex-row lg:items-center">
+            <div className="max-w-2xl">
+              <div className="inline-flex items-center gap-2 rounded-full bg-[#EBF4FD] px-3 py-1 text-xs font-bold text-[#0A66C2]">
+                <span className="inline-flex h-4 w-4 items-center justify-center rounded-xs bg-[#0A66C2] text-[10px] font-bold text-white">
+                  in
+                </span>
+                <span>LinkedIn Profile & Insights Hub</span>
+              </div>
+              <h2 className="mt-3 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+                Connect & Follow Practical Web, SEO & GEO Notes on LinkedIn
+              </h2>
+              <p className="mt-2 text-sm leading-6 text-slate-600 sm:text-base">
+                Explore my experience timeline, featured breakdowns on search & web architecture, or connect with me
+                directly on LinkedIn before starting a project.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3">
+              <Link
+                to="/linkedin-suraj-negi"
+                className="inline-flex items-center gap-2 rounded-full bg-[#0A66C2] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#004182]"
+              >
+                <span>Open LinkedIn Hub</span>
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+              <a
+                href={LINKEDIN_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#0A66C2]/40 bg-white px-5 py-2.5 text-sm font-semibold text-[#0A66C2] transition hover:border-[#0A66C2] hover:bg-[#EBF4FD]"
+              >
+                <span>Connect on LinkedIn</span>
+                <ExternalLink className="h-4 w-4" />
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <Portfolio />
       <Process />
       <Pricing />
