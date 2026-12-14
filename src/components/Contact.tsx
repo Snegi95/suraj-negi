@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Send, CheckCircle2, AlertCircle, Loader2, Phone, Mail, MessageCircle } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import { profile } from '@/lib/data';
@@ -39,13 +39,36 @@ type Status = 'idle' | 'sending' | 'success' | 'error';
 interface ContactProps {
   serviceOptions?: string[];
   showLeftInfo?: boolean;
+  initialLocation?: string;
+  initialService?: string;
 }
 
 export default function Contact({
   serviceOptions = defaultServiceOptions,
   showLeftInfo = true,
+  initialLocation = '',
+  initialService = '',
 }: ContactProps) {
-  const options = serviceOptions.length > 0 ? serviceOptions : defaultServiceOptions;
+  const options = useMemo(() => {
+    const base = serviceOptions.length > 0 ? serviceOptions : defaultServiceOptions;
+    const trimmedInitialService = initialService.trim();
+    if (!trimmedInitialService) return base;
+
+    const alreadyPresent = base.some(
+      (item) => item.toLowerCase() === trimmedInitialService.toLowerCase()
+    );
+    return alreadyPresent ? base : [trimmedInitialService, ...base];
+  }, [serviceOptions, initialService]);
+
+  const resolvedInitialService = useMemo(() => {
+    const trimmedInitialService = initialService.trim();
+    if (!trimmedInitialService) return options[0];
+
+    const matched = options.find(
+      (item) => item.toLowerCase() === trimmedInitialService.toLowerCase()
+    );
+    return matched ?? options[0];
+  }, [options, initialService]);
 
   const [status, setStatus] = useState<Status>('idle');
   const [errorMsg, setErrorMsg] = useState(
@@ -54,20 +77,34 @@ export default function Contact({
   const [captchaToken, setCaptchaToken] = useState<string | null>(null);
   const captchaContainerRef = useRef<HTMLDivElement | null>(null);
   const widgetIdRef = useRef<number | null>(null);
+  const appliedContextKeyRef = useRef<string>('');
 
   const [form, setForm] = useState({
     name: '',
     email: '',
     phone: '',
-    service: options[0],
+    location: initialLocation,
+    service: resolvedInitialService,
     message: '',
   });
 
   useEffect(() => {
-    if (!options.includes(form.service)) {
+    const trimmedLocation = initialLocation.trim();
+    const trimmedService = initialService.trim();
+    const contextKey = `${trimmedLocation}::${trimmedService}`;
+
+    if (appliedContextKeyRef.current !== contextKey) {
+      appliedContextKeyRef.current = contextKey;
+
+      setForm((f) => ({
+        ...f,
+        location: trimmedLocation || f.location,
+        service: trimmedService ? resolvedInitialService : options.includes(f.service) ? f.service : options[0],
+      }));
+    } else if (!options.includes(form.service)) {
       setForm((f) => ({ ...f, service: options[0] }));
     }
-  }, [options, form.service]);
+  }, [initialLocation, initialService, resolvedInitialService, options, form.service]);
 
   const update = (key: keyof typeof form, value: string) =>
     setForm((f) => ({ ...f, [key]: value }));
@@ -142,12 +179,17 @@ export default function Contact({
     setErrorMsg('Something went wrong. Please try again or reach me directly on WhatsApp.');
     setStatus('sending');
 
+    const trimmedLocation = form.location.trim();
+    const formattedMessage = trimmedLocation
+      ? `Location: ${trimmedLocation}\n\n${form.message.trim()}`
+      : form.message.trim();
+
     const payload = {
       name: form.name.trim().slice(0, 120),
       email: form.email.trim().slice(0, 200),
       phone: form.phone.trim().slice(0, 30) || null,
       service: form.service,
-      message: form.message.trim().slice(0, 2000),
+      message: formattedMessage.slice(0, 2000),
     };
 
     // 1. Save to Supabase
@@ -170,12 +212,15 @@ export default function Contact({
         },
         body: JSON.stringify({
           access_key: WEB3FORMS_ACCESS_KEY,
-          subject: `New Project Inquiry: ${payload.service} - ${payload.name}`,
+          subject: trimmedLocation
+            ? `New Project Inquiry: ${payload.service} (${trimmedLocation}) - ${payload.name}`
+            : `New Project Inquiry: ${payload.service} - ${payload.name}`,
           from_name: 'Suraj Negi Portfolio',
           replyto: payload.email,
           name: payload.name,
           email: payload.email,
           phone: payload.phone ?? 'Not provided',
+          location: trimmedLocation || 'Not specified',
           service: payload.service,
           message: payload.message,
           'g-recaptcha-response': captchaToken,
@@ -203,6 +248,7 @@ export default function Contact({
               name: payload.name,
               email: payload.email,
               phone: payload.phone ?? 'Not provided',
+              location: trimmedLocation || 'Not specified',
               service: payload.service,
               message: payload.message,
             },
@@ -224,7 +270,14 @@ export default function Contact({
     widgetIdRef.current = null;
     setCaptchaToken(null);
     setStatus('success');
-    setForm({ name: '', email: '', phone: '', service: options[0], message: '' });
+    setForm({
+      name: '',
+      email: '',
+      phone: '',
+      location: '',
+      service: options[0],
+      message: '',
+    });
   };
 
   return (
@@ -367,20 +420,37 @@ export default function Contact({
                   </div>
                 </div>
 
-                <div>
-                  <label htmlFor="email" className="mb-1.5 block text-sm font-medium text-slate-700">
-                    Email *
-                  </label>
-                  <input
-                    id="email"
-                    type="email"
-                    required
-                    maxLength={200}
-                    value={form.email}
-                    onChange={(e) => update('email', e.target.value)}
-                    placeholder="you@company.com"
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-slate-900 outline-none transition focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-200"
-                  />
+                <div className="grid gap-5 sm:grid-cols-2">
+                  <div>
+                    <label htmlFor="email" className="mb-1.5 block text-sm font-medium text-slate-700">
+                      Email *
+                    </label>
+                    <input
+                      id="email"
+                      type="email"
+                      required
+                      maxLength={200}
+                      value={form.email}
+                      onChange={(e) => update('email', e.target.value)}
+                      placeholder="you@company.com"
+                      className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-slate-900 outline-none transition focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-200"
+                    />
+                  </div>
+
+                  <div>
+                    <label htmlFor="location" className="mb-1.5 block text-sm font-medium text-slate-700">
+                      Target location
+                    </label>
+                    <input
+                      id="location"
+                      type="text"
+                      maxLength={120}
+                      value={form.location}
+                      onChange={(e) => update('location', e.target.value)}
+                      placeholder="e.g. Delhi NCR, Mumbai, Remote"
+                      className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-slate-900 outline-none transition focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-200"
+                    />
+                  </div>
                 </div>
 
                 <div>

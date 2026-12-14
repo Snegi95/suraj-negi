@@ -1,6 +1,8 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import * as prismic from '@prismicio/client';
+import { LOCATIONS } from '../src/location/data/locations.ts';
+import { LOCATION_SERVICES } from '../src/location/data/services.ts';
 
 const SITE_URL = (process.env.VITE_SITE_URL || 'https://suraj-negi.vercel.app').replace(/\/+$/, '');
 const REPO_NAME = process.env.VITE_PRISMIC_REPO || 'suraj-negi-blog';
@@ -197,6 +199,18 @@ async function generateSitemaps() {
     priority: '0.8',
   }));
 
+  const locationUrls = [
+    { loc: `${SITE_URL}/locations`, lastmod: nowIso, changefreq: 'weekly', priority: '0.85' },
+    ...LOCATIONS.flatMap((location) =>
+      LOCATION_SERVICES.map((service) => ({
+        loc: `${SITE_URL}/locations/${location.slug}/${service.slug}`,
+        lastmod: nowIso,
+        changefreq: 'weekly',
+        priority: '0.8',
+      }))
+    ),
+  ];
+
   const blogUrls = posts
     .filter((post) => Boolean(post.uid))
     .map((post) => ({
@@ -256,6 +270,12 @@ async function generateSitemaps() {
   );
 
   await fs.writeFile(
+    path.join(distDir, 'sitemap-location.xml'),
+    buildUrlSetXml(locationUrls),
+    'utf8'
+  );
+
+  await fs.writeFile(
     path.join(distDir, 'sitemap-blog.xml'),
     buildUrlSetXml(blogUrls),
     'utf8'
@@ -269,6 +289,7 @@ async function generateSitemaps() {
     { loc: `${SITE_URL}/sitemap-industries.xml`, lastmod: nowIso },
     { loc: `${SITE_URL}/sitemap-ai.xml`, lastmod: nowIso },
     { loc: `${SITE_URL}/sitemap-compare.xml`, lastmod: nowIso },
+    { loc: `${SITE_URL}/sitemap-location.xml`, lastmod: nowIso },
     { loc: `${SITE_URL}/sitemap-blog.xml`, lastmod: latestBlogMod },
   ]);
 
@@ -279,7 +300,7 @@ async function generateSitemaps() {
   );
 
   console.log(
-    `Updated dist/sitemap_index.xml, dist/sitemap-pages.xml (${pageUrls.length}), dist/sitemap-services.xml (${serviceUrls.length}), dist/sitemap-technologies.xml (${technologyUrls.length}), dist/sitemap-tools.xml (${toolUrls.length}), dist/sitemap-industries.xml (${industryUrls.length}), dist/sitemap-ai.xml (${aiUrls.length}), dist/sitemap-compare.xml (${compareUrls.length}) & dist/sitemap-blog.xml (${blogUrls.length} blog posts).`
+    `Updated dist/sitemap_index.xml, dist/sitemap-pages.xml (${pageUrls.length}), dist/sitemap-services.xml (${serviceUrls.length}), dist/sitemap-technologies.xml (${technologyUrls.length}), dist/sitemap-tools.xml (${toolUrls.length}), dist/sitemap-industries.xml (${industryUrls.length}), dist/sitemap-ai.xml (${aiUrls.length}), dist/sitemap-compare.xml (${compareUrls.length}), dist/sitemap-location.xml (${locationUrls.length}) & dist/sitemap-blog.xml (${blogUrls.length} blog posts).`
   );
 }
 

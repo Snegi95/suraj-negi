@@ -38,6 +38,8 @@ import SocialMediaMarketingPage from '@/pages/SocialMediaMarketingPage';
 import LeadGenerationPage from '@/pages/LeadGenerationPage';
 import PerformanceMarketingPage from '@/pages/PerformanceMarketingPage';
 import BrandingStrategyPage from '@/pages/BrandingStrategyPage';
+import LocationsHubPage from '@/location/LocationsHubPage';
+import LocationServiceLandingPage from '@/location/LocationServiceLandingPage';
 import ContactPage from '@/pages/ContactPage';
 import BlogList from '@/pages/BlogList';
 import BlogPost from '@/pages/BlogPost';
@@ -154,6 +156,14 @@ function App() {
             <Route path="/technologies/:slug" element={<TechnologyDetailPage />} />
             <Route path="/tools" element={<Navigate to="/technologies" replace />} />
             <Route path="/tools/:slug" element={<MarketingToolDetailPage />} />
+
+            {/* Locations Hub & Location + Service Landing Routes */}
+            <Route path="/locations" element={<LocationsHubPage />} />
+            <Route path="/locations/:locationSlug" element={<LocationServiceLandingPage />} />
+            <Route
+              path="/locations/:locationSlug/:serviceSlug"
+              element={<LocationServiceLandingPage />}
+            />
 
             {/* Legacy Flat Service URL Redirects */}
             <Route

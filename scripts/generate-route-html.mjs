@@ -1,9 +1,11 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { LOCATIONS } from '../src/location/data/locations.ts';
+import { LOCATION_SERVICES } from '../src/location/data/services.ts';
 
 const SITE_URL = (process.env.VITE_SITE_URL || 'https://suraj-negi.vercel.app').replace(/\/+$/, '');
 
-const ROUTES = [
+const STATIC_ROUTES = [
   {
     routePath: '/about',
     outFile: 'about/index.html',
@@ -348,6 +350,13 @@ const ROUTES = [
       'Credible websites, clear service breakdowns, local SEO, and inquiry generation for consultants, agencies, and local service providers.',
   },
   {
+    routePath: '/locations',
+    outFile: 'locations/index.html',
+    title: 'Locations & Services Hub | Suraj Negi',
+    description:
+      'Explore web development, SEO, GEO, and lead generation landing pages across locations or contact us to discuss your project.',
+  },
+  {
     routePath: '/contact',
     outFile: 'contact/index.html',
     title: 'Contact Suraj Negi | Web Development & Digital Marketing',
@@ -355,6 +364,17 @@ const ROUTES = [
       'Get in touch with Suraj Negi for website development, custom web apps, SEO, and digital marketing projects.',
   },
 ];
+
+const LOCATION_SERVICE_ROUTES = LOCATIONS.flatMap((location) =>
+  LOCATION_SERVICES.map((service) => ({
+    routePath: `/locations/${location.slug}/${service.slug}`,
+    outFile: `locations/${location.slug}/${service.slug}/index.html`,
+    title: `${service.name} ${location.headlineSuffix} | Suraj Negi`,
+    description: `${service.tagline} ${location.summary}`,
+  }))
+);
+
+const ROUTES = [...STATIC_ROUTES, ...LOCATION_SERVICE_ROUTES];
 
 function escapeAttr(value) {
   return String(value)
