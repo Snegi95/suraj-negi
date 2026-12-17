@@ -6,6 +6,8 @@ import { ArrowLeft, Calendar, User, MessageCircle } from 'lucide-react';
 import { client } from '@/lib/prismic';
 import { profile } from '@/lib/data';
 import { usePageMeta } from '@/lib/usePageMeta';
+import JsonLd from '@/components/JsonLd';
+import { buildBlogPostGraph } from '@/lib/schema/builders';
 
 function getPlainText(field: unknown): string {
   if (typeof field === 'string') return field;
@@ -182,9 +184,32 @@ export default function BlogPost() {
   const excerptText = getPlainText(post.data.excerpt);
   const displayDate = formatDate(post.data.published_date || post.first_publication_date);
   const articleBody = getArticleRichText(post.data as Record<string, unknown>);
+  const coverImageUrl =
+    typeof post.data.cover_image?.url === 'string' ? post.data.cover_image.url : undefined;
+  const publishedIso =
+    typeof post.data.published_date === 'string' && post.data.published_date
+      ? post.data.published_date
+      : post.first_publication_date || undefined;
+  const modifiedIso = post.last_publication_date || publishedIso;
+
+  const blogSchemaGraph = buildBlogPostGraph({
+    title: titleText,
+    description: metaDescription,
+    path: canonicalPath,
+    datePublished: publishedIso,
+    dateModified: modifiedIso,
+    image: coverImageUrl,
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Blog', path: '/blog' },
+      { name: titleText, path: canonicalPath },
+    ],
+  });
 
   return (
     <div className="min-h-screen bg-[#f8fafc] pt-16 pb-20">
+      <JsonLd graph={blogSchemaGraph} />
+
       {/* Light Gradient Top Header Band */}
       <div className="w-full border-b border-slate-200/80 bg-gradient-to-br from-brand-50/80 via-white to-emerald-50/40 py-10 sm:py-12">
         <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">

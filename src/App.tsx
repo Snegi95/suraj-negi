@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-route
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import WhatsAppFloat from '@/components/WhatsAppFloat';
+import RouteSchema from '@/components/RouteSchema';
 import AiHub from '@/pages/AiHub';
 import SearchAioGeoPage from '@/pages/ai/SearchAioGeoPage';
 import WorkflowAutomationPage from '@/pages/ai/WorkflowAutomationPage';
@@ -69,6 +70,7 @@ function App() {
   return (
     <BrowserRouter>
       <ScrollManager />
+      <RouteSchema />
       <div className="flex min-h-screen flex-col bg-white">
         <Navbar />
         <main className="flex-1">

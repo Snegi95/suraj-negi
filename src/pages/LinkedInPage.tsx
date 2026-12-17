@@ -202,7 +202,7 @@ export default function LinkedInPage() {
                     </span>
                     <span className="inline-flex items-center gap-1 font-semibold text-[#0A66C2]">
                       <Users className="h-3.5 w-3.5 shrink-0" />
-                      1,400+ followers · 500+ connections
+                      2,500+ followers · 500+ connections
                     </span>
                     <Link to="/contact" className="font-semibold text-[#0A66C2] hover:underline">
                       Contact info
