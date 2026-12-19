@@ -9,6 +9,9 @@ import {
   TrendingUp,
   Cpu,
   ArrowRight,
+  BookOpen,
+  FileText,
+  Building2,
 } from 'lucide-react';
 import { profile } from '@/lib/data';
 
@@ -17,11 +20,25 @@ const primaryLinks = [
   { label: 'About Me', to: '/about' },
 ];
 
-const trailingLinks = [
-  { label: 'Industries', to: '/industries' },
-  { label: 'Blog', to: '/blog' },
-  { label: 'Posts', to: '/posts' },
-  { label: 'Contact Us', to: '/contact' },
+const resourceMenuLinks = [
+  {
+    label: 'Blog',
+    description: 'Long-form SEO & web dev guides',
+    to: '/blog',
+    icon: BookOpen,
+  },
+  {
+    label: 'Posts',
+    description: 'Quick updates & short notes',
+    to: '/posts',
+    icon: FileText,
+  },
+  {
+    label: 'Industries',
+    description: 'Solutions by business sector',
+    to: '/industries',
+    icon: Building2,
+  },
 ];
 
 const developmentMenuLinks = [
@@ -58,8 +75,13 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
+  const [mobileResourcesOpen, setMobileResourcesOpen] = useState(false);
   const [megaOpen, setMegaOpen] = useState(false);
-  const closeTimeoutRef = useRef<number | null>(null);
+  const [resourcesOpen, setResourcesOpen] = useState(false);
+
+  const navRef = useRef<HTMLElement | null>(null);
+  const megaTimeoutRef = useRef<number | null>(null);
+  const resourcesTimeoutRef = useRef<number | null>(null);
   const { pathname } = useLocation();
 
   useEffect(() => {
@@ -72,34 +94,58 @@ export default function Navbar() {
   useEffect(() => {
     setMobileOpen(false);
     setMegaOpen(false);
+    setResourcesOpen(false);
   }, [pathname]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setMegaOpen(false);
+        setResourcesOpen(false);
         setMobileOpen(false);
       }
     };
+    const onPointerDown = (e: MouseEvent) => {
+      if (navRef.current && !navRef.current.contains(e.target as Node)) {
+        setMegaOpen(false);
+        setResourcesOpen(false);
+      }
+    };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    document.addEventListener('mousedown', onPointerDown);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      document.removeEventListener('mousedown', onPointerDown);
+    };
   }, []);
 
-  const openMegaMenu = () => {
-    if (closeTimeoutRef.current) {
-      window.clearTimeout(closeTimeoutRef.current);
-      closeTimeoutRef.current = null;
+  const clearTimer = (ref: { current: number | null }) => {
+    if (ref.current) {
+      window.clearTimeout(ref.current);
+      ref.current = null;
     }
+  };
+
+  const openMegaMenu = () => {
+    clearTimer(megaTimeoutRef);
+    setResourcesOpen(false);
     setMegaOpen(true);
   };
 
   const scheduleCloseMegaMenu = () => {
-    if (closeTimeoutRef.current) {
-      window.clearTimeout(closeTimeoutRef.current);
-    }
-    closeTimeoutRef.current = window.setTimeout(() => {
-      setMegaOpen(false);
-    }, 150);
+    clearTimer(megaTimeoutRef);
+    megaTimeoutRef.current = window.setTimeout(() => setMegaOpen(false), 150);
+  };
+
+  const openResourcesMenu = () => {
+    clearTimer(resourcesTimeoutRef);
+    setMegaOpen(false);
+    setResourcesOpen(true);
+  };
+
+  const scheduleCloseResourcesMenu = () => {
+    clearTimer(resourcesTimeoutRef);
+    resourcesTimeoutRef.current = window.setTimeout(() => setResourcesOpen(false), 150);
   };
 
   const isActive = (to: string) => {
@@ -114,6 +160,8 @@ export default function Navbar() {
     pathname.startsWith('/technologies/') ||
     pathname === '/ai' ||
     pathname.startsWith('/ai/');
+
+  const isResourcesSectionActive = resourceMenuLinks.some((item) => isActive(item.to));
 
   return (
     <header
@@ -135,30 +183,31 @@ export default function Navbar() {
       `}</style>
 
       <nav
+        ref={navRef}
         aria-label="Primary"
         className="relative mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8"
       >
         {/* Brand Logo + Name */}
-        <Link to="/" className="group flex items-center gap-2.5">
+        <Link to="/" className="group flex shrink-0 items-center gap-2.5">
           <img
             src="/logo.png"
             alt={profile.name}
             className="h-9 w-auto max-w-[140px] object-contain transition group-hover:scale-105"
           />
-          <span className="text-lg font-bold tracking-tight text-slate-900 transition group-hover:text-brand-600">
+          <span className="whitespace-nowrap text-lg font-bold tracking-tight text-slate-900 transition group-hover:text-brand-600">
             {profile.name}
           </span>
         </Link>
 
         {/* Desktop Navigation */}
-        <div className="hidden items-center gap-7 lg:flex">
+        <div className="hidden shrink-0 items-center gap-6 lg:flex">
           {primaryLinks.map((item) => {
             const active = isActive(item.to);
             return (
               <Link
                 key={item.to}
                 to={item.to}
-                className={`relative py-1 text-sm font-medium transition-colors ${
+                className={`relative whitespace-nowrap py-1 text-sm font-medium transition-colors ${
                   active ? 'font-semibold text-brand-600' : 'text-slate-600 hover:text-brand-600'
                 }`}
               >
@@ -180,7 +229,7 @@ export default function Navbar() {
               <Link
                 to="/services"
                 onFocus={openMegaMenu}
-                className={`relative py-1 text-sm font-medium transition-colors ${
+                className={`relative whitespace-nowrap py-1 text-sm font-medium transition-colors ${
                   isServicesSectionActive
                     ? 'font-semibold text-brand-600'
                     : 'text-slate-600 hover:text-brand-600'
@@ -195,7 +244,10 @@ export default function Navbar() {
                 type="button"
                 aria-label="Toggle Services menu"
                 aria-expanded={megaOpen}
-                onClick={() => setMegaOpen((prev) => !prev)}
+                onClick={() => {
+                  setResourcesOpen(false);
+                  setMegaOpen((prev) => !prev);
+                }}
                 onFocus={openMegaMenu}
                 className={`rounded p-0.5 transition ${
                   isServicesSectionActive || megaOpen
@@ -212,27 +264,96 @@ export default function Navbar() {
             </div>
           </div>
 
-          {trailingLinks.map((item) => {
-            const active = isActive(item.to);
-            return (
-              <Link
-                key={item.to}
-                to={item.to}
-                className={`relative py-1 text-sm font-medium transition-colors ${
-                  active ? 'font-semibold text-brand-600' : 'text-slate-600 hover:text-brand-600'
+          {/* Resources Dropdown */}
+          <div
+            className="relative"
+            onMouseEnter={openResourcesMenu}
+            onMouseLeave={scheduleCloseResourcesMenu}
+          >
+            <button
+              type="button"
+              aria-label="Toggle Resources menu"
+              aria-expanded={resourcesOpen}
+              onClick={() => {
+                setMegaOpen(false);
+                setResourcesOpen((prev) => !prev);
+              }}
+              onFocus={openResourcesMenu}
+              className={`relative flex items-center gap-1 whitespace-nowrap py-1 text-sm font-medium transition-colors ${
+                isResourcesSectionActive || resourcesOpen
+                  ? 'font-semibold text-brand-600'
+                  : 'text-slate-600 hover:text-brand-600'
+              }`}
+            >
+              <span>Resources</span>
+              <ChevronDown
+                className={`h-4 w-4 transition-transform duration-200 ${
+                  resourcesOpen ? 'rotate-180' : ''
                 }`}
+              />
+              {isResourcesSectionActive && (
+                <span className="absolute inset-x-0 -bottom-1 h-0.5 rounded-full bg-brand-600" />
+              )}
+            </button>
+
+            {resourcesOpen && (
+              <div
+                onMouseEnter={openResourcesMenu}
+                onMouseLeave={scheduleCloseResourcesMenu}
+                style={{ top: '100%', right: '-165px' }}
+                className="absolute z-50 pt-6"
               >
-                {item.label}
-                {active && (
-                  <span className="absolute inset-x-0 -bottom-1 h-0.5 rounded-full bg-brand-600" />
-                )}
-              </Link>
-            );
-          })}
+                <div className="w-64 overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-2 shadow-2xl shadow-slate-900/10 ring-1 ring-slate-200/70">
+                  {resourceMenuLinks.map((item) => {
+                    const Icon = item.icon;
+                    const active = isActive(item.to);
+                    return (
+                      <Link
+                        key={item.to}
+                        to={item.to}
+                        onClick={() => setResourcesOpen(false)}
+                        className={`flex items-start gap-3 rounded-xl px-3 py-2.5 transition ${
+                          active
+                            ? 'bg-brand-50 text-brand-700'
+                            : 'text-slate-700 hover:bg-slate-50 hover:text-brand-600'
+                        }`}
+                      >
+                        <span
+                          className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${
+                            active ? 'bg-brand-600 text-white' : 'bg-slate-100 text-slate-600'
+                          }`}
+                        >
+                          <Icon className="h-4 w-4" />
+                        </span>
+                        <span>
+                          <span className="block text-sm font-semibold">{item.label}</span>
+                          <span className="block text-xs text-slate-500">{item.description}</span>
+                        </span>
+                      </Link>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+          </div>
 
           <Link
             to="/contact"
-            className="rounded-full bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-brand-600/25 transition duration-200 hover:-translate-y-0.5 hover:bg-brand-700 hover:shadow-xl hover:shadow-brand-600/30"
+            className={`relative whitespace-nowrap py-1 text-sm font-medium transition-colors ${
+              isActive('/contact')
+                ? 'font-semibold text-brand-600'
+                : 'text-slate-600 hover:text-brand-600'
+            }`}
+          >
+            Contact Us
+            {isActive('/contact') && (
+              <span className="absolute inset-x-0 -bottom-1 h-0.5 rounded-full bg-brand-600" />
+            )}
+          </Link>
+
+          <Link
+            to="/contact"
+            className="shrink-0 whitespace-nowrap rounded-full bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-brand-600/25 transition duration-200 hover:-translate-y-0.5 hover:bg-brand-700 hover:shadow-xl hover:shadow-brand-600/30"
           >
             Get Free Consultation
           </Link>
@@ -243,7 +364,7 @@ export default function Navbar() {
           <div
             onMouseEnter={openMegaMenu}
             onMouseLeave={scheduleCloseMegaMenu}
-            className="absolute inset-x-4 top-full hidden pt-2 lg:block xl:inset-x-8"
+            className="absolute inset-x-4 top-full hidden pt-3 lg:block xl:inset-x-8"
           >
             <div className="overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-2xl shadow-slate-900/10">
               <div className="grid grid-cols-12 divide-x divide-slate-100">
@@ -582,23 +703,54 @@ export default function Navbar() {
               )}
             </div>
 
-            {trailingLinks.map((item) => {
-              const active = isActive(item.to);
-              return (
-                <Link
-                  key={item.to}
-                  to={item.to}
-                  onClick={() => setMobileOpen(false)}
-                  className={`block rounded-xl px-3.5 py-2.5 text-sm font-medium transition ${
-                    active
-                      ? 'bg-brand-50 font-semibold text-brand-700'
-                      : 'text-slate-700 hover:bg-slate-50 hover:text-brand-600'
+            {/* Mobile Resources Accordion */}
+            <div className="rounded-xl border border-slate-100 bg-slate-50/60">
+              <button
+                type="button"
+                aria-label="Expand Resources"
+                aria-expanded={mobileResourcesOpen}
+                onClick={() => setMobileResourcesOpen((prev) => !prev)}
+                className={`flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium transition ${
+                  isResourcesSectionActive
+                    ? 'font-semibold text-brand-700'
+                    : 'text-slate-700 hover:text-brand-600'
+                }`}
+              >
+                <span>Resources</span>
+                <ChevronDown
+                  className={`h-4 w-4 transition-transform ${
+                    mobileResourcesOpen ? 'rotate-180' : ''
                   }`}
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
+                />
+              </button>
+
+              {mobileResourcesOpen && (
+                <div className="space-y-1 border-t border-slate-200/70 px-3.5 py-2.5">
+                  {resourceMenuLinks.map((item) => (
+                    <Link
+                      key={item.to}
+                      to={item.to}
+                      onClick={() => setMobileOpen(false)}
+                      className="block rounded-lg py-1.5 text-sm text-slate-600 hover:text-brand-600"
+                    >
+                      {item.label}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <Link
+              to="/contact"
+              onClick={() => setMobileOpen(false)}
+              className={`block rounded-xl px-3.5 py-2.5 text-sm font-medium transition ${
+                isActive('/contact')
+                  ? 'bg-brand-50 font-semibold text-brand-700'
+                  : 'text-slate-700 hover:bg-slate-50 hover:text-brand-600'
+              }`}
+            >
+              Contact Us
+            </Link>
           </div>
 
           <Link
