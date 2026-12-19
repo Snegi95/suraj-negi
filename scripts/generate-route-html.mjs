@@ -357,6 +357,13 @@ const STATIC_ROUTES = [
       'Explore web development, SEO, GEO, and lead generation landing pages across locations or contact us to discuss your project.',
   },
   {
+    routePath: '/posts',
+    outFile: 'posts/index.html',
+    title: 'Visual Posts & Infographics Feed | Suraj Negi',
+    description:
+      'Explore SEO, GEO, web development, and marketing visual cards, carousels, and hashtag notes by Suraj Negi.',
+  },
+  {
     routePath: '/contact',
     outFile: 'contact/index.html',
     title: 'Contact Suraj Negi | Web Development & Digital Marketing',

@@ -16,6 +16,15 @@ export interface FaqSchemaItem {
   answer: string;
 }
 
+export interface SocialPostSchemaItem {
+  id: string;
+  title: string;
+  caption: string;
+  imageUrl?: string;
+  datePublished?: string;
+  url: string;
+}
+
 export function buildBreadcrumbSchema(items: BreadcrumbItem[]) {
   return {
     '@type': 'BreadcrumbList',
@@ -184,4 +193,52 @@ export function buildBlogPostGraph({
   }
 
   return graph;
+}
+
+export function buildPostsFeedGraph({
+  title,
+  description,
+  path,
+  posts,
+  breadcrumbs,
+}: {
+  title: string;
+  description: string;
+  path: string;
+  posts: SocialPostSchemaItem[];
+  breadcrumbs: BreadcrumbItem[];
+}) {
+  const baseGraph = buildStandardPageGraph({
+    title,
+    description,
+    path,
+    pageType: 'CollectionPage',
+    breadcrumbs,
+  });
+
+  if (!posts.length) return baseGraph;
+
+  return [
+    ...baseGraph,
+    {
+      '@type': 'ItemList',
+      '@id': `${SITE_URL}${path}#itemlist`,
+      numberOfItems: posts.length,
+      itemListElement: posts.map((post, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        url: post.url,
+        item: {
+          '@type': 'ImageObject',
+          '@id': `${post.url}#image`,
+          name: post.title,
+          description: post.caption,
+          ...(post.imageUrl ? { contentUrl: post.imageUrl, url: post.imageUrl } : {}),
+          ...(post.datePublished ? { datePublished: post.datePublished } : {}),
+          author: { '@id': SCHEMA_IDS.person },
+          publisher: { '@id': SCHEMA_IDS.organization },
+        },
+      })),
+    },
+  ];
 }

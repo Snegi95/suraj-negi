@@ -44,7 +44,12 @@ export default function RouteSchema() {
     return null;
   }
 
-  // 2. Dynamic Location + Service Pages (/locations/:locationSlug/:serviceSlug)
+  // 2. Visual Posts Feed (/posts) — handled by PostsFeed.tsx with CollectionPage + ItemList schema
+  if (cleanPath === '/posts') {
+    return null;
+  }
+
+  // 3. Dynamic Location + Service Pages (/locations/:locationSlug/:serviceSlug)
   const locMatch = cleanPath.match(/^\/locations\/([^/]+)\/([^/]+)$/);
   if (locMatch) {
     const [, locSlug, srvSlug] = locMatch;
@@ -69,7 +74,7 @@ export default function RouteSchema() {
     }
   }
 
-  // 3. Baaki Saare Pages (Auto pageType + Breadcrumbs + document.title)
+  // 4. Baaki Saare Pages (Auto pageType + Breadcrumbs + document.title)
   const pageType =
     cleanPath === '/about' || cleanPath === '/linkedin-suraj-negi'
       ? 'AboutPage'

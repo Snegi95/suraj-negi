@@ -82,6 +82,12 @@ function escapeXml(value) {
     .replace(/'/g, '&apos;');
 }
 
+function toText(field) {
+  if (typeof field === 'string') return field.trim();
+  if (Array.isArray(field)) return prismic.asText(field).trim();
+  return '';
+}
+
 function buildUrlSetXml(urls) {
   const entries = urls
     .map((item) => {
@@ -94,15 +100,25 @@ function buildUrlSetXml(urls) {
       const priority = item.priority
         ? `\n    <priority>${escapeXml(item.priority)}</priority>`
         : '';
+      const imageBlock = item.imageUrl
+        ? `\n    <image:image>\n      <image:loc>${escapeXml(item.imageUrl)}</image:loc>${
+            item.imageTitle ? `\n      <image:title>${escapeXml(item.imageTitle)}</image:title>` : ''
+          }\n    </image:image>`
+        : '';
 
       return `  <url>
-    <loc>${escapeXml(item.loc)}</loc>${lastmod}${changefreq}${priority}
+    <loc>${escapeXml(item.loc)}</loc>${lastmod}${changefreq}${priority}${imageBlock}
   </url>`;
     })
     .join('\n');
 
+  const hasImages = urls.some((u) => Boolean(u.imageUrl));
+  const imageNs = hasImages
+    ? '\n        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"'
+    : '';
+
   return `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"${imageNs}>
 ${entries}
 </urlset>
 `;
@@ -137,6 +153,18 @@ async function generateSitemaps() {
     ],
   });
 
+  let socialPosts = [];
+  try {
+    socialPosts = await client.getAllByType('social_post', {
+      orderings: [
+        { field: 'document.first_publication_date', direction: 'desc' },
+      ],
+    });
+    console.log(`Fetched ${socialPosts.length} social_post document(s) from Prismic.`);
+  } catch (err) {
+    console.warn('Skipping social_post query in sitemap:', err?.message || err);
+  }
+
   const nowIso = new Date().toISOString();
 
   const pageUrls = [
@@ -145,6 +173,7 @@ async function generateSitemaps() {
     { loc: `${SITE_URL}/linkedin-suraj-negi`, lastmod: nowIso, changefreq: 'monthly', priority: '0.8' },
     { loc: `${SITE_URL}/how-we-work`, lastmod: nowIso, changefreq: 'monthly', priority: '0.8' },
     { loc: `${SITE_URL}/blog`, lastmod: nowIso, changefreq: 'daily', priority: '0.9' },
+    { loc: `${SITE_URL}/posts`, lastmod: nowIso, changefreq: 'daily', priority: '0.85' },
     { loc: `${SITE_URL}/contact`, lastmod: nowIso, changefreq: 'monthly', priority: '0.8' },
   ];
 
@@ -222,7 +251,34 @@ async function generateSitemaps() {
       priority: '0.8',
     }));
 
+  const postFeedUrls = [
+    { loc: `${SITE_URL}/posts`, lastmod: nowIso, changefreq: 'daily', priority: '0.85' },
+    ...socialPosts
+      .filter((doc) => Boolean(doc.uid || doc.id))
+      .map((doc) => {
+        const slug = encodeURIComponent(doc.uid || doc.id);
+        const rawImage = doc.data?.image?.url;
+        const imageUrl = rawImage
+          ? `${rawImage}${rawImage.includes('?') ? '&' : '?'}auto=format,compress&w=1080`
+          : undefined;
+        const imageTitle = toText(doc.data?.title) || doc.uid || 'Visual Post';
+
+        return {
+          loc: `${SITE_URL}/posts?post=${slug}`,
+          lastmod: doc.last_publication_date
+            ? new Date(doc.last_publication_date).toISOString()
+            : nowIso,
+          changefreq: 'weekly',
+          priority: '0.7',
+          imageUrl,
+          imageTitle,
+        };
+      }),
+  ];
+
   const latestBlogMod = blogUrls.length > 0 ? blogUrls[0].lastmod : nowIso;
+  const latestPostMod =
+    postFeedUrls.length > 1 ? postFeedUrls[1].lastmod : nowIso;
 
   const distDir = path.resolve(process.cwd(), 'dist');
   await fs.mkdir(distDir, { recursive: true });
@@ -281,6 +337,12 @@ async function generateSitemaps() {
     'utf8'
   );
 
+  await fs.writeFile(
+    path.join(distDir, 'sitemap-posts.xml'),
+    buildUrlSetXml(postFeedUrls),
+    'utf8'
+  );
+
   const indexXml = buildSitemapIndexXml([
     { loc: `${SITE_URL}/sitemap-pages.xml`, lastmod: nowIso },
     { loc: `${SITE_URL}/sitemap-services.xml`, lastmod: nowIso },
@@ -291,6 +353,7 @@ async function generateSitemaps() {
     { loc: `${SITE_URL}/sitemap-compare.xml`, lastmod: nowIso },
     { loc: `${SITE_URL}/sitemap-location.xml`, lastmod: nowIso },
     { loc: `${SITE_URL}/sitemap-blog.xml`, lastmod: latestBlogMod },
+    { loc: `${SITE_URL}/sitemap-posts.xml`, lastmod: latestPostMod },
   ]);
 
   await fs.writeFile(
@@ -300,7 +363,7 @@ async function generateSitemaps() {
   );
 
   console.log(
-    `Updated dist/sitemap_index.xml, dist/sitemap-pages.xml (${pageUrls.length}), dist/sitemap-services.xml (${serviceUrls.length}), dist/sitemap-technologies.xml (${technologyUrls.length}), dist/sitemap-tools.xml (${toolUrls.length}), dist/sitemap-industries.xml (${industryUrls.length}), dist/sitemap-ai.xml (${aiUrls.length}), dist/sitemap-compare.xml (${compareUrls.length}), dist/sitemap-location.xml (${locationUrls.length}) & dist/sitemap-blog.xml (${blogUrls.length} blog posts).`
+    `Updated dist/sitemap_index.xml, dist/sitemap-pages.xml (${pageUrls.length}), dist/sitemap-services.xml (${serviceUrls.length}), dist/sitemap-technologies.xml (${technologyUrls.length}), dist/sitemap-tools.xml (${toolUrls.length}), dist/sitemap-industries.xml (${industryUrls.length}), dist/sitemap-ai.xml (${aiUrls.length}), dist/sitemap-compare.xml (${compareUrls.length}), dist/sitemap-location.xml (${locationUrls.length}), dist/sitemap-blog.xml (${blogUrls.length} blog posts) & dist/sitemap-posts.xml (${postFeedUrls.length} entries).`
   );
 }
 

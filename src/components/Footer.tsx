@@ -23,6 +23,7 @@ const quickLinks = [
   { label: 'Industries', to: '/industries' },
   { label: 'Technologies', to: '/technologies' },
   { label: 'Blog', to: '/blog' },
+  { label: 'Posts', to: '/posts' },
   { label: 'Contact Us', to: '/contact' },
 ];
 

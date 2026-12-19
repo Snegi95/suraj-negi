@@ -4,6 +4,7 @@ import Hero from '@/components/Hero';
 import Services from '@/components/Services';
 import Expertise from '@/components/Expertise';
 import About from '@/components/About';
+import LatestVisualPosts from '@/components/LatestVisualPosts';
 import Portfolio from '@/components/Portfolio';
 import Process from '@/components/Process';
 import Pricing from '@/components/Pricing';
@@ -192,6 +193,7 @@ export default function HomePage() {
         </div>
       </section>
 
+      <LatestVisualPosts />
       <Portfolio />
       <Process />
       <Pricing />

@@ -44,6 +44,7 @@ import LocationServiceLandingPage from '@/location/LocationServiceLandingPage';
 import ContactPage from '@/pages/ContactPage';
 import BlogList from '@/pages/BlogList';
 import BlogPost from '@/pages/BlogPost';
+import PostsFeed from '@/pages/PostsFeed';
 
 function ScrollManager() {
   const { pathname, hash } = useLocation();
@@ -227,6 +228,7 @@ function App() {
 
             <Route path="/blog" element={<BlogList />} />
             <Route path="/blog/:uid" element={<BlogPost />} />
+            <Route path="/posts" element={<PostsFeed />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
