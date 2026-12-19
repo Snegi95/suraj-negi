@@ -352,7 +352,7 @@ export default function Navbar() {
           </Link>
 
           <Link
-            to="/contact"
+            to="/free-consultation"
             className="shrink-0 whitespace-nowrap rounded-full bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-brand-600/25 transition duration-200 hover:-translate-y-0.5 hover:bg-brand-700 hover:shadow-xl hover:shadow-brand-600/30"
           >
             Get Free Consultation
@@ -754,7 +754,7 @@ export default function Navbar() {
           </div>
 
           <Link
-            to="/contact"
+            to="/free-consultation"
             onClick={() => setMobileOpen(false)}
             className="mt-4 flex items-center justify-center gap-2 rounded-full bg-brand-600 px-5 py-3 text-sm font-semibold text-white shadow-md shadow-brand-600/25 transition hover:bg-brand-700"
           >

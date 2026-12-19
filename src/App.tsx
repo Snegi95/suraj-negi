@@ -42,6 +42,7 @@ import BrandingStrategyPage from '@/pages/BrandingStrategyPage';
 import LocationsHubPage from '@/location/LocationsHubPage';
 import LocationServiceLandingPage from '@/location/LocationServiceLandingPage';
 import ContactPage from '@/pages/ContactPage';
+import FreeConsultation from '@/pages/FreeConsultation';
 import BlogList from '@/pages/BlogList';
 import BlogPost from '@/pages/BlogPost';
 import PostsFeed from '@/pages/PostsFeed';
@@ -229,6 +230,8 @@ function App() {
             <Route path="/blog" element={<BlogList />} />
             <Route path="/blog/:uid" element={<BlogPost />} />
             <Route path="/posts" element={<PostsFeed />} />
+            <Route path="/free-consultation" element={<FreeConsultation />} />
+            <Route path="/consultation" element={<Navigate to="/free-consultation" replace />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>

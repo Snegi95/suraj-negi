@@ -49,7 +49,22 @@ export default function RouteSchema() {
     return null;
   }
 
-  // 3. Dynamic Location + Service Pages (/locations/:locationSlug/:serviceSlug)
+  // 3. Free Consultation Page — avoids duplicate FAQPage with FreeConsultation.tsx while keeping clean WebPage + BreadcrumbList
+  if (cleanPath === '/free-consultation') {
+    const graph = buildStandardPageGraph({
+      title: document.title || 'Free Consultation | Suraj Negi',
+      description:
+        document.querySelector('meta[name="description"]')?.getAttribute('content') ||
+        'Book a free web development, SEO, AEO, or AI consultation with Suraj Negi.',
+      path: cleanPath,
+      pageType: 'WebPage',
+      breadcrumbs: buildAutoBreadcrumbs(cleanPath),
+    });
+
+    return <JsonLd graph={graph} />;
+  }
+
+  // 4. Dynamic Location + Service Pages (/locations/:locationSlug/:serviceSlug)
   const locMatch = cleanPath.match(/^\/locations\/([^/]+)\/([^/]+)$/);
   if (locMatch) {
     const [, locSlug, srvSlug] = locMatch;
@@ -74,7 +89,7 @@ export default function RouteSchema() {
     }
   }
 
-  // 4. Baaki Saare Pages (Auto pageType + Breadcrumbs + document.title)
+  // 5. Baaki Saare Pages (Auto pageType + Breadcrumbs + document.title)
   const pageType =
     cleanPath === '/about' || cleanPath === '/linkedin-suraj-negi'
       ? 'AboutPage'
