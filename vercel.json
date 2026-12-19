@@ -1,6 +1,18 @@
 {
   "rewrites": [
     {
+      "source": "/sitemap_index.xml",
+      "destination": "/api/sitemap?type=index"
+    },
+    {
+      "source": "/sitemap-blog.xml",
+      "destination": "/api/sitemap?type=blog"
+    },
+    {
+      "source": "/sitemap-posts.xml",
+      "destination": "/api/sitemap?type=posts"
+    },
+    {
       "source": "/blog/:uid",
       "destination": "/api/blog-meta?uid=:uid"
     },
