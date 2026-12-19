@@ -10,11 +10,31 @@ import JsonLd from '@/components/JsonLd';
 import { buildBlogPostGraph } from '@/lib/schema/builders';
 
 function getPlainText(field: unknown): string {
-  if (typeof field === 'string') return field;
+  if (typeof field === 'string') return field.trim();
   if (Array.isArray(field)) {
-    return prismic.asText(field as prismic.RichTextField);
+    return prismic.asText(field as prismic.RichTextField).trim();
   }
   return '';
+}
+
+function getPostTitle(post: prismic.PrismicDocument | null, uid?: string): string {
+  if (post) {
+    const data = (post.data || {}) as Record<string, unknown>;
+    const candidates = [
+      data.text,
+      data.title,
+      data.heading,
+      data.headline,
+      data.blog_title,
+      data.meta_title,
+    ];
+    for (const field of candidates) {
+      const text = getPlainText(field);
+      if (text) return text;
+    }
+    if (post.uid) return post.uid.replace(/-/g, ' ');
+  }
+  return uid ? uid.replace(/-/g, ' ') : 'Blog Post';
 }
 
 function clampMetaDescription(text: string, maxLen = 152): string {
@@ -40,7 +60,7 @@ function formatDate(dateStr?: string | null): string {
 }
 
 function getArticleRichText(data: Record<string, unknown>): prismic.RichTextField | null {
-  const candidates = [data.content, data.content_field, data.body, data.rich_text];
+  const candidates = [data.content_field, data.content, data.body, data.rich_text];
   for (const field of candidates) {
     if (Array.isArray(field) && field.length > 0) {
       return field as prismic.RichTextField;
@@ -105,19 +125,12 @@ export default function BlogPost() {
   const [post, setPost] = useState<prismic.PrismicDocument | null>(null);
   const [loading, setLoading] = useState(true);
 
-  const metaTitle = post
-    ? `${
-        getPlainText(post.data.meta_title) ||
-        getPlainText(post.data.title) ||
-        post.uid?.replace(/-/g, ' ') ||
-        'Blog Post'
-      } | Suraj Negi`
-    : uid
-      ? `${uid.replace(/-/g, ' ')} | Suraj Negi`
-      : 'Blog Post | Suraj Negi';
+  const postData = (post?.data || {}) as Record<string, any>;
+  const resolvedTitle = getPostTitle(post, uid);
+  const metaTitle = `${getPlainText(postData.meta_title) || resolvedTitle} | Suraj Negi`;
 
   const rawDescription = post
-    ? getPlainText(post.data.meta_description) || getPlainText(post.data.excerpt)
+    ? getPlainText(postData.meta_description) || getPlainText(postData.excerpt)
     : '';
   const metaDescription = clampMetaDescription(rawDescription);
 
@@ -177,18 +190,18 @@ export default function BlogPost() {
     );
   }
 
-  const titleText =
-    getPlainText(post.data.title) ||
-    post.uid?.replace(/-/g, ' ') ||
-    'Blog Post';
-  const excerptText = getPlainText(post.data.excerpt);
-  const displayDate = formatDate(post.data.published_date || post.first_publication_date);
-  const articleBody = getArticleRichText(post.data as Record<string, unknown>);
+  const titleText = resolvedTitle;
+  const excerptText = getPlainText(postData.excerpt);
+  const displayDate = formatDate(
+    postData.date || postData.published_date || post.first_publication_date
+  );
+  const articleBody = getArticleRichText(postData);
   const coverImageUrl =
-    typeof post.data.cover_image?.url === 'string' ? post.data.cover_image.url : undefined;
+    typeof postData.cover_image?.url === 'string' ? postData.cover_image.url : undefined;
   const publishedIso =
-    typeof post.data.published_date === 'string' && post.data.published_date
-      ? post.data.published_date
+    typeof (postData.date || postData.published_date) === 'string' &&
+    (postData.date || postData.published_date)
+      ? (postData.date || postData.published_date)
       : post.first_publication_date || undefined;
   const modifiedIso = post.last_publication_date || publishedIso;
 
@@ -210,7 +223,6 @@ export default function BlogPost() {
     <div className="min-h-screen bg-[#f8fafc] pt-16 pb-20">
       <JsonLd graph={blogSchemaGraph} />
 
-      {/* Light Gradient Top Header Band */}
       <div className="w-full border-b border-slate-200/80 bg-gradient-to-br from-brand-50/80 via-white to-emerald-50/40 py-10 sm:py-12">
         <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
           <Link
@@ -232,7 +244,7 @@ export default function BlogPost() {
             </span>
           </div>
 
-          <h1 className="mt-4 max-w-4xl text-2xl font-extrabold leading-snug capitalize text-slate-900 sm:text-3xl lg:text-4xl">
+          <h1 className="mt-4 max-w-4xl text-2xl font-extrabold leading-snug text-slate-900 sm:text-3xl lg:text-4xl">
             {titleText}
           </h1>
 
@@ -244,13 +256,12 @@ export default function BlogPost() {
         </div>
       </div>
 
-      {/* Wide Content Container */}
       <article className="mx-auto max-w-7xl px-6 pt-10 sm:px-8 lg:px-12">
-        {post.data.cover_image?.url && (
+        {postData.cover_image?.url && (
           <div className="mb-10 overflow-hidden rounded-3xl border border-slate-200/80 bg-white p-2 shadow-sm">
             <img
-              src={post.data.cover_image.url}
-              alt={post.data.cover_image.alt || titleText}
+              src={postData.cover_image.url}
+              alt={postData.cover_image.alt || titleText}
               className="max-h-[480px] w-full rounded-2xl object-cover"
             />
           </div>
@@ -266,7 +277,6 @@ export default function BlogPost() {
           </div>
         </div>
 
-        {/* Soft Eye-Friendly CTA Card */}
         <div className="mt-14 flex flex-col justify-between gap-6 rounded-3xl border border-slate-200/90 bg-white px-8 py-8 shadow-xs sm:flex-row sm:items-center">
           <div>
             <h3 className="text-xl font-bold text-slate-900">

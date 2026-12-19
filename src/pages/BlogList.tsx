@@ -6,11 +6,30 @@ import { client } from '@/lib/prismic';
 import { usePageMeta } from '@/lib/usePageMeta';
 
 function getPlainText(field: unknown): string {
-  if (typeof field === 'string') return field;
+  if (typeof field === 'string') return field.trim();
   if (Array.isArray(field)) {
-    return prismic.asText(field as prismic.RichTextField);
+    return prismic.asText(field as prismic.RichTextField).trim();
   }
   return '';
+}
+
+function getPostTitle(post: prismic.PrismicDocument): string {
+  const data = (post.data || {}) as Record<string, unknown>;
+  const candidates = [
+    data.text,
+    data.title,
+    data.heading,
+    data.headline,
+    data.blog_title,
+    data.meta_title,
+  ];
+
+  for (const field of candidates) {
+    const text = getPlainText(field);
+    if (text) return text;
+  }
+
+  return post.uid?.replace(/-/g, ' ') || 'Untitled Post';
 }
 
 function formatDate(dateStr?: string | null): string {
@@ -40,7 +59,7 @@ export default function BlogList() {
       try {
         const data = await client.getAllByType('blog_post', {
           orderings: [
-            { field: 'my.blog_post.published_date', direction: 'desc' },
+            { field: 'my.blog_post.date', direction: 'desc' },
             { field: 'document.first_publication_date', direction: 'desc' },
           ],
         });
@@ -53,15 +72,15 @@ export default function BlogList() {
   }, []);
 
   const filteredPosts = posts.filter((post) => {
-    const title = getPlainText(post.data.title).toLowerCase();
-    const excerpt = getPlainText(post.data.excerpt).toLowerCase();
+    const data = (post.data || {}) as Record<string, unknown>;
+    const title = getPostTitle(post).toLowerCase();
+    const excerpt = getPlainText(data.excerpt).toLowerCase();
     const q = query.toLowerCase().trim();
     return !q || title.includes(q) || excerpt.includes(q);
   });
 
   return (
     <div className="min-h-screen bg-[#f8fafc] pt-16">
-      {/* Light Gradient Top Hero Banner */}
       <section className="relative overflow-hidden border-b border-slate-200/80 bg-gradient-to-br from-brand-50 via-white to-emerald-50/45 py-20 sm:py-24">
         <div
           aria-hidden="true"
@@ -85,7 +104,6 @@ export default function BlogList() {
               Practical tips, website strategies, and marketing guides to help your business grow online.
             </p>
 
-            {/* Clean Light Search Bar */}
             <div className="relative mt-8 max-w-md">
               <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" />
               <input
@@ -100,7 +118,6 @@ export default function BlogList() {
         </div>
       </section>
 
-      {/* Blog Cards Grid */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         {loading ? (
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
@@ -121,13 +138,11 @@ export default function BlogList() {
         ) : (
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {filteredPosts.map((post) => {
-              const titleText =
-                getPlainText(post.data.title) ||
-                post.uid?.replace(/-/g, ' ') ||
-                'Untitled Post';
-              const excerptText = getPlainText(post.data.excerpt);
+              const data = (post.data || {}) as Record<string, any>;
+              const titleText = getPostTitle(post);
+              const excerptText = getPlainText(data.excerpt);
               const displayDate = formatDate(
-                post.data.published_date || post.first_publication_date
+                data.date || data.published_date || post.first_publication_date
               );
 
               return (
@@ -139,10 +154,10 @@ export default function BlogList() {
                     to={`/blog/${post.uid}`}
                     className="relative block overflow-hidden bg-slate-100"
                   >
-                    {post.data.cover_image?.url ? (
+                    {data.cover_image?.url ? (
                       <img
-                        src={post.data.cover_image.url}
-                        alt={post.data.cover_image.alt || titleText}
+                        src={data.cover_image.url}
+                        alt={data.cover_image.alt || titleText}
                         className="h-52 w-full object-cover transition-transform duration-500 group-hover:scale-105"
                       />
                     ) : (
@@ -160,7 +175,7 @@ export default function BlogList() {
                       </span>
                     </div>
 
-                    <h2 className="mt-3 line-clamp-2 text-xl font-bold capitalize text-slate-900 transition-colors group-hover:text-brand-600">
+                    <h2 className="mt-3 line-clamp-2 text-xl font-bold text-slate-900 transition-colors group-hover:text-brand-600">
                       <Link to={`/blog/${post.uid}`}>{titleText}</Link>
                     </h2>
 
