@@ -370,6 +370,13 @@ const STATIC_ROUTES = [
     description:
       'Get in touch with Suraj Negi for website development, custom web apps, SEO, and digital marketing projects.',
   },
+  {
+    routePath: '/free-consultation',
+    outFile: 'free-consultation/index.html',
+    title: 'Free Consultation | Suraj Negi',
+    description:
+      'Book a free web development, SEO, AEO, or AI consultation with Suraj Negi. Build your scope, check timelines, and send a structured brief on WhatsApp.',
+  },
 ];
 
 const LOCATION_SERVICE_ROUTES = LOCATIONS.flatMap((location) =>
