@@ -377,6 +377,13 @@ const STATIC_ROUTES = [
     description:
       'Book a free web development, SEO, AEO, or AI consultation with Suraj Negi. Build your scope, check timelines, and send a structured brief on WhatsApp.',
   },
+  {
+    routePath: '/faq',
+    outFile: 'faq/index.html',
+    title: 'Frequently Asked Questions (FAQ) | Suraj Negi',
+    description:
+      'Honest answers to 18 common questions about web development, React/WordPress, SEO, AI/GEO optimization, pricing, timelines, and working with Suraj Negi.',
+  },
 ];
 
 const LOCATION_SERVICE_ROUTES = LOCATIONS.flatMap((location) =>

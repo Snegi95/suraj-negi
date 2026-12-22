@@ -24,6 +24,8 @@ const quickLinks = [
   { label: 'Technologies', to: '/technologies' },
   { label: 'Blog', to: '/blog' },
   { label: 'Posts', to: '/posts' },
+  { label: 'Free Consultation', to: '/free-consultation' },
+  { label: 'FAQ', to: '/faq' },
   { label: 'Contact Us', to: '/contact' },
 ];
 

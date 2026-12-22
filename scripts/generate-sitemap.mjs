@@ -134,6 +134,7 @@ async function generateSitemaps() {
     { loc: `${SITE_URL}/blog`, lastmod: nowIso, changefreq: 'daily', priority: '0.9' },
     { loc: `${SITE_URL}/posts`, lastmod: nowIso, changefreq: 'daily', priority: '0.85' },
     { loc: `${SITE_URL}/free-consultation`, lastmod: nowIso, changefreq: 'weekly', priority: '0.9' },
+    { loc: `${SITE_URL}/faq`, lastmod: nowIso, changefreq: 'monthly', priority: '0.8' },
     { loc: `${SITE_URL}/contact`, lastmod: nowIso, changefreq: 'monthly', priority: '0.8' },
   ];
 
