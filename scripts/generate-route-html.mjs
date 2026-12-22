@@ -384,6 +384,13 @@ const STATIC_ROUTES = [
     description:
       'Honest answers to 18 common questions about web development, React/WordPress, SEO, AI/GEO optimization, pricing, timelines, and working with Suraj Negi.',
   },
+  {
+    routePath: '/packages',
+    outFile: 'packages/index.html',
+    title: 'Packages & Pricing | Web Development, SEO, GEO & AI | Suraj Negi',
+    description:
+      'Transparent, value-driven packages for website development, custom web apps, SEO, Local SEO, GEO/AEO, and AI workflow automation by Suraj Negi.',
+  },
 ];
 
 const LOCATION_SERVICE_ROUTES = LOCATIONS.flatMap((location) =>

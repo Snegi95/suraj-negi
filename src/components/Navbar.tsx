@@ -12,6 +12,7 @@ import {
   BookOpen,
   FileText,
   Building2,
+  Package,
 } from 'lucide-react';
 import { profile } from '@/lib/data';
 
@@ -38,6 +39,12 @@ const resourceMenuLinks = [
     description: 'Solutions by business sector',
     to: '/industries',
     icon: Building2,
+  },
+  {
+    label: 'Packages',
+    description: 'Transparent web, SEO & AI pricing',
+    to: '/packages',
+    icon: Package,
   },
 ];
 

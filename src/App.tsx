@@ -43,6 +43,7 @@ import LocationsHubPage from '@/location/LocationsHubPage';
 import LocationServiceLandingPage from '@/location/LocationServiceLandingPage';
 import ContactPage from '@/pages/ContactPage';
 import FreeConsultation from '@/pages/FreeConsultation';
+import Packages from '@/pages/Packages';
 import FAQ from '@/pages/FAQ';
 import BlogList from '@/pages/BlogList';
 import BlogPost from '@/pages/BlogPost';
@@ -233,6 +234,8 @@ function App() {
             <Route path="/posts" element={<PostsFeed />} />
             <Route path="/free-consultation" element={<FreeConsultation />} />
             <Route path="/consultation" element={<Navigate to="/free-consultation" replace />} />
+            <Route path="/packages" element={<Packages />} />
+            <Route path="/pricing" element={<Navigate to="/packages" replace />} />
             <Route path="/faq" element={<FAQ />} />
             <Route path="/faqs" element={<Navigate to="/faq" replace />} />
             <Route path="/contact" element={<ContactPage />} />

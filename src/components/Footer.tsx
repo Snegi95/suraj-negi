@@ -19,6 +19,7 @@ const quickLinks = [
   { label: 'LinkedIn Hub', to: '/linkedin-suraj-negi' },
   { label: 'How We Work', to: '/how-we-work' },
   { label: 'Services', to: '/services' },
+  { label: 'Packages', to: '/packages' },
   { label: 'AI Solutions', to: '/ai' },
   { label: 'Industries', to: '/industries' },
   { label: 'Technologies', to: '/technologies' },
