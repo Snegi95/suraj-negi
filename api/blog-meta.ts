@@ -97,6 +97,102 @@ async function fetchPrismicBlogPost(uid: string, repoName: string) {
   return docJson.results?.[0] ?? null;
 }
 
+function injectMeta(
+  templateHtml: string,
+  {
+    pageTitle,
+    description,
+    canonicalUrl,
+    imageUrl,
+    ogType,
+    fallbackBody,
+  }: {
+    pageTitle: string;
+    description: string;
+    canonicalUrl: string;
+    imageUrl: string;
+    ogType: string;
+    fallbackBody: string;
+  }
+): string {
+  const safeTitle = escapeHtml(pageTitle);
+  const safeDesc = escapeHtml(description);
+  const safeCanonical = escapeHtml(canonicalUrl);
+  const safeImage = escapeHtml(imageUrl);
+
+  let html = templateHtml;
+
+  html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${safeTitle}</title>`);
+  html = html.replace(
+    /<meta\s+name="title"\s+content="[^"]*"\s*\/?>/i,
+    `<meta name="title" content="${safeTitle}" />`
+  );
+  html = html.replace(
+    /<meta\s+name="description"\s+content="[^"]*"\s*\/?>/i,
+    `<meta name="description" content="${safeDesc}" />`
+  );
+  html = html.replace(
+    /<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/i,
+    `<link rel="canonical" href="${safeCanonical}" />`
+  );
+  html = html.replace(
+    /<meta\s+property="og:type"\s+content="[^"]*"\s*\/?>/i,
+    `<meta property="og:type" content="${ogType}" />`
+  );
+  html = html.replace(
+    /<meta\s+property="og:title"\s+content="[^"]*"\s*\/?>/i,
+    `<meta property="og:title" content="${safeTitle}" />`
+  );
+  html = html.replace(
+    /<meta\s+property="og:description"\s+content="[^"]*"\s*\/?>/i,
+    `<meta property="og:description" content="${safeDesc}" />`
+  );
+  html = html.replace(
+    /<meta\s+property="og:url"\s+content="[^"]*"\s*\/?>/i,
+    `<meta property="og:url" content="${safeCanonical}" />`
+  );
+  html = html.replace(
+    /<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/?>/i,
+    `<meta name="twitter:title" content="${safeTitle}" />`
+  );
+  html = html.replace(
+    /<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/?>/i,
+    `<meta name="twitter:description" content="${safeDesc}" />`
+  );
+  html = html.replace(
+    /<meta\s+name="twitter:url"\s+content="[^"]*"\s*\/?>/i,
+    `<meta name="twitter:url" content="${safeCanonical}" />`
+  );
+
+  if (safeImage) {
+    if (/<meta\s+property="og:image"/i.test(html)) {
+      html = html.replace(
+        /<meta\s+property="og:image"\s+content="[^"]*"\s*\/?>/i,
+        `<meta property="og:image" content="${safeImage}" />`
+      );
+    } else {
+      html = html.replace('</head>', `  <meta property="og:image" content="${safeImage}" />\n  </head>`);
+    }
+
+    if (/<meta\s+name="twitter:image"/i.test(html)) {
+      html = html.replace(
+        /<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/?>/i,
+        `<meta name="twitter:image" content="${safeImage}" />`
+      );
+    } else {
+      html = html.replace('</head>', `  <meta name="twitter:image" content="${safeImage}" />\n  </head>`);
+    }
+  }
+
+  // Inject SEO article markup inside #root so crawlers read content AND React hydrates cleanly
+  html = html.replace(
+    /<div\s+id="root"><\/div>/i,
+    `<div id="root">${fallbackBody}</div>`
+  );
+
+  return html;
+}
+
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   const rawUid = req.query.uid;
   const uid = Array.isArray(rawUid) ? rawUid[0] : rawUid;
@@ -120,82 +216,59 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   let imageUrl = '';
   let bodyHtml = '';
 
-  if (uid && repoName) {
-    try {
-      const post = await fetchPrismicBlogPost(uid, repoName);
-      if (post?.data) {
-        const d = post.data;
-        const rawTitle =
-          extractPlainText(d.title) || uid.replace(/-/g, ' ');
-        h1Heading = toTitleCase(rawTitle);
+  const [templateRes, post] = await Promise.all([
+    fetch(`${siteOrigin}/index.html`),
+    uid && repoName ? fetchPrismicBlogPost(uid, repoName).catch(() => null) : Promise.resolve(null),
+  ]);
 
-        const seoTitle = extractPlainText(d.meta_title);
-        pageTitle = seoTitle ? `${seoTitle} | Suraj Negi` : `${h1Heading} | Suraj Negi`;
+  if (post?.data) {
+    const d = post.data;
+    const rawTitle = extractPlainText(d.title) || uid!.replace(/-/g, ' ');
+    h1Heading = toTitleCase(rawTitle);
 
-        const extractedBodyText = extractPlainText(
-          d.content || d.content_field || d.body || d.rich_text
-        );
-        const autoExcerpt = extractedBodyText
-          ? `${extractedBodyText.slice(0, 155).trim()}...`
-          : description;
+    const seoTitle = extractPlainText(d.meta_title);
+    pageTitle = seoTitle ? `${seoTitle} | Suraj Negi` : `${h1Heading} | Suraj Negi`;
 
-        description =
-          extractPlainText(d.meta_description) ||
-          extractPlainText(d.excerpt) ||
-          autoExcerpt;
+    const extractedBodyText = extractPlainText(
+      d.content || d.content_field || d.body || d.rich_text
+    );
+    const autoExcerpt = extractedBodyText
+      ? `${extractedBodyText.slice(0, 155).trim()}...`
+      : description;
 
-        const cover = d.cover_image as { url?: unknown } | undefined;
-        if (cover && typeof cover.url === 'string' && cover.url) {
-          imageUrl = cover.url;
-        }
+    description =
+      extractPlainText(d.meta_description) ||
+      extractPlainText(d.excerpt) ||
+      autoExcerpt;
 
-        bodyHtml = renderRichTextToHtml(d);
-      }
-    } catch {
-      // Fallback values remain active
+    const cover = d.cover_image as { url?: unknown } | undefined;
+    if (cover && typeof cover.url === 'string' && cover.url) {
+      imageUrl = cover.url;
     }
+
+    bodyHtml = renderRichTextToHtml(d);
   }
 
-  const safeTitle = escapeHtml(pageTitle);
   const safeH1 = escapeHtml(h1Heading);
   const safeDesc = escapeHtml(description);
-  const safeCanonical = escapeHtml(canonicalUrl);
-  const safeImage = escapeHtml(imageUrl);
+  const fallbackBody = `<main><article><h1>${safeH1}</h1><p>${safeDesc}</p>${bodyHtml}</article></main>`;
 
-  const html = `<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>${safeTitle}</title>
-    <meta name="title" content="${safeTitle}" />
-    <meta name="description" content="${safeDesc}" />
-    <link rel="canonical" href="${safeCanonical}" />
-    <meta property="og:type" content="${uid ? 'article' : 'website'}" />
-    <meta property="og:title" content="${safeTitle}" />
-    <meta property="og:description" content="${safeDesc}" />
-    <meta property="og:url" content="${safeCanonical}" />
-    ${safeImage ? `<meta property="og:image" content="${safeImage}" />` : ''}
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="${safeTitle}" />
-    <meta name="twitter:description" content="${safeDesc}" />
-    ${safeImage ? `<meta name="twitter:image" content="${safeImage}" />` : ''}
-  </head>
-  <body>
-    <div id="root">
-      <main>
-        <article>
-          <h1>${safeH1}</h1>
-          <p>${safeDesc}</p>
-          ${bodyHtml}
-        </article>
-      </main>
-    </div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
-</html>`;
+  if (templateRes.ok) {
+    const templateHtml = await templateRes.text();
+    const finalHtml = injectMeta(templateHtml, {
+      pageTitle,
+      description,
+      canonicalUrl,
+      imageUrl,
+      ogType: uid ? 'article' : 'website',
+      fallbackBody,
+    });
 
-  res.setHeader('Content-Type', 'text/html; charset=utf-8');
-  res.setHeader('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=600');
-  res.status(200).send(html);
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    res.setHeader('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=600');
+    return res.status(200).send(finalHtml);
+  }
+
+  // Fallback redirect if index.html could not be fetched
+  return res.redirect(302, '/index.html');
 }
